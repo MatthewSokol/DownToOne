@@ -81,6 +81,9 @@ end
 function ns.UI.Refresh()
   if not frame then return end
   local g = ns.game
+  -- A lobby or an incoming challenge takes the window over while no game is being played.
+  if ns.LobbyView and not (g and g.state == "playing") and ns.LobbyView(ns.UI.w) then return end
+  ns.UI.w.alt:Hide()
   idle:SetShown(not g or g.state ~= "playing")
   if not g then
     headText:SetText("No game running")
@@ -108,8 +111,12 @@ function ns.UI.Refresh()
   rollBtn:SetText(g.state == "playing" and ("Roll 1-" .. g.max) or "Game over")
   if revealing then
     turnText:SetText("...")
+  elseif g.state == "cancelled" then
+    turnText:SetText(g.why or "Cancelled")
   elseif g.state ~= "playing" then
     turnText:SetText("Game over")
+  elseif g.waiting and #g.history == 0 then
+    turnText:SetText("Waiting for " .. g.players[1] .. " to roll " .. g.start .. "...")
   elseif mine then
     turnText:SetText("|cff7fff3fYOUR TURN|r")
   else
@@ -249,7 +256,16 @@ local function Create()
   rollBtn = CreateFrame("Button", "DownToOneRollButton", frame, "UIPanelButtonTemplate")
   rollBtn:SetSize(180, 34)
   rollBtn:SetPoint("TOP", turnText, "BOTTOM", 0, -8)
-  rollBtn:SetScript("OnClick", function() ns.RollMine() end)
+  rollBtn:SetScript("OnClick", function()
+    if ns.LobbyClick and ns.LobbyClick() then return end
+    ns.RollMine()
+  end)
+  -- The second button: Cancel, Leave or Decline, depending on what the lobby shows.
+  local alt = CreateFrame("Button", "DownToOneAltButton", frame, "UIPanelButtonTemplate")
+  alt:SetSize(90, 24)
+  alt:SetPoint("LEFT", rollBtn, "RIGHT", 10, 0)
+  alt:SetScript("OnClick", function() if ns.LobbyAlt then ns.LobbyAlt() end end)
+  alt:Hide()
 
   -- What shows when no game is running: ways to start one. Lobby.lua adds the group and duel buttons.
   idle = CreateFrame("Frame", nil, frame)
@@ -260,7 +276,19 @@ local function Create()
   practice:SetPoint("LEFT")
   practice:SetText("Practice")
   practice:SetScript("OnClick", function() ns.StartPractice() end)
+  local group = CreateFrame("Button", nil, idle, "UIPanelButtonTemplate")
+  group:SetSize(130, 24)
+  group:SetPoint("LEFT", practice, "RIGHT", 8, 0)
+  group:SetText("Group deathroll")
+  group:SetScript("OnClick", function() if ns.OpenGroupLobby then ns.OpenGroupLobby() end end)
+  local duel = CreateFrame("Button", nil, idle, "UIPanelButtonTemplate")
+  duel:SetSize(110, 24)
+  duel:SetPoint("LEFT", group, "RIGHT", 8, 0)
+  duel:SetText("Duel target")
+  duel:SetScript("OnClick", function() if ns.ChallengeDuel then ns.ChallengeDuel("target") end end)
   ns.UI.idle, ns.UI.frame = idle, frame
+  ns.UI.w = { head = headText, turn = turnText, roll = rollBtn, alt = alt, rows = rows, idle = idle,
+    layout = LayoutRows, number = ShowNumber }
   ShowNumber(ns.db.start, ns.db.start)
 end
 
@@ -286,6 +314,12 @@ end
 
 function ns.StartPractice(start)
   ns.StartGame(ns.Game.New({ kind = "solo", start = start or ns.db.start, players = { Me() } }))
+end
+
+function ns.UI.Show()
+  if not frame then Create() end
+  frame:Show()
+  ns.UI.Refresh()
 end
 
 function ns.ToggleWindow()

@@ -1,0 +1,307 @@
+-- Starting games with other players: group lobbies (host opens, players join, host starts) and duel
+-- challenges (the challenged player accepts by rolling). Addon users stay in sync through addon
+-- messages; players without the addon join by typing 1 in group chat and accept a duel with /roll.
+-- Rolls never travel in addon messages: every client reads them from the server's roll lines.
+local _, ns = ...
+
+local PREFIX = "DownToOne"
+local DUEL_TIMEOUT = 120
+local function Me() return UnitName("player") end
+
+local function GroupChannel()
+  if IsInRaid() then return "RAID" end
+  if IsInGroup() then return "PARTY" end
+end
+
+local function Send(msg, chan, target)
+  if C_ChatInfo and C_ChatInfo.SendAddonMessage then C_ChatInfo.SendAddonMessage(PREFIX, msg, chan, target) end
+end
+
+local function Say(msg, chan, target)
+  SendChatMessage(msg, chan, nil, target)
+end
+
+local function NewId() return tostring(math.random(100000, 999999)) end
+
+local function Contains(list, name)
+  for i, p in ipairs(list) do if p == name then return i end end
+end
+
+local function Busy()
+  if ns.game and ns.game.state == "playing" then
+    ns.Print("a game is already running. Finish it, or /dto cancel.")
+    return true
+  end
+end
+
+local function Describe(start, mode, stake)
+  local rule = mode == "elim" and "elimination" or "first to 1 loses"
+  local bet = stake > 0 and (", " .. ns.MoneyText(stake) .. (mode == "elim" and " buy-in" or " stake")) or ""
+  return ("deathroll from %d, %s%s"):format(start, rule, bet)
+end
+
+-- Group lobby ---------------------------------------------------------------------------------
+
+-- The host opens a lobby; addon users see it with a Join button, others type 1 in group chat.
+function ns.OpenGroupLobby()
+  local chan = GroupChannel()
+  if not chan then return ns.Print("you need a party or raid for a group deathroll. Try /dto practice.") end
+  if Busy() then return end
+  local db = ns.db
+  ns.lobby = { id = NewId(), host = Me(), start = db.start, mode = db.mode, stake = db.stake, players = { Me() }, chan = chan }
+  local L = ns.lobby
+  Send(("L:%s:%d:%s:%d"):format(L.id, L.start, L.mode, L.stake), chan)
+  Say(("Down to One: %s. Type 1 to join, -1 to leave!"):format(Describe(L.start, L.mode, L.stake)), chan)
+  ns.Log("basic", "lobby open: %s", Describe(L.start, L.mode, L.stake))
+  ns.UI.Show()
+end
+
+local function Roster(L)
+  if L.host == Me() then Send(("R:%s:%s"):format(L.id, table.concat(L.players, ",")), L.chan) end
+  ns.UI.Refresh()
+end
+
+local function AddPlayer(L, name)
+  if Contains(L.players, name) then return end
+  L.players[#L.players + 1] = name
+  ns.Log("basic", "%s joined", name)
+  Roster(L)
+end
+
+local function RemovePlayer(L, name)
+  local i = Contains(L.players, name)
+  if not i or name == L.host then return end
+  table.remove(L.players, i)
+  Roster(L)
+end
+
+function ns.StartLobby()
+  local L = ns.lobby
+  if not L or L.host ~= Me() then return end
+  if #L.players < 2 then return ns.Print("you need at least two players.") end
+  if ns.CanStart and not ns.CanStart(L) then return end
+  Send(("S:%s:%d:%s:%d:%s"):format(L.id, L.start, L.mode, L.stake, table.concat(L.players, ",")), L.chan)
+  Say(("Down to One: rolling order %s. %s, /roll %d!"):format(table.concat(L.players, " > "), L.players[1], L.start), L.chan)
+  ns.lobby = nil
+  ns.StartGame(ns.Game.New({ kind = "group", mode = L.mode, start = L.start, stake = L.stake, players = L.players,
+    host = L.host, id = L.id }))
+end
+
+function ns.CancelLobby(quiet)
+  local L = ns.lobby
+  if not L then return end
+  if L.host == Me() then
+    Send("C:" .. L.id, L.chan)
+    if not quiet then Say("Down to One: deathroll cancelled.", L.chan) end
+  end
+  ns.lobby = nil
+  ns.UI.Refresh()
+end
+
+-- Duels ---------------------------------------------------------------------------------------
+
+-- Full name for whispers (Name-Realm for other realms), short name for the game.
+local function UnitFullName(unit)
+  local name, realm = UnitName(unit)
+  if not name then return end
+  return (realm and realm ~= "") and (name .. "-" .. realm) or name, name
+end
+
+-- Challenge a unit (or a name from a chat menu). The challenged player rolls first: that roll accepts.
+function ns.ChallengeDuel(unit, fullName)
+  local full, short = fullName, fullName and ns.ShortName(fullName)
+  if unit then
+    if not UnitExists(unit) or not UnitIsPlayer(unit) or UnitIsUnit(unit, "player") then
+      return ns.Print("target another player to challenge them.")
+    end
+    full, short = UnitFullName(unit)
+  end
+  if not short then return ns.Print("target another player to challenge them.") end
+  if Busy() then return end
+  ns.CancelLobby(true)
+  local db = ns.db
+  local g = ns.Game.New({ kind = "duel", start = db.start, stake = db.stake, players = { short, Me() }, host = Me() })
+  g.waiting, g.whisper = true, full
+  ns.StartGame(g)
+  Send(("D:%s:%d:%d"):format(g.id, g.start, g.stake), "WHISPER", full)
+  Say(("Down to One: deathroll duel from %d%s? /roll %d to accept."):format(g.start,
+    g.stake > 0 and (" for " .. ns.MoneyText(g.stake)) or "", g.start), "WHISPER", full)
+  C_Timer.After(DUEL_TIMEOUT, function()
+    if ns.game == g and g.state == "playing" and #g.history == 0 then
+      g.state, g.why = "cancelled", short .. " didn't roll in time"
+      ns.UI.Refresh()
+    end
+  end)
+end
+
+-- An incoming challenge from an addon user: the window offers Roll to accept, or Decline.
+local function Incoming(from, id, start, stake)
+  if ns.game and ns.game.state == "playing" then return Send("N:" .. id, "WHISPER", from) end
+  ns.incoming = { from = from, short = ns.ShortName(from), id = id, start = start, stake = stake, at = GetTime() }
+  ns.Sound("READY_CHECK")
+  ns.UI.Show()
+end
+
+local function AcceptIncoming()
+  local c = ns.incoming
+  ns.incoming = nil
+  if not c then return end
+  local g = ns.Game.New({ kind = "duel", start = c.start, stake = c.stake, players = { Me(), c.short }, host = c.short, id = c.id })
+  ns.StartGame(g)
+  RandomRoll(1, c.start) -- this click is the roll: rolling is accepting
+end
+
+local function DeclineIncoming()
+  local c = ns.incoming
+  ns.incoming = nil
+  if c then Send("N:" .. c.id, "WHISPER", c.from) end
+  ns.UI.Refresh()
+end
+
+-- Addon messages ------------------------------------------------------------------------------
+
+local function Split(msg)
+  local t = {}
+  for part in (msg .. ":"):gmatch("([^:]*):") do t[#t + 1] = part end
+  return t
+end
+
+local function OnAddonMessage(msg, chan, sender)
+  local from = ns.ShortName(sender)
+  if from == Me() then return end
+  local p = Split(msg)
+  local kind, id = p[1], p[2]
+  local L = ns.lobby
+  if kind == "L" and not (ns.game and ns.game.state == "playing") then
+    ns.lobby = { id = id, host = from, start = tonumber(p[3]) or 1000, mode = p[4] == "elim" and "elim" or "first",
+      stake = tonumber(p[5]) or 0, players = { from }, chan = chan }
+    ns.UI.Show()
+  elseif kind == "R" and L and L.id == id and L.host == from then
+    L.players = {}
+    for name in (p[3] or ""):gmatch("[^,]+") do L.players[#L.players + 1] = name end
+    ns.UI.Refresh()
+  elseif kind == "J" and L and L.id == id and L.host == Me() then
+    AddPlayer(L, from)
+  elseif kind == "X" and L and L.id == id and L.host == Me() then
+    RemovePlayer(L, from)
+  elseif kind == "C" and L and L.id == id and L.host == from then
+    ns.lobby = nil
+    ns.UI.Refresh()
+  elseif kind == "S" and (not L or L.id == id) then
+    if ns.game and ns.game.state == "playing" then return end
+    local players = {}
+    for name in (p[6] or ""):gmatch("[^,]+") do players[#players + 1] = name end
+    ns.lobby = nil
+    ns.StartGame(ns.Game.New({ kind = "group", mode = p[4] == "elim" and "elim" or "first", start = tonumber(p[3]),
+      stake = tonumber(p[5]) or 0, players = players, host = from, id = id }))
+  elseif kind == "D" and chan == "WHISPER" then
+    Incoming(sender, id, tonumber(p[3]) or 1000, tonumber(p[4]) or 0)
+  elseif kind == "N" then
+    local g = ns.game
+    if g and g.id == id and g.state == "playing" and #g.history == 0 then
+      g.state, g.why = "cancelled", from .. " declined"
+      ns.Print("%s declined the duel.", from)
+      ns.UI.Refresh()
+    end
+  end
+end
+
+-- Group chat: "1" joins the open lobby, "-1" leaves it (for players without the addon).
+local function OnGroupChat(text, sender)
+  local L = ns.lobby
+  if not (L and L.host == Me()) then return end
+  if issecretvalue and (issecretvalue(text) or issecretvalue(sender)) then return end
+  text = (text or ""):match("^%s*(.-)%s*$")
+  if text == "1" then AddPlayer(L, ns.ShortName(sender))
+  elseif text == "-1" then RemovePlayer(L, ns.ShortName(sender)) end
+end
+
+-- What the window shows for a lobby or an incoming challenge --------------------------------
+
+function ns.LobbyView(w)
+  local c, L = ns.incoming, ns.lobby
+  if c then
+    w.idle:Hide()
+    w.layout(nil)
+    w.head:SetText(c.short .. " challenges you to a duel")
+    w.turn:SetText(("from %d%s"):format(c.start, c.stake > 0 and ("  ·  stake " .. ns.MoneyText(c.stake)) or ""))
+    w.roll:SetText("Roll 1-" .. c.start .. " to accept")
+    w.roll:Enable()
+    w.alt:SetText("Decline")
+    w.alt:Show()
+    return true
+  end
+  if not L then return false end
+  w.idle:Hide()
+  w.head:SetText((L.host == Me() and "Your lobby: " or (L.host .. "'s lobby: ")) .. Describe(L.start, L.mode, L.stake))
+  w.layout(L)
+  for i, name in ipairs(L.players) do
+    local mark = ns.LobbyMark and ns.LobbyMark(L, name) or ""
+    w.rows[i]:SetText(name .. (name == L.host and "  (host)" or "") .. mark)
+  end
+  w.number(L.start, L.start)
+  local joined = Contains(L.players, Me())
+  if L.host == Me() then
+    w.turn:SetText(#L.players .. " in. Others type 1 in chat to join.")
+    w.roll:SetText("Start")
+    w.roll:SetEnabled(#L.players >= 2)
+    w.alt:SetText("Cancel")
+  else
+    w.turn:SetText("Waiting for " .. L.host .. " to start")
+    w.roll:SetText(joined and "Joined" or "Join")
+    w.roll:SetEnabled(not joined)
+    w.alt:SetText("Leave")
+  end
+  w.alt:Show()
+  return true
+end
+
+function ns.LobbyClick()
+  if ns.incoming then AcceptIncoming() return true end
+  local L = ns.lobby
+  if not L then return false end
+  if L.host == Me() then ns.StartLobby()
+  elseif not Contains(L.players, Me()) then Send("J:" .. L.id, L.chan) end
+  return true
+end
+
+function ns.LobbyAlt()
+  if ns.incoming then return DeclineIncoming() end
+  local L = ns.lobby
+  if not L then return end
+  if L.host == Me() then return ns.CancelLobby() end
+  Send("X:" .. L.id, L.chan)
+  ns.lobby = nil
+  ns.UI.Refresh()
+end
+
+-- Events and commands ---------------------------------------------------------------------------
+
+local f = CreateFrame("Frame")
+f:RegisterEvent("CHAT_MSG_ADDON")
+for _, e in ipairs({ "CHAT_MSG_PARTY", "CHAT_MSG_PARTY_LEADER", "CHAT_MSG_RAID", "CHAT_MSG_RAID_LEADER" }) do f:RegisterEvent(e) end
+f:SetScript("OnEvent", function(_, event, a1, a2, a3, a4)
+  if event == "CHAT_MSG_ADDON" then
+    if a1 == PREFIX and not (issecretvalue and issecretvalue(a2)) then OnAddonMessage(a2, a3, a4) end
+  else
+    OnGroupChat(a1, a2)
+  end
+end)
+ns.Init(function()
+  if C_ChatInfo and C_ChatInfo.RegisterAddonMessagePrefix then C_ChatInfo.RegisterAddonMessagePrefix(PREFIX) end
+end)
+
+ns.commands.group = { function() ns.OpenGroupLobby() end, "open a group deathroll lobby" }
+ns.commands.duel = { function(rest)
+  if rest ~= "" then return ns.ChallengeDuel(nil, rest) end
+  ns.ChallengeDuel("target")
+end, "challenge your target (or a name) to a duel" }
+ns.commands.start = { function() ns.StartLobby() end, "start your lobby" }
+ns.commands.cancel = { function()
+  if ns.lobby then return ns.CancelLobby() end
+  local g = ns.game
+  if g and g.state == "playing" then
+    g.state, g.why = "cancelled", "Cancelled"
+    ns.UI.Refresh()
+  end
+end, "cancel the lobby or stop following the game" }

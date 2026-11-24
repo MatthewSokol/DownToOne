@@ -14,3 +14,5 @@ Rolls.lua
 Game.lua
 UI.lua
 Flash.lua
+Lobby.lua
+Menus.lua

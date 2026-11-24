@@ -4,7 +4,7 @@ local ns = DownToOne
 local function reveal() UPDATE(DownToOneFrame, 4) end -- runs the spin; the reaction plays at the reveal
 
 -- Duel win: green flash, YOU WON with the stake.
-ns.StartGame(ns.Game.New({ kind = "duel", start = 100, stake = 12500, players = { "Brisa", "Aldren" } }))
+ns.StartGame(ns.Game.New({ kind = "duel", start = 100, stake = 12500, players = { "Aldren", "Brisa" } }))
 STUB_ROLL = 50; DownToOneRollButton:Click(); reveal()
 EXPECT("survive: blue flash shown", DownToOneFlash:IsShown())
 EXPECT("survive: small banner", DownToOneBanner:IsShown())
@@ -18,7 +18,7 @@ SETTLE()
 -- Flashes off: the banner still shows, the screen doesn't wash.
 ns.db.flash = false
 UPDATE(DownToOneFlash, 5)
-ns.StartGame(ns.Game.New({ kind = "duel", start = 100, players = { "Brisa", "Aldren" } }))
+ns.StartGame(ns.Game.New({ kind = "duel", start = 100, players = { "Aldren", "Brisa" } }))
 STUB_ROLL = 1; DownToOneRollButton:Click(); reveal()
 EXPECT("flash off: no wash", not DownToOneFlash:IsShown())
 EXPECT("flash off: banner still shows", DownToOneBanner:IsShown())

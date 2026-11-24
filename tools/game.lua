@@ -11,9 +11,10 @@ EXPECT("parse: cross-realm name", n == "Brisa-Testrealm" and r == 1)
 EXPECT("parse: short name", ns.ShortName("Brisa-Testrealm") == "Brisa")
 EXPECT("parse: not a roll", ns.ParseRoll("Brisa has come online.") == nil)
 
--- Duel: either player may open, then strict turns; first to 1 loses and pays the stake.
-local g = Game.New({ kind = "duel", start = 100, stake = 50000, players = { "Brisa", "Aldren" } })
-EXPECT("duel: opening roll open to both", g:IsMyTurn("Aldren") and g:IsMyTurn("Brisa"))
+-- Duel: the challenged player (players[1]) opens, then strict turns; first to 1 loses and pays the stake.
+local g = Game.New({ kind = "duel", start = 100, stake = 50000, players = { "Aldren", "Brisa" } })
+EXPECT("duel: Aldren opens, Brisa waits", g:IsMyTurn("Aldren") and not g:IsMyTurn("Brisa"))
+EXPECT("duel: Brisa can't open", g:OnRoll("Brisa", 40, 1, 100) == nil)
 EXPECT("duel: wrong range ignored", g:OnRoll("Aldren", 40, 1, 50) == nil)
 EXPECT("duel: stranger ignored", g:OnRoll("Corvin", 40, 1, 100) == nil)
 local ev = g:OnRoll("Aldren", 40, 1, 100)

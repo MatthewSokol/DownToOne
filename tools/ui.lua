@@ -30,7 +30,7 @@ DownToOneRollButton:Click()
 SETTLE()
 EXPECT("I rolled a 1: game over, Brisa won", ns.game.state == "over" and ns.game.winners[1] == "Brisa")
 ns.db.fast = true
-ns.StartGame(ns.Game.New({ kind = "duel", start = 10, players = { "Brisa", "Aldren" } }))
+ns.StartGame(ns.Game.New({ kind = "duel", start = 10, players = { "Aldren", "Brisa" } }))
 STUB_ROLL = 3; SLASH("roll")
 RUN_TIMERS()
 EXPECT("fast mode: reveal without a spin", ns.game.max == 3)

@@ -7,7 +7,7 @@ Game.__index = Game
 ns.Game = Game
 
 -- opts: kind "duel"|"group"|"solo" (practice: roll down alone), mode "first"|"elim" (groups), start, stake (copper per player),
--- players (short names, in turn order), host, id. A duel's first roll may come from either player.
+-- players (short names, in turn order; players[1] rolls first), host, id.
 function Game.New(opts)
   local g = setmetatable({}, Game)
   g.kind = opts.kind or "group"
@@ -22,7 +22,6 @@ function Game.New(opts)
   g.turn = 1
   g.state = "playing"
   g.history = {}
-  g.firstRoll = true
   return g
 end
 
@@ -37,10 +36,10 @@ function Game:Alive()
   return t
 end
 
--- Who rolls next and the range they roll. A duel's opening roll is open to both players.
+-- Who rolls next and the range they roll. players[1] opens: in a duel, the challenged player, whose
+-- first roll accepts the challenge.
 function Game:Expect()
   if self.state ~= "playing" then return nil end
-  if self.kind == "duel" and self.firstRoll then return nil, self.max end
   return self.players[self.turn], self.max
 end
 
@@ -94,7 +93,6 @@ function Game:OnRoll(name, roll, low, high)
   local ev = { player = name, roll = roll, max = high, aliveBefore = aliveBefore }
   self.history[#self.history + 1] = { player = name, roll = roll, max = high }
   local i = indexOf(self.players, name)
-  self.firstRoll = false
 
   if roll > 1 then
     ev.result = "survive"

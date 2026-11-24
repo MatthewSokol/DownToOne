@@ -83,11 +83,18 @@ end
 -- C_Timer: callbacks queue up; RUN_TIMERS() drains them (including ones they add), like time passing.
 local timers = {}
 STUB_NOW = 1000
+-- Timers longer than 10 s (timeouts) wait until EXPIRE() runs them.
+local later = {}
 C_Timer = {
-  After = function(_, fn) timers[#timers + 1] = fn end,
-  NewTimer = function(_, fn) local t = { Cancel = function(self) self.cancelled = true end }
-    timers[#timers + 1] = function() if not t.cancelled then fn(t) end end; return t end,
+  After = function(d, fn) if d > 10 then later[#later + 1] = fn else timers[#timers + 1] = fn end end,
+  NewTimer = function(d, fn) local t = { Cancel = function(self) self.cancelled = true end }
+    C_Timer.After(d, function() if not t.cancelled then fn(t) end end); return t end,
 }
+function EXPIRE()
+  for _, fn in ipairs(later) do timers[#timers + 1] = fn end
+  later = {}
+  RUN_TIMERS()
+end
 function RUN_TIMERS()
   local n = 0
   while #timers > 0 and n < 1000 do
@@ -206,7 +213,7 @@ issecretvalue = function() return false end
 local OPTIONAL = { LAST_CHAT = true, DownToOneDB = true, GetAddOnMetadata = true, MenuUtil = true,
   InterfaceOptions_AddCategory = true, STUB_ROLL = true, STUB_TRADE_ASKED = true, STUB_LAST_SOUND = true,
   STUB_OPENED = true, STUB_CATEGORY = true, LibStub = true, MoneyInputFrame_SetCopper = true,
-  TradePlayerInputMoneyFrame = true, StaticPopup_Show = true }
+  TradePlayerInputMoneyFrame = true, StaticPopup_Show = true, C_InputInterfaceStyle = true }
 setmetatable(_G, { __index = function(_, k)
   if OPTIONAL[k] then return nil end
   print("UNDEFINED global read: " .. tostring(k))
@@ -254,3 +261,5 @@ end
 function SETTLE()
   for _ = 1, 20 do UPDATE(DownToOneFrame, 4); RUN_TIMERS() end
 end
+GetCVar = function() return "0" end
+Enum = {}

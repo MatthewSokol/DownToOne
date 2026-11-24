@@ -10,3 +10,6 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 - Practice mode (`/dto practice`): roll down to 1 on your own.
 - Screen flashes: red when a player is eliminated (or you lose a duel), blue when you survive your roll, green when someone wins. You see a group game as a duel once you're in the final two.
 - A big flashing YOU WON banner with the amount you won. `/dto flash red|blue|green|won` previews them.
+- Group deathrolls: open a lobby, and players join by clicking Join (with the addon) or typing 1 in party or raid chat. The host starts, and the rolling order is announced.
+- Duels: challenge your target or a player in chat. They accept by rolling first, with the addon's Roll button or a plain `/roll`.
+- Right-click menus: your own portrait starts a group deathroll or practice, another player's portrait (target, party, raid, focus, chat name) starts a duel.

@@ -19,8 +19,8 @@ Every row has an outline id so you can point at it ("2.3.2 failed"). A problem y
 - 2.1.5 The keybinding (Key Bindings → AddOns → Down to One → Roll my turn) and `/dto roll` each roll once.
 - 2.1.6 `/dto flash red`, `blue`, `green` and `won` preview each flash; `won` shows the big pulsing YOU WON 25g.
 - 2.1.7 Settings: turning off Screen flashes stops the wash but keeps the banner. Turning on Fast mode (Advanced) reveals at once.
-- 2.1.9 Auto-roll (Advanced): `/dto practice 100` then roll once. Each next turn rolls by itself after the reveal and stops at 1. With it off again, nothing rolls without your click.
 - 2.1.8 Right-click your own portrait: "Practice deathroll" is in the menu, plus "Start group deathroll" in a group.
+- 2.1.9 Auto-roll (Advanced): `/dto practice 100` then roll once. Each next turn rolls by itself after the reveal and stops at 1. With it off again, nothing rolls without your click.
 
 ### 2.2 Duel (needs a second player)
 

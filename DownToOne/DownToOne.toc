@@ -16,3 +16,4 @@ UI.lua
 Flash.lua
 Lobby.lua
 Menus.lua
+Settings.lua

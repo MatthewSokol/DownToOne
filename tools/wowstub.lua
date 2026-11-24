@@ -263,3 +263,13 @@ function SETTLE()
 end
 GetCVar = function() return "0" end
 Enum = {}
+
+-- UIDropDownMenu: Initialize keeps the builder; DROPDOWN(dd) builds it and returns the buttons.
+UIDropDownMenu_SetWidth = function() end
+UIDropDownMenu_SetText = function(dd, text) rawset(dd, "__ddtext", text) end
+UIDropDownMenu_CreateInfo = function() return {} end
+UIDropDownMenu_Initialize = function(dd, fn) rawset(dd, "__init", fn) end
+CloseDropDownMenus = function() end
+local ddButtons
+UIDropDownMenu_AddButton = function(info) ddButtons[#ddButtons + 1] = info end
+function DROPDOWN(dd) ddButtons = {}; rawget(dd, "__init")(dd, 1); return ddButtons end

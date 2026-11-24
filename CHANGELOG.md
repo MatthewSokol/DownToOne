@@ -13,3 +13,4 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 - Group deathrolls: open a lobby, and players join by clicking Join (with the addon) or typing 1 in party or raid chat. The host starts, and the rolling order is announced.
 - Duels: challenge your target or a player in chat. They accept by rolling first, with the addon's Roll button or a plain `/roll`.
 - Right-click menus: your own portrait starts a group deathroll or practice, another player's portrait (target, party, raid, focus, chat name) starts a duel.
+- Settings page (`/dto settings` or `/dto options`): starting number, stake, group mode, screen flashes, sounds and chat logging. Fast mode, which skips the suspense, is tucked under Advanced.

@@ -22,6 +22,11 @@ When you're one of the last two in a group game, it plays like a duel for you.
 
 Players without the addon can still play: they roll with the normal `/roll`, and the addon reads the server's roll lines, which can't be faked.
 
+### Advanced settings
+
+- **Fast mode** reveals rolls at once, with no suspense spin.
+- **Auto-roll** rolls your turn by itself a moment after the last roll is revealed. It's off by default. Accepting a challenge, joining a lobby and paying always take your click.
+
 ## Screen flashes
 
 | Flash | When |

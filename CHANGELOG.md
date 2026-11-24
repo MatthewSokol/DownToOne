@@ -16,3 +16,7 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 - Settings page (`/dto settings` or `/dto options`): starting number, stake, group mode, screen flashes, sounds and chat logging. Fast mode, which skips the suspense, is tucked under Advanced.
 - Stakes: when you lose, the window shows who you owe. One click opens the trade, the next puts the gold in, and you press Trade yourself. Elimination games collect buy-ins to the host first, and the host pays the pot to the winner.
 - A ledger of unpaid stakes: `/dto ledger`, `/dto pay`, `/dto forgive <name>`.
+- Auto-roll, off by default under Settings → Advanced: rolls your turn by itself after the last reveal. Joining, accepting and paying still take your click.
+
+### Fixed
+- A double click (or a late auto-roll) can no longer roll twice in one turn.

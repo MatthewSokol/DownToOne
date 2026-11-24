@@ -16,4 +16,5 @@ Pipeline: `.devroutine/pipeline.json`, run with the dev-routine skill (`pipeline
 
 - Rolls come only from the server's `CHAT_MSG_SYSTEM` roll lines (`RANDOM_ROLL_RESULT`), never from addon messages, so nobody can fake a roll.
 - Every roll, trade and payment is one click by the player (wow-mod-dev ground rule 2). The addon never accepts a trade.
+- One exception, which the user asked for and confirmed: **auto-roll** (`autoRoll`, off by default, under Advanced) rolls the player's own turn in a game they already started, joined or accepted. It never accepts a challenge, joins a lobby, opens a trade or moves gold, and it never rolls twice in a turn (`g.sentAt`).
 - Chat text and roll lines can be secret values in restricted content: check `issecretvalue` before reading them.

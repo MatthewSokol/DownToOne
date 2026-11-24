@@ -56,10 +56,18 @@ function ns.OpenGroupLobby()
   ns.UI.Show()
 end
 
+-- The host sends the roster; a "+" after a name means that player's buy-in arrived.
 local function Roster(L)
-  if L.host == Me() then Send(("R:%s:%s"):format(L.id, table.concat(L.players, ",")), L.chan) end
+  if L.host == Me() then
+    local names = {}
+    for i, name in ipairs(L.players) do
+      names[i] = name .. ((L.paid and (L.paid[name] or 0) >= L.stake and L.stake > 0) and "+" or "")
+    end
+    Send(("R:%s:%s"):format(L.id, table.concat(names, ",")), L.chan)
+  end
   ns.UI.Refresh()
 end
+ns.SendRoster = Roster
 
 local function AddPlayer(L, name)
   if Contains(L.players, name) then return end
@@ -177,8 +185,12 @@ local function OnAddonMessage(msg, chan, sender)
       stake = tonumber(p[5]) or 0, players = { from }, chan = chan }
     ns.UI.Show()
   elseif kind == "R" and L and L.id == id and L.host == from then
-    L.players = {}
-    for name in (p[3] or ""):gmatch("[^,]+") do L.players[#L.players + 1] = name end
+    L.players, L.paid = {}, {}
+    for name in (p[3] or ""):gmatch("[^,]+") do
+      local short, paid = name:match("^(.-)(%+?)$")
+      L.players[#L.players + 1] = short
+      if paid == "+" then L.paid[short] = L.stake end
+    end
     ns.UI.Refresh()
   elseif kind == "J" and L and L.id == id and L.host == Me() then
     AddPlayer(L, from)

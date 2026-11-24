@@ -82,9 +82,11 @@ function ns.UI.Refresh()
   if not frame then return end
   local g = ns.game
   -- A lobby or an incoming challenge takes the window over while no game is being played.
-  if ns.LobbyView and not (g and g.state == "playing") and ns.LobbyView(ns.UI.w) then return end
+  -- (Not while rolls are still being revealed: the engine is ahead of the screen until they play out.)
+  local busy = revealing or #queue > 0
+  if ns.LobbyView and not (g and (g.state == "playing" or busy)) and ns.LobbyView(ns.UI.w) then return end
   ns.UI.w.alt:Hide()
-  idle:SetShown(not g or g.state ~= "playing")
+  idle:SetShown((not g or g.state ~= "playing") and not busy)
   if not g then
     headText:SetText("No game running")
     turnText:SetText("Right-click a portrait to start one")
@@ -108,7 +110,8 @@ function ns.UI.Refresh()
   end
   local mine = g:IsMyTurn(Me()) and not revealing
   rollBtn:SetEnabled(mine)
-  rollBtn:SetText(g.state == "playing" and ("Roll 1-" .. g.max) or "Game over")
+  if busy then rollBtn:SetText("Rolling...")
+  else rollBtn:SetText(g.state == "playing" and ("Roll 1-" .. g.max) or "Game over") end
   if revealing then
     turnText:SetText("...")
   elseif g.state == "cancelled" then

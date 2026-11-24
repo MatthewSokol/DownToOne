@@ -13,3 +13,4 @@ Core.lua
 Rolls.lua
 Game.lua
 UI.lua
+Flash.lua

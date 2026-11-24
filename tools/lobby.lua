@@ -36,7 +36,7 @@ EXPECT("guest sees the lobby", ns.lobby and ns.lobby.host == "Brisa" and ns.lobb
 DownToOneRollButton:Click()
 EXPECT("Join sends J", lastAddon().msg == "J:4242")
 FIRE("CHAT_MSG_ADDON", "DownToOne", "R:4242:Brisa,Aldren", "PARTY", "Brisa")
-EXPECT("roster from the host", #ns.lobby.players == 2 and not DownToOneRollButton:IsEnabled())
+EXPECT("roster from the host; joined, so the button asks for the buy-in", #ns.lobby.players == 2 and DownToOneRollButton:GetText():find("Pay buy-in", 1, true))
 FIRE("CHAT_MSG_ADDON", "DownToOne", "R:4242:Mallory", "PARTY", "Corvin")
 EXPECT("roster from someone else ignored", #ns.lobby.players == 2)
 FIRE("CHAT_MSG_ADDON", "DownToOne", "S:4242:500:elim:20000:Brisa,Aldren", "PARTY", "Brisa")

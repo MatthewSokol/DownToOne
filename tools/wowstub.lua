@@ -116,6 +116,8 @@ STUB_TARGET = nil
 UnitName = function(unit)
   if unit == "player" then return STUB_PLAYER end
   if unit == "target" then return STUB_TARGET end
+  if unit == "NPC" then return STUB_TRADE and STUB_TRADE.with end
+  if unit == "focus" then return nil end
   local i = unit:match("^party(%d)$") or unit:match("^raid(%d+)$")
   if i then
     if unit:find("party") then return STUB_GROUP[tonumber(i) + 1] end
@@ -213,7 +215,7 @@ issecretvalue = function() return false end
 local OPTIONAL = { LAST_CHAT = true, DownToOneDB = true, GetAddOnMetadata = true, MenuUtil = true,
   InterfaceOptions_AddCategory = true, STUB_ROLL = true, STUB_TRADE_ASKED = true, STUB_LAST_SOUND = true,
   STUB_OPENED = true, STUB_CATEGORY = true, LibStub = true, MoneyInputFrame_SetCopper = true,
-  TradePlayerInputMoneyFrame = true, StaticPopup_Show = true, C_InputInterfaceStyle = true }
+  TradePlayerInputMoneyFrame = true, StaticPopup_Show = true, C_InputInterfaceStyle = true, STUB_TARGET = true }
 setmetatable(_G, { __index = function(_, k)
   if OPTIONAL[k] then return nil end
   print("UNDEFINED global read: " .. tostring(k))
@@ -273,3 +275,15 @@ CloseDropDownMenus = function() end
 local ddButtons
 UIDropDownMenu_AddButton = function(info) ddButtons[#ddButtons + 1] = info end
 function DROPDOWN(dd) ddButtons = {}; rawget(dd, "__init")(dd, 1); return ddButtons end
+
+-- Trades: OPEN_TRADE(name) as if the window opened with them; COMPLETE_TRADE(theirs) finishes it,
+-- with the events in the client's order (money, close, then "Trade complete").
+function OPEN_TRADE(name) STUB_TRADE = { with = name, mine = 0, theirs = 0 }; FIRE("TRADE_SHOW"); RUN_TIMERS() end
+function COMPLETE_TRADE(theirs)
+  STUB_TRADE.theirs = theirs or 0
+  FIRE("TRADE_MONEY_CHANGED"); FIRE("TRADE_ACCEPT_UPDATE", 1, 1)
+  FIRE("TRADE_CLOSED")
+  FIRE("UI_INFO_MESSAGE", 0, ERR_TRADE_COMPLETE)
+  STUB_TRADE = nil
+  RUN_TIMERS()
+end

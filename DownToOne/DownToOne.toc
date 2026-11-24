@@ -17,3 +17,4 @@ Flash.lua
 Lobby.lua
 Menus.lua
 Settings.lua
+Bet.lua

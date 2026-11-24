@@ -30,9 +30,24 @@ Players without the addon can still play: they roll with the normal `/roll`, and
 | Blue | You survive your roll |
 | Green | You win, or someone wins a group game |
 
+## Stakes and payouts
+
+Set a stake in the settings (for example `5g`). When a game ends, the window shows who you owe:
+
+1. Click **Open trade with <name>**. Stand close: the trade opens with them.
+2. Click **Put 5g in trade**, or use the button under the trade window.
+3. Press **Trade** yourself. The addon never accepts a trade for you.
+
+In an elimination game with a stake, everyone pays the buy-in to the host before the first roll. The host sees who has paid. Guests get a **Pay buy-in** button. When the game ends, the host pays the pot to the winner the same way.
+
+Anything unpaid stays in the ledger: `/dto ledger` shows it, `/dto pay` picks it up again, `/dto forgive <name>` clears it.
+
 ## Commands
 
 - `/dto` opens the window, `/dto settings` (or `options`) opens the settings.
+- `/dto group`, `/dto duel [name]`, `/dto practice [start]`, `/dto roll`, `/dto cancel`
+- `/dto pay`, `/dto ledger`, `/dto forgive <name>`, `/dto start anyway` (start an elimination lobby before every buy-in arrives)
+- `/dto flash red|blue|green|won` previews the flashes.
 - `/dto log off|basic|verbose` sets how much the addon logs to chat.
 
 ## License

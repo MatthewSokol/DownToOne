@@ -14,3 +14,5 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 - Duels: challenge your target or a player in chat. They accept by rolling first, with the addon's Roll button or a plain `/roll`.
 - Right-click menus: your own portrait starts a group deathroll or practice, another player's portrait (target, party, raid, focus, chat name) starts a duel.
 - Settings page (`/dto settings` or `/dto options`): starting number, stake, group mode, screen flashes, sounds and chat logging. Fast mode, which skips the suspense, is tucked under Advanced.
+- Stakes: when you lose, the window shows who you owe. One click opens the trade, the next puts the gold in, and you press Trade yourself. Elimination games collect buy-ins to the host first, and the host pays the pot to the winner.
+- A ledger of unpaid stakes: `/dto ledger`, `/dto pay`, `/dto forgive <name>`.

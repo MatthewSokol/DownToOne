@@ -1,0 +1,12 @@
+## Interface: 16001
+## Title: Down to One
+## Notes: Graphical deathrolls: duel your target or roll with the whole party on a shrinking bar. Click to roll, screen flashes, stakes and one-click payouts.
+## Author: MatthewSokol
+## Version: @project-version@
+## OptionalDeps: !Mechanic
+## SavedVariables: DownToOneDB
+## IconTexture: Interface\AddOns\DownToOne\Icon
+## Category: Miscellaneous
+## X-License: MIT
+
+Core.lua

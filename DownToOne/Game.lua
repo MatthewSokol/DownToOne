@@ -6,7 +6,7 @@ local Game = {}
 Game.__index = Game
 ns.Game = Game
 
--- opts: kind "duel"|"group", mode "first"|"elim" (groups), start, stake (copper per player),
+-- opts: kind "duel"|"group"|"solo" (practice: roll down alone), mode "first"|"elim" (groups), start, stake (copper per player),
 -- players (short names, in turn order), host, id. A duel's first roll may come from either player.
 function Game.New(opts)
   local g = setmetatable({}, Game)
@@ -105,7 +105,9 @@ function Game:OnRoll(name, roll, low, high)
     self.out[name] = true
     ev.loser = name
     local alive = self:Alive()
-    if self.mode == "first" or #alive <= 1 then
+    if self.kind == "solo" then
+      self.state, ev.over, ev.winners, self.winners = "over", true, {}, {}
+    elseif self.mode == "first" or #alive <= 1 then
       self.state = "over"
       ev.over = true
       if self.mode == "first" then
@@ -162,6 +164,10 @@ function Game:Reaction(ev, me)
   end
 
   -- Someone rolled a 1.
+  if self.kind == "solo" then
+    steps[#steps + 1] = { flash = "red", text = "DOWN TO ONE", big = true, sub = #self.history .. " rolls" }
+    return steps
+  end
   if view == "duel" then
     if ev.player == me then
       local owe = self.mode == "first" and self:Payout().loserPays or nil
@@ -200,7 +206,7 @@ ns.On("RAW_ROLL", function(name, roll, low, high)
     ns.Log("verbose", "roll ignored (%s): %s %d (%d-%d)", why, name, roll, low, high)
     return
   end
-  ns.Log("basic", "%s rolls %d (1-%d)%s", name, roll, high, ev.result == "out" and " and is out" or "")
+  ns.Log("verbose", "%s rolls %d (1-%d)%s", name, roll, high, ev.result == "out" and " and is out" or "")
   ns.Fire("ROLL", g, ev)
   if ev.over then ns.Fire("GAME_OVER", g, ev) end
 end)

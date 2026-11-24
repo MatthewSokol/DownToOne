@@ -235,3 +235,22 @@ function LOGIN()
 end
 
 function SLASH(msg) CALL("/dto " .. msg, SlashCmdList.DOWNTOONE, msg); RUN_TIMERS() end
+
+tinsert, tremove = table.insert, table.remove
+wipe = function(t) for k in pairs(t) do t[k] = nil end return t end
+UISpecialFrames = {}
+
+-- Runs a frame's OnUpdate for `seconds` of game time, in 50 ms steps (spins, glides, flashes).
+function UPDATE(f, seconds)
+  local fn = rawget(f, "__s_OnUpdate")
+  local t = 0
+  while fn and t < seconds do
+    CALL("OnUpdate " .. rawget(f, "__name"), fn, f, 0.05)
+    t = t + 0.05
+    fn = rawget(f, "__s_OnUpdate")
+  end
+end
+-- Plays out every pending reveal: the spin, then the timers after it.
+function SETTLE()
+  for _ = 1, 20 do UPDATE(DownToOneFrame, 4); RUN_TIMERS() end
+end

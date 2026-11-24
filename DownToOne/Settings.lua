@@ -111,8 +111,10 @@ local function Create()
 
   -- Buried on purpose: suspense is the point.
   local adv = Label("|cff999999Advanced|r", logL, 0, -40)
-  Check("DownToOneFastCheck", "Fast mode: reveal rolls at once (no suspense)",
+  local fast = Check("DownToOneFastCheck", "Fast mode: reveal rolls at once (no suspense)",
     "Skips the spin before each roll is shown. You still click Roll yourself.", "fast", adv)
+  Check("DownToOneAutoCheck", "Auto-roll: roll for me when it's my turn",
+    "Rolls your turn by itself, a moment after the last roll is revealed. Accepting a challenge and joining a game still take your click.", "autoRoll", fast)
 
   panel:SetScript("OnShow", function() for _, c in ipairs(controls) do c.Sync() end end)
 

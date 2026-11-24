@@ -157,10 +157,28 @@ local function Spin(max, duration, done)
   end)
 end
 
+-- Auto-roll (off by default, under Advanced): once nothing is left to reveal and it's my turn, roll
+-- after a short pause. It only rolls in a game the player already started, joined or accepted.
+local AUTO_DELAY = 0.8
+function ns.UI.MaybeAutoRoll()
+  if not ns.db.autoRoll then return end
+  local g = ns.game
+  if not (g and g:IsMyTurn(Me())) or revealing or #queue > 0 then return end
+  local max = g.max
+  C_Timer.After(AUTO_DELAY, function()
+    -- Still the same turn, nothing revealing, setting still on: roll.
+    if ns.db.autoRoll and ns.game == g and g.max == max and g:IsMyTurn(Me()) and not revealing and #queue == 0 then
+      ns.Log("basic", "auto-roll 1-%d", max)
+      ns.RollMine()
+    end
+  end)
+end
+
 local function Finish()
   revealing = false
   ns.UI.Refresh()
   ns.UI.Pump()
+  ns.UI.MaybeAutoRoll()
 end
 
 local function Reveal(item)
@@ -296,9 +314,13 @@ local function Create()
 end
 
 -- One click, one roll: the range is the game's current number.
+-- One roll per turn: a roll already sent (its line not back from the server yet) blocks another,
+-- so a double click or a late auto-roll can't roll twice.
 function ns.RollMine()
   local g = ns.game
   if not (g and g:IsMyTurn(Me())) or revealing then return end
+  if g.sentAt == #g.history then return end
+  g.sentAt = #g.history
   RandomRoll(1, g.max)
 end
 
@@ -312,6 +334,7 @@ function ns.StartGame(g)
   frame:Show()
   ns.UI.Refresh()
   ns.Fire("GAME_START", g)
+  ns.UI.MaybeAutoRoll()
   Sound("READY_CHECK")
 end
 

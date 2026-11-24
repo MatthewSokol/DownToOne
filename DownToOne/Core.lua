@@ -13,6 +13,7 @@ local DEFAULTS = {
   mode = "first",      -- group mode: "first" (first to 1 loses, pays everyone) or "elim" (elimination pot)
   stake = 0,           -- copper per player; 0 plays for fun
   fast = false,        -- skip the suspense reveal (buried in settings)
+  autoRoll = false,    -- roll my turn by itself (buried in settings; the player asked for it)
   flash = true,        -- full-screen color flashes
   sound = true,
 }

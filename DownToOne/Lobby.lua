@@ -156,6 +156,7 @@ local function AcceptIncoming()
   if not c then return end
   local g = ns.Game.New({ kind = "duel", start = c.start, stake = c.stake, players = { Me(), c.short }, host = c.short, id = c.id })
   ns.StartGame(g)
+  g.sentAt = 0
   RandomRoll(1, c.start) -- this click is the roll: rolling is accepting
 end
 

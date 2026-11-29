@@ -16,6 +16,7 @@ Forever
 ## CurseForge
 main: Minigames
 additional: Chat & Communication
+project-id: 1840850
 
 ## Logo
 docs/logo.png

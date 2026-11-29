@@ -1,6 +1,6 @@
 # Down to One
 
-Graphical deathrolls for WoW Forever. Duel the player you have targeted, or roll with your whole party or raid on a shrinking bar. Everyone clicks their own roll, the reveal builds suspense, and the screen flashes on every turn. A big **YOU WON** banner shows what you took home.
+Graphical deathrolls for WoW Forever. Duel the player you have targeted, or roll with your whole party or raid. Every roll adds a bar to a ladder, each one shorter than the last, so you watch the whole fall to 1. Everyone clicks their own roll, the reveal builds suspense, and the screen flashes on every turn. A big **YOU WON** banner shows what you took home.
 
 ## How deathroll works
 

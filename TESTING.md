@@ -13,7 +13,7 @@ Every row has an outline id so you can point at it ("2.3.2 failed"). A problem y
 ### 2.1 Solo
 
 - 2.1.1 `/dto practice 100`: the bar is full and the Roll button says "Roll 1-100". Nothing rolls until you click.
-- 2.1.2 Click Roll: the number spins and slows, ticking, then reveals. The bar shrinks and a blue flash plus "You survive" show.
+- 2.1.2 Click Roll: a new bar appears under the last one, as wide as it, while the number spins and slows, ticking. Then the bar shrinks to the roll, with a blue flash and "You survive". Earlier bars stay, so you see every roll.
 - 2.1.3 Roll down to 1: a red flash and "DOWN TO ONE" with the number of rolls.
 - 2.1.4 Below 20 the spin lasts longer. Near 1 the bar turns amber, then red, and the number turns red.
 - 2.1.5 The keybinding (Key Bindings → AddOns → Down to One → Roll my turn) and `/dto roll` each roll once.

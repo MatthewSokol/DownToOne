@@ -44,13 +44,13 @@ end
 
 function ns.ChatLevel()
   local db = ns.db
-  return (db and LOG_LEVELS[db.chatLog or ""] and db.chatLog) or (ns.IsDevBuild() and "basic" or "off")
+  return (db and LOG_LEVELS[db.chatLog or ""] and db.chatLog) or "off"
 end
 
 local function LogText()
   local level = ns.ChatLevel()
   if ns.db and LOG_LEVELS[ns.db.chatLog or ""] then return level end
-  return level .. (ns.IsDevBuild() and " (the default for a dev build)" or " (the default)")
+  return level .. " (the default)"
 end
 
 -- Every logged line is kept (the last 200) for Mechanic's console, whatever the chat level.

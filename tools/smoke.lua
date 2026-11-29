@@ -11,7 +11,7 @@ for v, dev in pairs({ ["@project-version@"] = true, ["v1.0.3-2-gabc1234"] = true
   ["abc1234"] = true, ["candidate/v1.0.0"] = true, ["dev"] = true, [""] = true, ["1.2.0"] = false, ["v1.2.0"] = false }) do
   EXPECT("IsDevVersion(" .. v .. ")", ns.IsDevVersion(v) == dev)
 end
-EXPECT("dev build logs at basic", ns.ChatLevel() == "basic", ns.ChatLevel())
+EXPECT("logging is off by default, on every build", ns.ChatLevel() == "off", ns.ChatLevel())
 SLASH("log verbose")
 EXPECT("/dto log verbose saved", DownToOneDB.chatLog == "verbose")
 SLASH("debug")

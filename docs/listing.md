@@ -22,6 +22,8 @@ project-id: 1840850
 docs/logo.png
 
 ## Screenshots
+- docs/screenshots/ladder.png | Every roll adds a shorter bar, all the way down to 1.
+- docs/screenshots/won.png | The winner's screen: a green flash and YOU WON with the gold.
 
 ## Description
 README.md

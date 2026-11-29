@@ -2,6 +2,8 @@
 
 Deathroll duels and party gold games in WoW Forever, on a ladder of shrinking bars. Challenge your target or roll with the whole group. Every roll spins before it's revealed, the screen flashes, and the winner gets a big **YOU WON** banner with the gold they took. You click your own rolls, and the stake is paid with two clicks.
 
+![Every roll adds a shorter bar, all the way down to 1](docs/screenshots/ladder.png)
+
 ## What makes Down to One different
 
 - **Every roll stays on screen.** Each roll adds a bar under the last one, starting as wide as it and shrinking to the new number, so you see the whole fall to 1.
@@ -37,6 +39,7 @@ Deathroll duels and party gold games in WoW Forever, on a ladder of shrinking ba
 | Red | A player is eliminated in a group game, or you lose a duel |
 | Blue | You survive your roll |
 | Green | You win, or someone wins a group game |
+![The winner's screen: a green flash and YOU WON with the gold](docs/screenshots/won.png)
 
 ## Stakes and payouts
 

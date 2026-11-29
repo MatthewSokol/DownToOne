@@ -50,7 +50,7 @@ function ns.OpenGroupLobby()
   local db = ns.db
   ns.lobby = { id = NewId(), host = Me(), start = db.start, mode = db.mode, stake = db.stake, players = { Me() }, chan = chan }
   local L = ns.lobby
-  Send(("L:%s:%d:%s:%d"):format(L.id, L.start, L.mode, L.stake), chan)
+  Send(("L:%s:%d:%s:%d:%s"):format(L.id, L.start, L.mode, L.stake, ns.MyFullName()), chan)
   Say(("Down to One: %s. Type 1 to join, -1 to leave!"):format(Describe(L.start, L.mode, L.stake)), chan)
   ns.Log("basic", "lobby open: %s", Describe(L.start, L.mode, L.stake))
   ns.UI.Show()
@@ -89,7 +89,7 @@ function ns.StartLobby()
   if #L.players < 2 then return ns.Print("you need at least two players.") end
   if ns.CanStart and not ns.CanStart(L) then return end
   Send(("S:%s:%d:%s:%d:%s"):format(L.id, L.start, L.mode, L.stake, table.concat(L.players, ",")), L.chan)
-  Say(("Down to One: rolling order %s. %s, /roll %d!"):format(table.concat(L.players, " > "), L.players[1], L.start), L.chan)
+  Say(("Down to One: rolling order %s. %s, /roll %d!"):format(ns.DisplayList(L.players, " > "), ns.Display(L.players[1]), L.start), L.chan)
   ns.lobby = nil
   ns.StartGame(ns.Game.New({ kind = "group", mode = L.mode, start = L.start, stake = L.stake, players = L.players,
     host = L.host, id = L.id }))
@@ -132,12 +132,12 @@ function ns.ChallengeDuel(unit, fullName)
   local g = ns.Game.New({ kind = "duel", start = db.start, stake = db.stake, players = { short, Me() }, host = Me() })
   g.waiting, g.whisper = true, full
   ns.StartGame(g)
-  Send(("D:%s:%d:%d"):format(g.id, g.start, g.stake), "WHISPER", full)
+  Send(("D:%s:%d:%d:%s"):format(g.id, g.start, g.stake, ns.MyFullName()), "WHISPER", full)
   Say(("Down to One: deathroll duel from %d%s? /roll %d to accept."):format(g.start,
     g.stake > 0 and (" for " .. ns.MoneyText(g.stake)) or "", g.start), "WHISPER", full)
   C_Timer.After(DUEL_TIMEOUT, function()
     if ns.game == g and g.state == "playing" and #g.history == 0 then
-      g.state, g.why = "cancelled", short .. " didn't roll in time"
+      g.state, g.why = "cancelled", ns.Display(short) .. " didn't roll in time"
       ns.UI.Refresh()
     end
   end)
@@ -178,10 +178,14 @@ end
 
 local function OnAddonMessage(msg, chan, sender)
   local from = ns.ShortName(sender)
+  ns.LearnName(sender)
   if from == Me() then return end
   local p = Split(msg)
   local kind, id = p[1], p[2]
   local L = ns.lobby
+  -- The last field of L, J and D carries the sender's full name (with a surname, where there is one).
+  local fullField = (kind == "L" and p[6]) or (kind == "J" and p[3]) or (kind == "D" and p[5])
+  if fullField and ns.ShortName(fullField) == from then ns.LearnName(fullField) end
   if kind == "L" and not (ns.game and ns.game.state == "playing") then
     ns.lobby = { id = id, host = from, start = tonumber(p[3]) or 1000, mode = p[4] == "elim" and "elim" or "first",
       stake = tonumber(p[5]) or 0, players = { from }, chan = chan }
@@ -213,8 +217,8 @@ local function OnAddonMessage(msg, chan, sender)
   elseif kind == "N" then
     local g = ns.game
     if g and g.id == id and g.state == "playing" and #g.history == 0 then
-      g.state, g.why = "cancelled", from .. " declined"
-      ns.Print("%s declined the duel.", from)
+      g.state, g.why = "cancelled", ns.Display(from) .. " declined"
+      ns.Print("%s declined the duel.", ns.Display(from))
       ns.UI.Refresh()
     end
   end
@@ -226,6 +230,7 @@ local function OnGroupChat(text, sender)
   if not (L and L.host == Me()) then return end
   if issecretvalue and (issecretvalue(text) or issecretvalue(sender)) then return end
   text = (text or ""):match("^%s*(.-)%s*$")
+  ns.LearnName(sender)
   if text == "1" then AddPlayer(L, ns.ShortName(sender))
   elseif text == "-1" then RemovePlayer(L, ns.ShortName(sender)) end
 end
@@ -237,7 +242,7 @@ function ns.LobbyView(w)
   if c then
     w.idle:Hide()
     w.layout(nil)
-    w.head:SetText(c.short .. " challenges you to a duel")
+    w.head:SetText(ns.Display(c.short) .. " challenges you to a duel")
     w.turn:SetText(("from %d%s"):format(c.start, c.stake > 0 and ("  ·  stake " .. ns.MoneyText(c.stake)) or ""))
     w.roll:SetText("Roll 1-" .. c.start .. " to accept")
     w.roll:Enable()
@@ -247,11 +252,11 @@ function ns.LobbyView(w)
   end
   if not L then return false end
   w.idle:Hide()
-  w.head:SetText((L.host == Me() and "Your lobby: " or (L.host .. "'s lobby: ")) .. Describe(L.start, L.mode, L.stake))
+  w.head:SetText((L.host == Me() and "Your lobby: " or (ns.Display(L.host) .. "'s lobby: ")) .. Describe(L.start, L.mode, L.stake))
   w.layout(L)
   for i, name in ipairs(L.players) do
     local mark = ns.LobbyMark and ns.LobbyMark(L, name) or ""
-    w.rows[i]:SetText(name .. (name == L.host and "  (host)" or "") .. mark)
+    w.rows[i]:SetText(ns.Display(name) .. (name == L.host and "  (host)" or "") .. mark)
   end
   w.number(L.start, L.start)
   local joined = Contains(L.players, Me())
@@ -261,7 +266,7 @@ function ns.LobbyView(w)
     w.roll:SetEnabled(#L.players >= 2)
     w.alt:SetText("Cancel")
   else
-    w.turn:SetText("Waiting for " .. L.host .. " to start")
+    w.turn:SetText("Waiting for " .. ns.Display(L.host) .. " to start")
     w.roll:SetText(joined and "Joined" or "Join")
     w.roll:SetEnabled(not joined)
     w.alt:SetText("Leave")
@@ -275,7 +280,7 @@ function ns.LobbyClick()
   local L = ns.lobby
   if not L then return false end
   if L.host == Me() then ns.StartLobby()
-  elseif not Contains(L.players, Me()) then Send("J:" .. L.id, L.chan) end
+  elseif not Contains(L.players, Me()) then Send("J:" .. L.id .. ":" .. ns.MyFullName(), L.chan) end
   return true
 end
 

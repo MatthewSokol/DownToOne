@@ -85,6 +85,46 @@ function ns.Me()
   return ns.ShortName((UnitName("player")))
 end
 
+-- Full names. Some clients give characters a surname ("Name Surname"), shown in roll lines. Games
+-- match players by their short name (the key); the full name is shown wherever a player appears,
+-- once the addon has seen it in a roll line, chat or another player's addon message. Kept in
+-- DownToOneDB.names so they're known before the first roll next time.
+ns.fullNames = {}
+function ns.LearnName(raw)
+  if type(raw) ~= "string" or (issecretvalue and issecretvalue(raw)) then return end
+  local full = raw:gsub("%-.*$", ""):match("^%s*(.-)%s*$")
+  local key = ns.ShortName(full)
+  if not key or not full:find(" ", 1, true) or ns.fullNames[key] == full then return end
+  ns.fullNames[key] = full
+  if ns.db then
+    ns.db.names = ns.db.names or {}
+    ns.db.names[key] = full
+  end
+end
+
+function ns.Display(key)
+  if not key then return "?" end
+  return ns.fullNames[key] or key
+end
+
+function ns.DisplayList(list, sep)
+  local t = {}
+  for i, name in ipairs(list or {}) do t[i] = ns.Display(name) end
+  return table.concat(t, sep or ", ")
+end
+
+-- The player's own full name: UnitName's second value is a surname on clients that have them (it
+-- is never a realm for "player"), or the first value may already hold both.
+function ns.MyFullName()
+  local name, second = UnitName("player")
+  if second and second ~= "" and not (GetRealmName and second == GetRealmName()) then
+    ns.LearnName(name .. " " .. second)
+  elseif name then
+    ns.LearnName(name)
+  end
+  return ns.Display(ns.Me())
+end
+
 -- Money as text: 12g 34s 5c, with zero parts left out.
 function ns.MoneyText(copper)
   copper = math.floor(copper or 0)
@@ -166,6 +206,8 @@ boot:SetScript("OnEvent", function(self, event, name)
     if db[k] == nil then db[k] = v end
   end
   ns.db = db
+  for key, full in pairs(db.names or {}) do ns.fullNames[key] = full end
+  ns.MyFullName()
   for _, fn in ipairs(inits) do
     local ok, err = pcall(fn)
     if not ok then Print("|cffff4040startup error:|r %s", tostring(err)) end

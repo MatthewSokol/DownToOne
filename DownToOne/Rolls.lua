@@ -68,5 +68,6 @@ f:SetScript("OnEvent", function(_, _, text)
   local name, roll, low, high = ns.ParseRoll(text)
   if not name then return end
   ns.Log("verbose", "roll seen: %s %d (%d-%d)", name, roll, low, high)
+  ns.LearnName(name)
   ns.Fire("RAW_ROLL", ns.ShortName(name), roll, low, high)
 end)

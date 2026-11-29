@@ -1,0 +1,28 @@
+-- The ladder: one bar per roll, each starting at the width of the one above and shrinking to the roll.
+LOGIN()
+local ns = DownToOne
+local B = ns.Bars
+local function last() local e = B.Entries(); return e[#e] end
+
+SLASH("practice 1000")
+EXPECT("ladder starts with the start bar", B.Count() == 1 and last().label == "Start" and last().value == 1000)
+STUB_ROLL = 300; DownToOneRollButton:Click()
+UPDATE(DownToOneFrame, 0.3)
+EXPECT("a new bar appears as the roll spins", B.Count() == 2 and last().pending and last().text ~= nil)
+SETTLE()
+EXPECT("revealed: the bar holds the roll", last().value == 300 and not last().pending and last().text == nil)
+STUB_ROLL = 40; DownToOneRollButton:Click(); SETTLE()
+STUB_ROLL = 1; DownToOneRollButton:Click(); SETTLE()
+EXPECT("every roll kept: start, 300, 40, 1", B.Count() == 4 and last().out)
+
+-- Elimination: an out bar, then a "Back to" bar for the reset.
+ns.StartGame(ns.Game.New({ kind = "group", mode = "elim", start = 100, players = { "Aldren", "Brisa", "Corvin" } }))
+EXPECT("new game: fresh ladder", B.Count() == 1)
+STUB_ROLL = 1; DownToOneRollButton:Click(); SETTLE()
+EXPECT("out bar, then a reset bar", B.Count() == 3 and B.Entries()[2].out and last().reset and last().value == 100)
+
+-- Long games: the window shows the last 10 bars, and the ladder keeps counting.
+ns.StartGame(ns.Game.New({ kind = "solo", start = 100000, players = { "Aldren" } }))
+local v = 100000
+for _ = 1, 12 do v = math.floor(v * 0.8); STUB_ROLL = v; DownToOneRollButton:Click(); SETTLE() end
+EXPECT("13 bars in a long game", B.Count() == 13)

@@ -3,7 +3,7 @@
 -- The player always presses Trade themselves; the addon never accepts a trade.
 local ADDON, ns = ...
 
-local function Me() return UnitName("player") end
+local function Me() return ns.Me() end
 local trade -- the open trade: { with = short name, mine = copper, theirs = copper }
 
 ns.dues = {} -- what I still have to pay: { to = name, amount = copper, why = "..." }, in order

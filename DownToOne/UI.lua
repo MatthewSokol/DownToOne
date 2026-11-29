@@ -9,7 +9,7 @@ local queue, revealing = {}, false
 local shown = { max = 1000, start = 1000 } -- what the window shows, which lags the engine during a reveal
 ns.UI = {}
 
-local function Me() return UnitName("player") end
+local function Me() return ns.Me() end
 
 local function Sound(key)
   local id = SOUNDKIT and SOUNDKIT[key]
@@ -319,8 +319,9 @@ end
 function ns.RollMine()
   local g = ns.game
   if not (g and g:IsMyTurn(Me())) or revealing then return end
-  if g.sentAt == #g.history then return end
-  g.sentAt = #g.history
+  -- (A roll whose line never comes back, or that the game didn't count, frees the button after 3 s.)
+  if g.sentAt == #g.history and GetTime() - (g.sentTime or 0) < 3 then return end
+  g.sentAt, g.sentTime = #g.history, GetTime()
   RandomRoll(1, g.max)
 end
 

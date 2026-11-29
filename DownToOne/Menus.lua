@@ -31,7 +31,7 @@ local function OtherMenu(root, ctx)
     root:CreateButton("Deathroll duel", function() ns.ChallengeDuel(unit) end)
   elseif ctx and ctx.name then -- a name in chat or the friends list
     local name = ctx.server and ctx.server ~= "" and (ctx.name .. "-" .. ctx.server) or ctx.name
-    if ns.ShortName(name) == UnitName("player") then return end
+    if ns.ShortName(name) == ns.Me() then return end
     Header(root)
     root:CreateButton("Deathroll duel", function() ns.ChallengeDuel(nil, name) end)
   end

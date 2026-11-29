@@ -6,7 +6,7 @@ local _, ns = ...
 
 local PREFIX = "DownToOne"
 local DUEL_TIMEOUT = 120
-local function Me() return UnitName("player") end
+local function Me() return ns.Me() end
 
 local function GroupChannel()
   if IsInRaid() then return "RAID" end
@@ -112,7 +112,8 @@ end
 local function UnitFullName(unit)
   local name, realm = UnitName(unit)
   if not name then return end
-  return (realm and realm ~= "") and (name .. "-" .. realm) or name, name
+  local own = GetRealmName and GetRealmName()
+  return (realm and realm ~= "" and realm ~= own) and (name .. "-" .. realm) or name, ns.ShortName(name)
 end
 
 -- Challenge a unit (or a name from a chat menu). The challenged player rolls first: that roll accepts.
@@ -156,7 +157,7 @@ local function AcceptIncoming()
   if not c then return end
   local g = ns.Game.New({ kind = "duel", start = c.start, stake = c.stake, players = { Me(), c.short }, host = c.short, id = c.id })
   ns.StartGame(g)
-  g.sentAt = 0
+  g.sentAt, g.sentTime = 0, GetTime()
   RandomRoll(1, c.start) -- this click is the roll: rolling is accepting
 end
 

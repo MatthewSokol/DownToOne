@@ -61,11 +61,6 @@ function ns.ParseRoll(text)
   return v[1], roll, low, high
 end
 
--- Player names: rolls show "Name" for your realm and "Name-Realm" for others. Games keep short names.
-function ns.ShortName(name)
-  if not name then return nil end
-  return Ambiguate and Ambiguate(name, "short") or (name:gsub("%-.*$", ""))
-end
 
 local f = CreateFrame("Frame")
 f:RegisterEvent("CHAT_MSG_SYSTEM")

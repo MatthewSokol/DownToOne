@@ -70,6 +70,21 @@ function ns.SetChatLevel(level)
   ns.db.chatLog = level
 end
 
+-- Player names. Games keep one short name per player: no realm ("Name-Realm" from other realms),
+-- and only the first word, because some clients show a full name with a surname ("Name Surname")
+-- in roll lines while UnitName gives just the name.
+function ns.ShortName(name)
+  if not name or (issecretvalue and issecretvalue(name)) then return nil end
+  if Ambiguate then name = Ambiguate(name, "short") end
+  name = name:gsub("%-.*$", "")
+  return name:match("^(%S+)") or name
+end
+
+-- The player's own short name. (UnitName returns more than one value: keep only the first.)
+function ns.Me()
+  return ns.ShortName((UnitName("player")))
+end
+
 -- Money as text: 12g 34s 5c, with zero parts left out.
 function ns.MoneyText(copper)
   copper = math.floor(copper or 0)

@@ -12,6 +12,7 @@
 Core.lua
 Rolls.lua
 Game.lua
+Bars.lua
 UI.lua
 Flash.lua
 Lobby.lua

@@ -1,12 +1,12 @@
--- The deathroll window: a shrinking bar, the current number, the players, and the Roll button.
--- Every roll is revealed with a spin first (the suspense), then the bar shrinks and the screen reacts.
+-- The deathroll window: the ladder of bars (Bars.lua), the current number, the players, and the Roll
+-- button. Every roll adds a bar that spins first (the suspense), then shrinks, and the screen reacts.
 local _, ns = ...
 
-local W, H = 460, 340
-local frame, bar, numText, headText, turnText, rollBtn, idle
+local W, H = 460, 520
+local ROWS_TOP = -(60 + ns.Bars.HEIGHT + 122) -- the player list sits under the Roll button
+local frame, numText, headText, turnText, rollBtn, idle
 local rows = {}
 local queue, revealing = {}, false
-local shown = { max = 1000, start = 1000 } -- what the window shows, which lags the engine during a reveal
 ns.UI = {}
 
 local function Me() return ns.Me() end
@@ -16,19 +16,6 @@ local function Sound(key)
   if id and ns.db and ns.db.sound then PlaySound(id, "Master") end
 end
 ns.Sound = Sound
-
--- The bar is on a log scale: each roll takes a similar-looking bite, however big the start.
-local function Frac(max, start)
-  if not max or max <= 1 or not start or start <= 1 then return 0 end
-  return math.log(max) / math.log(start)
-end
-
--- Green while there's room, amber, then red as it nears 1.
-local function BarColor(f)
-  if f > 0.5 then return 0.2, 0.85, 0.35 end
-  if f > 0.25 then return 0.95, 0.7, 0.15 end
-  return 0.9, 0.2, 0.15
-end
 
 local function Font(fs, size, flags)
   fs:SetFont(STANDARD_TEXT_FONT, size, flags or "OUTLINE")
@@ -46,10 +33,10 @@ local function GameTitle(g)
   return "Group  ·  " .. mode .. pot
 end
 
--- Player rows: up to 10 per column, as many columns as the group needs.
+-- Player rows: up to 5 per column, as many columns as the group needs.
 local function LayoutRows(g)
   local n = g and #g.players or 0
-  local cols = math.max(1, math.ceil(n / 10))
+  local cols = math.max(1, math.ceil(n / 5))
   local colW = (W - 40) / cols
   for i = 1, math.max(n, #rows) do
     local r = rows[i]
@@ -60,9 +47,9 @@ local function LayoutRows(g)
     end
     if r then
       if i <= n then
-        local c, line = math.floor((i - 1) / 10), (i - 1) % 10
+        local c, line = math.floor((i - 1) / 5), (i - 1) % 5
         r:ClearAllPoints()
-        r:SetPoint("TOPLEFT", frame, "TOPLEFT", 20 + c * colW, -170 - line * 14)
+        r:SetPoint("TOPLEFT", frame, "TOPLEFT", 20 + c * colW, ROWS_TOP - line * 14)
         r:SetWidth(colW - 6)
         r:Show()
       else
@@ -127,19 +114,14 @@ function ns.UI.Refresh()
   end
 end
 
--- Moves the bar and the big number to a value (the bar glides there in OnUpdate).
-local function ShowNumber(n, start)
-  shown.max, shown.start = n, start or shown.start
+-- The big number under the ladder: the range of the next roll, red near the end.
+local function ShowNumber(n)
   numText:SetText(n)
-  local f = Frac(n, shown.start)
-  bar.target = f
-  local r, g, b = BarColor(f)
   if n <= 10 then numText:SetTextColor(1, 0.3, 0.3) else numText:SetTextColor(1, 1, 1) end
-  bar:SetStatusBarColor(r, g, b)
 end
 
 -- The spin: random numbers that slow down, ticking, before the real roll appears.
-local function Spin(max, duration, done)
+local function Spin(max, duration, done, entry)
   if duration <= 0 then return done() end
   local t, nextTick = 0, 0
   frame:SetScript("OnUpdate", function(_, elapsed)
@@ -151,7 +133,9 @@ local function Spin(max, duration, done)
     if t >= nextTick then
       local p = t / duration
       nextTick = t + 0.03 + p * p * 0.3
-      numText:SetText(math.random(1, math.max(1, max)))
+      local v = math.random(1, math.max(1, max))
+      numText:SetText(v)
+      if entry then ns.Bars.Set(entry, { text = tostring(v) }) end
       Sound("UI_BATTLEGROUND_COUNTDOWN_TIMER")
     end
   end)
@@ -182,19 +166,22 @@ local function Finish()
 end
 
 local function Reveal(item)
-  local g, ev = item.g, item.ev
-  numText:SetText(ev.roll)
+  local g, ev, e = item.g, item.ev, item.entry
   if ev.result == "survive" then
-    ShowNumber(ev.roll, g.start)
+    ShowNumber(ev.roll)
+    ns.Bars.Set(e, { value = ev.roll, pending = false, text = false })
   else
     numText:SetText(1)
-    bar.target = 0
     numText:SetTextColor(1, 0.2, 0.2)
+    ns.Bars.Set(e, { value = 1, out = true, pending = false, text = false })
   end
   if ns.React then ns.React(item.steps, g, ev) end
   local hold = ns.db.fast and 0.2 or (ev.result == "out" and 1.6 or 0.5)
   C_Timer.After(hold, function()
-    if ev.reset then ShowNumber(g.start, g.start) end
+    if ev.reset then
+      ShowNumber(g.start)
+      ns.Bars.Add("Back to " .. g.start, g.start, { reset = true })
+    end
     Finish()
   end)
 end
@@ -205,8 +192,10 @@ function ns.UI.Pump()
   revealing = true
   ns.UI.Refresh()
   local max = item.ev.max
+  -- The new bar starts as wide as the one above it, then shrinks to the roll when it's revealed.
+  item.entry = ns.Bars.Add(item.ev.player, max, { pending = true })
   local duration = ns.db.fast and 0 or (max <= 20 and 2.4 or 1.4)
-  Spin(max, duration, function() Reveal(item) end)
+  Spin(max, duration, function() Reveal(item) end, item.entry)
 end
 
 local function Create()
@@ -250,29 +239,15 @@ local function Create()
   local close = CreateFrame("Button", nil, frame, "UIPanelCloseButton")
   close:SetPoint("TOPRIGHT", -2, -2)
 
-  bar = CreateFrame("StatusBar", nil, frame)
-  bar:SetSize(W - 40, 44)
-  bar:SetPoint("TOP", 0, -60)
-  bar:SetStatusBarTexture("Interface\\TargetingFrame\\UI-StatusBar")
-  bar:SetMinMaxValues(0, 1)
-  bar:SetValue(1)
-  bar.target = 1
-  local bg = bar:CreateTexture(nil, "BACKGROUND")
-  bg:SetAllPoints()
-  bg:SetColorTexture(0.12, 0.12, 0.12, 0.9)
-  bar:SetScript("OnUpdate", function(self, elapsed)
-    local v = self:GetValue()
-    local nv = v + (self.target - v) * math.min(1, elapsed * 5)
-    if math.abs(nv - self.target) < 0.001 then nv = self.target end
-    self:SetValue(nv)
-  end)
-  numText = bar:CreateFontString(nil, "OVERLAY")
+  local ladder = ns.Bars.Create(frame, W - 40)
+  ladder:SetPoint("TOP", frame, "TOP", 0, -60)
+  numText = frame:CreateFontString(nil, "OVERLAY")
   Font(numText, 30, "THICKOUTLINE")
-  numText:SetPoint("CENTER")
+  numText:SetPoint("TOP", ladder, "BOTTOM", 0, -8)
 
   turnText = frame:CreateFontString(nil, "OVERLAY")
   Font(turnText, 16)
-  turnText:SetPoint("TOP", bar, "BOTTOM", 0, -10)
+  turnText:SetPoint("TOP", numText, "BOTTOM", 0, -6)
 
   rollBtn = CreateFrame("Button", "DownToOneRollButton", frame, "UIPanelButtonTemplate")
   rollBtn:SetSize(180, 34)
@@ -309,8 +284,9 @@ local function Create()
   duel:SetScript("OnClick", function() if ns.ChallengeDuel then ns.ChallengeDuel("target") end end)
   ns.UI.idle, ns.UI.frame = idle, frame
   ns.UI.w = { head = headText, turn = turnText, roll = rollBtn, alt = alt, rows = rows, idle = idle,
-    layout = LayoutRows, number = ShowNumber }
-  ShowNumber(ns.db.start, ns.db.start)
+    layout = LayoutRows, number = function(n) ShowNumber(n); ns.Bars.Reset(n) end }
+  ShowNumber(ns.db.start)
+  ns.Bars.Reset(ns.db.start)
 end
 
 -- One click, one roll: the range is the game's current number.
@@ -331,7 +307,8 @@ function ns.StartGame(g)
   revealing = false
   if not frame then Create() end
   frame:SetScript("OnUpdate", nil)
-  ShowNumber(g.start, g.start)
+  ShowNumber(g.start)
+  ns.Bars.Reset(g.start)
   frame:Show()
   ns.UI.Refresh()
   ns.Fire("GAME_START", g)

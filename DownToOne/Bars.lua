@@ -81,6 +81,14 @@ function Bars.Render()
       if e.reset or e.first then cr, cg, cb = 0.35, 0.6, 0.35 end
       r.fill:SetVertexColor(cr, cg, cb)
       r.label:SetText(e.label or "")
+      -- The number sits at the bar's end, but never on top of the name: a bar shorter than the name
+      -- (near 1, or OUT) puts its number after the name instead.
+      r.value:ClearAllPoints()
+      if TargetWidth(e) < r.label:GetStringWidth() + 8 then
+        r.value:SetPoint("LEFT", r.label, "RIGHT", 6, 0)
+      else
+        r.value:SetPoint("LEFT", r.fill, "RIGHT", 6, 0)
+      end
       local v = e.text or (e.out and "1  OUT" or tostring(e.value))
       r.value:SetText(v)
       if e.out then r.value:SetTextColor(1, 0.25, 0.2)

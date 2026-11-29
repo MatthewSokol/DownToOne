@@ -4,6 +4,9 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 
 ## [Unreleased]
 
+### Fixed
+- On a bar too short for its name (near 1, or OUT), the number now sits after the name instead of on top of it.
+
 ## [0.0.1] - 2026-11-29
 
 ### Added

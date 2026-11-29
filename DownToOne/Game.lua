@@ -156,7 +156,7 @@ function Game:Reaction(ev, me)
     if ev.player == me then
       steps[#steps + 1] = { flash = "blue", text = "You survive: " .. ev.roll }
     else
-      steps[#steps + 1] = { text = ev.player .. " survives: " .. ev.roll }
+      steps[#steps + 1] = { text = ns.Display(ev.player) .. " survives: " .. ev.roll }
     end
     return steps
   end
@@ -177,7 +177,7 @@ function Game:Reaction(ev, me)
   end
 
   -- Group view (or a spectator): red for the elimination, then green if the game is over.
-  steps[#steps + 1] = { flash = "red", text = ev.player == me and "YOU'RE OUT" or (ev.player .. " is out!"),
+  steps[#steps + 1] = { flash = "red", text = ev.player == me and "YOU'RE OUT" or (ns.Display(ev.player) .. " is out!"),
     big = ev.player == me }
   if ev.over then
     if iWon() then
@@ -186,11 +186,11 @@ function Game:Reaction(ev, me)
       local owe = self:Payout().loserPays
       steps[#steps + 1] = { text = "YOU LOST", big = true, amount = owe > 0 and owe or nil }
     else
-      local names = table.concat(ev.winners or {}, ", ")
+      local names = ns.DisplayList(ev.winners)
       steps[#steps + 1] = { flash = "green", text = names .. (#(ev.winners or {}) > 1 and " win" or " wins"), big = false }
     end
   elseif ev.reset then
-    steps[#steps + 1] = { text = "Back to " .. self.start .. ": " .. ev.nextPlayer .. " rolls" }
+    steps[#steps + 1] = { text = "Back to " .. self.start .. ": " .. ns.Display(ev.nextPlayer) .. " rolls" }
   end
   return steps
 end

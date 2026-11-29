@@ -77,7 +77,7 @@ end
 
 function ns.PayLabel(d)
   if trade and trade.with == d.to then return "Put " .. ns.MoneyText(d.amount) .. " in trade" end
-  return "Open trade with " .. d.to
+  return "Open trade with " .. ns.Display(d.to)
 end
 
 -- One step of paying `d`: open the trade, or (when it's open with them) put the gold in.
@@ -92,11 +92,11 @@ function ns.PayStep(d)
         ns.Print("couldn't fill in the gold: type %s in the trade window's gold box.", ns.MoneyText(d.amount))
       end
     end)
-    return ns.Print("press Trade to send %s to %s.", ns.MoneyText(d.amount), d.to)
+    return ns.Print("press Trade to send %s to %s.", ns.MoneyText(d.amount), ns.Display(d.to))
   end
   local unit = UnitFor(d.to)
   if not unit then
-    return ns.Print("target %s (stand close), then click again. Or right-click their portrait → Trade.", d.to)
+    return ns.Print("target %s (stand close), then click again. Or right-click their portrait → Trade.", ns.Display(d.to))
   end
   InitiateTrade(unit)
 end
@@ -131,12 +131,12 @@ local function Completed(t)
     if L and L.host == me and L.mode == "elim" and Contains(L.players, t.with) then
       L.paid = L.paid or {}
       L.paid[t.with] = (L.paid[t.with] or 0) + t.theirs
-      ns.Print("%s paid the %s buy-in.", t.with, ns.MoneyText(t.theirs))
+      ns.Print("%s paid the %s buy-in.", ns.Display(t.with), ns.MoneyText(t.theirs))
       ns.SendRoster(L)
     elseif (Ledger()[t.with] or 0) > 0 then
       local part = math.min(t.theirs, Ledger()[t.with])
       Book(t.with, -part)
-      ns.Print("%s paid you %s.", t.with, ns.MoneyText(part))
+      ns.Print("%s paid you %s.", ns.Display(t.with), ns.MoneyText(part))
     end
   end
   ns.UI.Refresh()
@@ -205,7 +205,7 @@ function ns.CanStart(L)
     if name ~= L.host and not (L.paid and (L.paid[name] or 0) >= L.stake) then unpaid[#unpaid + 1] = name end
   end
   if #unpaid == 0 then return true end
-  ns.Print("waiting for buy-ins from %s. Type /dto start anyway to start without them.", table.concat(unpaid, ", "))
+  ns.Print("waiting for buy-ins from %s. Type /dto start anyway to start without them.", ns.DisplayList(unpaid))
   return false
 end
 
@@ -214,7 +214,7 @@ ns.LobbyView = function(w)
     local d = ns.dues[1]
     w.idle:Hide()
     w.layout(nil)
-    w.head:SetText("You owe " .. d.to .. " " .. ns.MoneyText(d.amount) .. " (" .. d.why .. ")")
+    w.head:SetText("You owe " .. ns.Display(d.to) .. " " .. ns.MoneyText(d.amount) .. " (" .. d.why .. ")")
     w.turn:SetText("Click to open the trade, click again for the gold, then press Trade.")
     w.roll:SetText(ns.PayLabel(d))
     w.roll:Enable()
@@ -257,8 +257,8 @@ ns.commands.ledger = { function()
   local any
   for name, amount in pairs(Ledger()) do
     any = true
-    if amount > 0 then ns.Print("%s owes you %s", name, ns.MoneyText(amount))
-    else ns.Print("you owe %s %s", name, ns.MoneyText(-amount)) end
+    if amount > 0 then ns.Print("%s owes you %s", ns.Display(name), ns.MoneyText(amount))
+    else ns.Print("you owe %s %s", ns.Display(name), ns.MoneyText(-amount)) end
   end
   if not any then ns.Print("nobody owes anybody.") end
 end, "who owes whom" }

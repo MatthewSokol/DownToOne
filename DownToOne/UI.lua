@@ -26,7 +26,7 @@ local function GameTitle(g)
   if g.kind == "solo" then return "Practice from " .. g.start end
   if g.kind == "duel" then
     local other = g.players[1] == Me() and g.players[2] or g.players[1]
-    return "Duel vs " .. (other or "?") .. stake
+    return "Duel vs " .. ns.Display(other) .. stake
   end
   local mode = g.mode == "elim" and "Elimination" or "First to 1 loses"
   local pot = g.mode == "elim" and g.stake > 0 and ("  ·  pot " .. ns.MoneyText(g.stake * #g.players)) or stake
@@ -87,7 +87,7 @@ function ns.UI.Refresh()
   local who = g:Expect()
   for i, name in ipairs(g.players) do
     local last = LastRoll(g, name)
-    local text = name .. (last and ("  " .. last) or "")
+    local text = ns.Display(name) .. (last and ("  " .. last) or "")
     if g.out[name] then
       text = "|cff777777" .. text .. "  (out)|r"
     elseif g.state == "playing" and name == who and not revealing then
@@ -106,11 +106,11 @@ function ns.UI.Refresh()
   elseif g.state ~= "playing" then
     turnText:SetText("Game over")
   elseif g.waiting and #g.history == 0 then
-    turnText:SetText("Waiting for " .. g.players[1] .. " to roll " .. g.start .. "...")
+    turnText:SetText("Waiting for " .. ns.Display(g.players[1]) .. " to roll " .. g.start .. "...")
   elseif mine then
     turnText:SetText("|cff7fff3fYOUR TURN|r")
   else
-    turnText:SetText((who or "Anyone") .. " is rolling...")
+    turnText:SetText((who and ns.Display(who) or "Anyone") .. " is rolling...")
   end
 end
 
@@ -193,7 +193,7 @@ function ns.UI.Pump()
   ns.UI.Refresh()
   local max = item.ev.max
   -- The new bar starts as wide as the one above it, then shrinks to the roll when it's revealed.
-  item.entry = ns.Bars.Add(item.ev.player, max, { pending = true })
+  item.entry = ns.Bars.Add(ns.Display(item.ev.player), max, { pending = true })
   local duration = ns.db.fast and 0 or (max <= 20 and 2.4 or 1.4)
   Spin(max, duration, function() Reveal(item) end, item.entry)
 end

@@ -26,3 +26,5 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 ### Changed
 - The window shows a ladder of bars: each roll adds a bar under the last one that spins, then shrinks to the roll, so every roll of the game stays visible (the last 10 at once). In elimination games, an OUT bar is followed by a "Back to <start>" bar.
 - Players show with their first name and surname: in the window, on the ladder, in banners, lobbies, chat announcements and payment lines. The addon learns full names from roll lines and from other players' addon messages, and remembers them.
+- Chat logging is off by default on every build. Turn it on with `/dto log basic`.
+- Listed as **Down to One (Deathroll)** in the AddOn List, under the Minigames category.

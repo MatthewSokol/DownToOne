@@ -25,10 +25,16 @@
       "node \"{skills}/wow-mod-dev/scripts/install.js\" DownToOne --verify"
     ],
     "changeTests": [],
-    "package": [],
-    "verifyPackage": []
+    "package": [
+      "powershell -NoProfile -ExecutionPolicy Bypass -File package.ps1 -Version {version}"
+    ],
+    "verifyPackage": [
+      "powershell -NoProfile -ExecutionPolicy Bypass -File tools/verify-zip.ps1 dist/DownToOne-{version}.zip"
+    ]
   },
-  "artifacts": [],
+  "artifacts": [
+    "dist/*.zip"
+  ],
   "deploy": [
     {
       "title": "Push the release tag",

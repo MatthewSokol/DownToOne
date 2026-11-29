@@ -4,6 +4,8 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 
 ## [Unreleased]
 
+## [0.0.1] - 2026-11-29
+
 ### Added
 - Deathroll window with a shrinking bar: each roll spins before it's revealed, then the bar shrinks and turns red near 1.
 - Click-to-roll: the Roll button, a keybinding and `/dto roll` each roll your turn, and only on your turn.
@@ -28,3 +30,4 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 - Players show with their first name and surname: in the window, on the ladder, in banners, lobbies, chat announcements and payment lines. The addon learns full names from roll lines and from other players' addon messages, and remembers them.
 - Chat logging is off by default on every build. Turn it on with `/dto log basic`.
 - Listed as **Down to One (Deathroll)** in the AddOn List, under the Minigames category.
+

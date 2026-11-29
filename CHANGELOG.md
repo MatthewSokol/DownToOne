@@ -20,3 +20,5 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 
 ### Fixed
 - A double click (or a late auto-roll) can no longer roll twice in one turn.
+- Rolls from characters whose roll lines show a full name with a surname now count, so the bar moves. Before, these rolls were ignored and the bar never moved.
+- A roll the game doesn't count no longer locks the Roll button: it frees up again after 3 seconds.

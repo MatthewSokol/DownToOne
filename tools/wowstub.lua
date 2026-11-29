@@ -114,7 +114,7 @@ STUB_GROUP = { "Aldren" }
 STUB_RAID = false
 STUB_TARGET = nil
 UnitName = function(unit)
-  if unit == "player" then return STUB_PLAYER end
+  if unit == "player" then return STUB_PLAYER, STUB_PLAYER_SECOND end
   if unit == "target" then return STUB_TARGET end
   if unit == "NPC" then return STUB_TRADE and STUB_TRADE.with end
   if unit == "focus" then return nil end
@@ -141,7 +141,7 @@ function RandomRoll(low, high)
   local r = STUB_ROLL or high
   STUB_ROLL = nil
   STUB_ROLLS[#STUB_ROLLS + 1] = { low = low, high = high, roll = r }
-  FIRE("CHAT_MSG_SYSTEM", RANDOM_ROLL_RESULT:format(STUB_PLAYER, r, low, high))
+  FIRE("CHAT_MSG_SYSTEM", RANDOM_ROLL_RESULT:format(STUB_ROLL_NAME or STUB_PLAYER, r, low, high))
 end
 -- Another player's roll, as the system line everyone nearby sees.
 function ROLL_AS(name, roll, high, low)
@@ -215,7 +215,8 @@ issecretvalue = function() return false end
 local OPTIONAL = { LAST_CHAT = true, DownToOneDB = true, GetAddOnMetadata = true, MenuUtil = true,
   InterfaceOptions_AddCategory = true, STUB_ROLL = true, STUB_TRADE_ASKED = true, STUB_LAST_SOUND = true,
   STUB_OPENED = true, STUB_CATEGORY = true, LibStub = true, MoneyInputFrame_SetCopper = true,
-  TradePlayerInputMoneyFrame = true, StaticPopup_Show = true, C_InputInterfaceStyle = true, STUB_TARGET = true }
+  TradePlayerInputMoneyFrame = true, StaticPopup_Show = true, C_InputInterfaceStyle = true, STUB_TARGET = true, STUB_PLAYER_SECOND = true, STUB_ROLL_NAME = true,
+  GetRealmName = true }
 setmetatable(_G, { __index = function(_, k)
   if OPTIONAL[k] then return nil end
   print("UNDEFINED global read: " .. tostring(k))

@@ -16,7 +16,7 @@
       "node \"{skills}/wow-mod-dev/scripts/check-brackets.js\" DownToOne"
     ],
     "test": [
-      "node tools/harness.js tools/smoke.lua tools/game.lua tools/ui.lua tools/flash.lua tools/lobby.lua tools/settings.lua tools/bet.lua tools/auto.lua"
+      "node tools/harness.js tools/smoke.lua tools/game.lua tools/ui.lua tools/flash.lua tools/lobby.lua tools/settings.lua tools/bet.lua tools/auto.lua tools/names.lua"
     ],
     "tryout": [
       "node \"{skills}/wow-mod-dev/scripts/install.js\" DownToOne"

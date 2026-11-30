@@ -1,0 +1,20 @@
+# Offline checks on every push: the Lua VM tests (they compile every addon file), the same as the pipeline's
+# test stage. In-game testing still happens in your game (TESTING.md).
+name: Checks
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci --prefix tools --no-audit --no-fund
+      - name: Lua VM tests
+        run: node tools/harness.js $(ls tools/*.lua | grep -v wowstub.lua)

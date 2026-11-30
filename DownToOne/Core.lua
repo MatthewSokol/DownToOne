@@ -70,6 +70,26 @@ function ns.SetChatLevel(level)
   ns.db.chatLog = level
 end
 
+-- /dto debug: verbose on, then back to the level saved before it (basic if unknown), never to the
+-- default, so a saved basic isn't lost.
+function ns.ToggleVerbose()
+  local db = ns.db
+  if db.chatLog == "verbose" then
+    db.chatLog, db.chatLogBefore = db.chatLogBefore or "basic", nil
+  else
+    db.chatLogBefore, db.chatLog = db.chatLog, "verbose"
+  end
+end
+
+-- Once: versions before 0.0.2 showed basic on dev builds without saving it. An existing dev install
+-- with no saved choice keeps basic; a fresh install (no saved table at load) starts at off.
+function ns.MigrateChatLevel(fresh)
+  local db = ns.db
+  if db.chatLogMigrated then return end
+  if not fresh and db.chatLog == nil and ns.IsDevBuild() then db.chatLog = "basic" end
+  db.chatLogMigrated = true
+end
+
 -- Player names. Games keep one short name per player: no realm ("Name-Realm" from other realms),
 -- and only the first word, because some clients show a full name with a surname ("Name Surname")
 -- in roll lines while UnitName gives just the name.
@@ -183,8 +203,8 @@ local function Slash(msg)
     if not LOG_LEVELS[rest] then return Print("use /dto log off, basic or verbose.") end
     ns.SetChatLevel(rest)
     return Print("chat logging: " .. rest)
-  elseif cmd == "debug" then -- alias: verbose on, or back to the default
-    ns.SetChatLevel(ns.ChatLevel() ~= "verbose" and "verbose" or nil)
+  elseif cmd == "debug" then -- alias: verbose on, or back to the level before it
+    ns.ToggleVerbose()
     return Print("chat logging: " .. LogText())
   elseif ns.commands[cmd] then
     return ns.commands[cmd][1](rest)
@@ -205,12 +225,14 @@ boot:RegisterEvent("ADDON_LOADED")
 boot:SetScript("OnEvent", function(self, event, name)
   if name ~= ADDON then return end
   self:UnregisterEvent("ADDON_LOADED")
+  local fresh = DownToOneDB == nil
   DownToOneDB = DownToOneDB or {}
   local db = DownToOneDB
   for k, v in pairs(DEFAULTS) do
     if db[k] == nil then db[k] = v end
   end
   ns.db = db
+  ns.MigrateChatLevel(fresh)
   for key, full in pairs(db.names or {}) do ns.fullNames[key] = full end
   ns.MyFullName()
   for _, fn in ipairs(inits) do

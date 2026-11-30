@@ -6,6 +6,8 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 
 ### Changed
 - `/dto help` (or `/dto ?`) lists the commands. A word the addon doesn't know gets a one-line reply instead of the whole list.
+- `/dto debug` turns verbose off by going back to the level you had before, not to the default.
+- Dev installs from before 0.0.2 that never saved a logging level keep basic, once. New installs start at off.
 
 ### Fixed
 - On a bar too short for its name (near 1, or OUT), the number now sits after the name instead of on top of it.

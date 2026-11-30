@@ -38,3 +38,10 @@ Every row has an outline id so you can point at it ("2.3.2 failed"). A problem y
 - 2.3.3 First to 1 loses: a red flash when someone rolls a 1, then green. Winners see YOU WON <stake>, and the loser sees whom to pay.
 - 2.3.4 Elimination: a red flash on each elimination, then the number resets. In the final two, it flashes like a duel (blue when you survive, red when you lose, green when you win).
 - 2.3.5 Elimination with a stake: the host sees "owes" or "paid" per player. Start waits until everyone has paid (`/dto start anyway` overrides). The host then pays the pot to the winner.
+
+### 2.4 Ledger view (needs an entry: lose or win a game with a stake)
+
+- 2.4.1 Way 1: the window's **Ledger** button (with no game running) opens the ledger list, and clicking it again closes it. Each entry shows the full name, then "owes you" in green or "you owe" in red.
+- 2.4.2 Way 2: right-click your own portrait → **Deathroll ledger** opens the same list.
+- 2.4.3 Way 3: `/dto ledger` prints the entries in chat, and `/dto forgive <name>` clears one. A full name with surname works too.
+- 2.4.4 Forgive asks first: one click turns the button into "Sure?", and a second click within 4 seconds clears the entry. Without that second click, the button goes back to "Forgive" and nothing is cleared.

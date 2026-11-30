@@ -4,6 +4,9 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 
 ## [Unreleased]
 
+### Added
+- A ledger window, opened by the **Ledger** button or by right-clicking your portrait → Deathroll ledger, lists who owes whom with a Forgive button per entry that asks "Sure?" first. `/dto forgive` now also takes a full name.
+
 ### Changed
 - `/dto help` (or `/dto ?`) lists the commands. A word the addon doesn't know gets a one-line reply instead of the whole list.
 - `/dto debug` turns verbose off by going back to the level you had before, not to the default.

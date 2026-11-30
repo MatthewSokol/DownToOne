@@ -79,7 +79,7 @@ reset()
 local items = OPEN_MENU("MENU_UNIT_SELF")
 local labels = {}
 for _, it in ipairs(items) do labels[#labels + 1] = it.text or it.title end
-EXPECT("self menu: group and practice", table.concat(labels, ",") == "Down to One,Start group deathroll,Practice deathroll", table.concat(labels, ","))
+EXPECT("self menu: group, practice and ledger", table.concat(labels, ",") == "Down to One,Start group deathroll,Practice deathroll,Deathroll ledger", table.concat(labels, ","))
 items = OPEN_MENU("MENU_UNIT_TARGET", { unit = "target" })
 EXPECT("target menu: duel", items[2] and items[2].text == "Deathroll duel")
 items[2].fn()

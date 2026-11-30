@@ -7,7 +7,7 @@ prev=$(git describe --tags --abbrev=0 --match 'v[0-9]*.[0-9]*.[0-9]*' --exclude 
 since=${prev:-the first release}
 changed() { [ -z "$prev" ] || ! git diff --quiet "$prev" "$TAG" -- "$@"; }
 {
-  echo "## Down to One $VERSION is uploaded"
+  echo "## ${ADDON_TITLE:-Down to One} $VERSION is uploaded"
   echo
   echo "CurseForge lists it as **${CF_RELEASE_TYPE:-release}**, file id **${CF_FILE_ID:-unknown}**, and shows it Under Review until it's approved."
   echo

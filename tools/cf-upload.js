@@ -14,7 +14,8 @@ const fail = (m) => { console.error("cf-upload: " + m); process.exit(1); };
 const zip = args[0], version = opt("--version"), changelog = opt("--changelog"), dry = args.includes("--dry-run");
 if (!zip || !fs.existsSync(zip) || !version || !changelog || !fs.existsSync(changelog))
   fail("usage: node tools/cf-upload.js <zip> --version x.y.z --changelog <md> [--dry-run]");
-const toc = fs.readFileSync(path.join(__dirname, "..", "DownToOne", "DownToOne.toc"), "utf8");
+const addon = JSON.parse(fs.readFileSync(path.join(__dirname, "addon.json"), "utf8"));
+const toc = fs.readFileSync(path.join(__dirname, "..", addon.folder, addon.folder + ".toc"), "utf8");
 const project = (process.env.CF_PROJECT_ID || "").trim() || (toc.match(/^## X-Curse-Project-ID:\s*(\d+)/m) || [])[1];
 if (!project) fail("no project: set CF_PROJECT_ID or the TOC's ## X-Curse-Project-ID");
 const token = process.env.CF_API_KEY;
@@ -53,7 +54,7 @@ async function gameVersions() {
   const ids = await gameVersions();
   const metadata = {
     changelog: fs.readFileSync(changelog, "utf8"), changelogType: "markdown",
-    displayName: `Down to One ${version}` + (releaseType === "release" ? "" : ` (${releaseType[0].toUpperCase()}${releaseType.slice(1)})`),
+    displayName: `${addon.title} ${version}` + (releaseType === "release" ? "" : ` (${releaseType[0].toUpperCase()}${releaseType.slice(1)})`),
     gameVersions: ids, releaseType,
   };
   console.log(`Project ${project}, game version ids ${ids.join(", ")}, as ${releaseType}: ${metadata.displayName}, ${path.basename(zip)}, ${fs.statSync(zip).size} bytes`);
@@ -66,5 +67,8 @@ async function gameVersions() {
   if (!r.ok) fail(`upload: ${r.status} ${body.slice(0, 500)}`);
   const id = JSON.parse(body).id;
   console.log(`Uploaded as ${releaseType}, file id ${id}. CurseForge reviews it before players get it.`);
+  // CurseForge's upload API can't list a project's files, so keep the id: the workflow puts it in the GitHub
+  // release, where promote.yml finds it.
   if (process.env.GITHUB_ENV) fs.appendFileSync(process.env.GITHUB_ENV, `CF_FILE_ID=${id}\n`);
+  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `file_id=${id}\n`);
 })().catch((e) => fail(e.stack || String(e)));

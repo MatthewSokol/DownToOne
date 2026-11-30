@@ -1,0 +1,5 @@
+{
+  "$doc": "The addon's names for the release tools and workflows: the folder (also the TOC, zip and dist names) and the title shown on CurseForge and GitHub releases.",
+  "folder": "DownToOne",
+  "title": "Down to One"
+}

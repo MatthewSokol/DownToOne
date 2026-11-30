@@ -158,9 +158,12 @@ local function Help()
   Print("commands (/dto or /downtoone):")
   print("  /dto - open the deathroll window")
   print("  /dto settings - open the settings")
+  local words = {}
   for word, c in pairs(ns.commands) do
-    if c[2] then print("  /dto " .. word .. " - " .. c[2]) end
+    if c[2] then words[#words + 1] = word end
   end
+  table.sort(words)
+  for _, word in ipairs(words) do print("  /dto " .. word .. " - " .. ns.commands[word][2]) end
   print("  /dto log off||basic||verbose - how much the addon logs to chat (now: " .. LogText() .. ")")
 end
 
@@ -169,6 +172,8 @@ local function Slash(msg)
   cmd = cmd:lower()
   if cmd == "" then
     if ns.ToggleWindow then return ns.ToggleWindow() end
+    return Help()
+  elseif cmd == "help" or cmd == "?" then
     return Help()
   elseif SETTINGS_WORDS[cmd] then
     if ns.OpenSettings then return ns.OpenSettings() end
@@ -184,7 +189,7 @@ local function Slash(msg)
   elseif ns.commands[cmd] then
     return ns.commands[cmd][1](rest)
   end
-  Help()
+  Print("Unknown command '%s': /dto help lists them.", cmd)
 end
 
 SLASH_DOWNTOONE1, SLASH_DOWNTOONE2 = "/dto", "/downtoone"

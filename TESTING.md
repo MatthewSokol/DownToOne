@@ -7,6 +7,7 @@ Every row has an outline id so you can point at it ("2.3.2 failed"). A problem y
 - 1.1 Clean install: the addon loads with no Lua errors (`/console scriptErrors 1`), and `/dto` opens the window.
 - 1.2 `/dto settings` and `/dto options` both open the settings page.
 - 1.3 Chat logging: `/dto log` shows the level (basic on a dev build), `/dto log off` silences routine lines.
+- 1.4 Bare command and help (sm-help): `/dto` toggles the window. `/dto help` and `/dto ?` list every command, one line each. `/dto frobnicate` prints only "Unknown command 'frobnicate': /dto help lists them."
 
 ## 2 Unit: first playable version (PRs #1–#6)
 

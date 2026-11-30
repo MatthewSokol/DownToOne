@@ -4,6 +4,9 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 
 ## [Unreleased]
 
+### Changed
+- `/dto help` (or `/dto ?`) lists the commands. A word the addon doesn't know gets a one-line reply instead of the whole list.
+
 ### Fixed
 - On a bar too short for its name (near 1, or OUT), the number now sits after the name instead of on top of it.
 

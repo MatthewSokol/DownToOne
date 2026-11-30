@@ -28,6 +28,13 @@ EXPECT("ParseMoney 12g 50s", ns.ParseMoney("12g 50s") == 125000)
 EXPECT("ParseMoney 2.5g", ns.ParseMoney("2.5g") == 25000)
 EXPECT("ParseMoney junk", ns.ParseMoney("lots") == nil)
 
+-- Help: help and ? list the commands; an unknown word gets one line, not the whole list.
 SLASH("help")
+EXPECT("/dto help lists the commands", LAST_CHAT and LAST_CHAT:find("Down to One", 1, true))
+LAST_CHAT = nil
+SLASH("?")
+EXPECT("/dto ? lists them too", LAST_CHAT and LAST_CHAT:find("commands", 1, true))
+SLASH("frobnicate")
+EXPECT("unknown word: one line", LAST_CHAT and LAST_CHAT:find("Unknown command 'frobnicate': /dto help lists them.", 1, true), LAST_CHAT)
 SLASH("settings")
 SLASH("options")

@@ -21,6 +21,7 @@ local function SelfMenu(root)
     root:CreateButton("Start group deathroll", function() ns.OpenGroupLobby() end)
   end
   root:CreateButton("Practice deathroll", function() ns.StartPractice() end)
+  root:CreateButton("Deathroll ledger", function() ns.ShowLedger() end)
 end
 
 local function OtherMenu(root, ctx)

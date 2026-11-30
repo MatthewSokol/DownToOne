@@ -282,6 +282,11 @@ local function Create()
   duel:SetPoint("LEFT", group, "RIGHT", 8, 0)
   duel:SetText("Duel target")
   duel:SetScript("OnClick", function() if ns.ChallengeDuel then ns.ChallengeDuel("target") end end)
+  local ledger = CreateFrame("Button", "DownToOneLedgerButton", idle, "UIPanelButtonTemplate")
+  ledger:SetSize(64, 24)
+  ledger:SetPoint("LEFT", duel, "RIGHT", 8, 0)
+  ledger:SetText("Ledger")
+  ledger:SetScript("OnClick", function() if ns.ToggleLedger then ns.ToggleLedger() end end)
   ns.UI.idle, ns.UI.frame = idle, frame
   ns.UI.w = { head = headText, turn = turnText, roll = rollBtn, alt = alt, rows = rows, idle = idle,
     layout = LayoutRows, number = function(n) ShowNumber(n); ns.Bars.Reset(n) end }

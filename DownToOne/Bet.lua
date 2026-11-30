@@ -140,6 +140,7 @@ local function Completed(t)
     end
   end
   ns.UI.Refresh()
+  if ns.RefreshLedger then ns.RefreshLedger() end
 end
 
 -- The trade window gets a button too: the second way to put the gold in.
@@ -261,9 +262,11 @@ ns.commands.ledger = { function()
     else ns.Print("you owe %s %s", ns.Display(name), ns.MoneyText(-amount)) end
   end
   if not any then ns.Print("nobody owes anybody.") end
-end, "who owes whom" }
+end, "who owes whom (the Ledger button lists it with Forgive buttons)" }
 ns.commands.forgive = { function(name)
   if name == "" then return ns.Print("use /dto forgive <name> to clear what they owe you or you owe them.") end
+  name = ns.ShortName(name) or name -- "Name Surname" or "Name-Realm" both find the entry
+  if ns.Forgive then return ns.Forgive(name) end
   Ledger()[name] = nil
   ns.Print("cleared %s from the ledger.", name)
 end, "clear a name from the ledger" }

@@ -4,11 +4,11 @@ Versions are plain `X.Y.Z`. Betas before the first full release are `0.x`; the f
 
 ## Beta, then promote
 
-Every candidate ships as a **Beta** (`CF_RELEASE_TYPE` stays `beta`). Claude pushes it once its [beta] rows in [TESTING.md](TESTING.md) pass: that's your standing OK, unless the check finds a blocking bug in core functionality, the upgrade or the new functionality. A Beta reaches only players who opt in (CurseForge app or WowUp: the addon's release type or channel set to Beta).
+Every candidate ships as a **Beta** (`CF_RELEASE_TYPE` stays `beta`). Claude pushes its tag once you've played its [beta] rows in [TESTING.md](TESTING.md) in game, with no Lua errors from the addon and no blocking bug in core functionality, the upgrade or the new functionality. That's your standing OK. Untested builds stay local: no Alpha uploads (0.0.1 stays as it is). A Beta reaches only players who opt in (CurseForge app or WowUp: the addon's release type or channel set to Beta).
 
 After each upload, the Release workflow makes a GitHub prerelease for the tag. It holds the zip and a `CurseForge file: <id>` line, because CurseForge's API can't list a project's files.
 
-**Promoting** that Beta to Release needs your go-ahead, and keeps the same file and version:
+**Promoting** that Beta to Release needs at least 3 days of your play on it, no errors, every [release] row ticked, no open problem, and your go-ahead. It keeps the same file and version:
 
 ```
 gh workflow run promote.yml -f version=x.y.z -f dry_run=false

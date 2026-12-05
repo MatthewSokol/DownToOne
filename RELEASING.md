@@ -16,6 +16,8 @@ gh workflow run promote.yml -f version=x.y.z -f dry_run=false
 
 `.github/workflows/promote.yml` finds the file id in the GitHub release, switches the CurseForge file to Release (`tools/cf-promote.js`, the upload API's `update-file`), and marks the GitHub release as a full release. Its default dry run only finds the id and checks the token.
 
+**Deadline:** a Beta that isn't promoted, or replaced by a newer Beta, within 7 days of shipping is promoted by Claude without asking, and you're told afterwards. Only a blocker stops it: an open problem, a Lua error from the addon since the Beta shipped, or an unanswered bug report on CurseForge or GitHub. Then Claude asks you instead, naming it. Unticked [release] rows go into the release notes as known issues. The clock starts with the first Beta (0.0.1 was an alpha).
+
 To promote the first Beta to 1.0.0, make `candidate 1.0.0` from the same code, ship it as a Beta, and promote that.
 
 ## Steps

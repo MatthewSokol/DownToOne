@@ -18,7 +18,7 @@ Deathroll duels and party gold games in WoW Forever, on a ladder of shrinking ba
 - **Group games:** right-click your own portrait → Start group deathroll. Pick *First to 1 loses* (the loser pays everyone), *Elimination* (the last player standing takes the pot) or a *Life roll*.
 - **Life rolls:** the first to roll a 1 **wins**, and everyone else pays them the wager. The bars turn green as they near 1.
 - **The wager up front:** starting a game asks for the wager per person. It shows big in the window, and every invite and challenge leads with it.
-- **Tension:** the window pulses red (or green in a life roll) as the number nears 1, and each turn has a countdown that flashes in its last 5 seconds. The countdown never rolls for anyone.
+- **Tension:** the window pulses red (or green in a life roll) as the number nears 1, and each turn has a countdown that flashes in its last 5 seconds. The countdown never rolls for anyone. Once a roll is from 10 or less, the players count down 3 · 2 · 1 in the middle of the screen, like a pull timer, before the number lands.
 - **Final two:** in a group game, the last two players see it as a duel.
 - **Full names:** players show with first name and surname.
 - **Ledger:** remembers who still owes whom.

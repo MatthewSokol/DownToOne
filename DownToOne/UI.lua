@@ -141,10 +141,10 @@ local function ShowNumber(n)
 end
 
 -- The final countdown: for rolls from 10 or less, a big 3 · 2 · 1 instead of the spin, each beat louder
--- and bigger, then the reveal.
+-- and bigger, then the reveal. Players in the game also get it as a pull timer in the middle of the screen.
 local COUNT_BEAT = 1.0
 local COUNT_SOUNDS = { "UI_BATTLEGROUND_COUNTDOWN_TIMER", "UI_BATTLEGROUND_COUNTDOWN_TIMER", "RAID_WARNING" }
-local function Countdown(life, done, entry)
+local function Countdown(life, done, entry, pullTimer)
   local t, shown = 0, 0
   frame:SetScript("OnUpdate", function(_, elapsed)
     t = t + elapsed
@@ -161,6 +161,7 @@ local function Countdown(life, done, entry)
       if life then numText:SetTextColor(0.3, 1, 0.35) else numText:SetTextColor(1, 0.25, 0.2) end
       numText:SetText(n)
       if entry then ns.Bars.Set(entry, { text = n .. "..." }) end
+      if pullTimer and ns.PullTimer then ns.PullTimer(n, life) end
       Sound(COUNT_SOUNDS[beat])
     end
   end)
@@ -249,7 +250,7 @@ function ns.UI.Pump()
   -- The new bar starts as wide as the one above it, then shrinks to the roll when it's revealed.
   item.entry = ns.Bars.Add(ns.Display(item.ev.player), max, { pending = true })
   if not ns.db.fast and max <= ns.UI.COUNTDOWN_FROM then
-    return Countdown(item.g.mode == "life", function() Reveal(item) end, item.entry)
+    return Countdown(item.g.mode == "life", function() Reveal(item) end, item.entry, item.g:IsIn(Me()))
   end
   local duration = ns.db.fast and 0 or (max <= 20 and 2.4 or 1.4)
   Spin(max, duration, function() Reveal(item) end, item.entry)

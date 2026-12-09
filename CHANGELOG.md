@@ -5,7 +5,7 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 ## [Unreleased]
 
 ### Added
-- The final countdown: once a roll is from 10 or less, the reveal counts down a big 3 · 2 · 1, each beat louder and bigger (red, or green in a life roll), before the number lands.
+- The final countdown: once a roll is from 10 or less, the reveal counts down a big 3 · 2 · 1, each beat louder and bigger (red, or green in a life roll), before the number lands. Players in the game also see it as a pull timer in the middle of the screen; spectators do not.
 
 ### Fixed
 - Paying a wager no longer fails with a blocked-action error. The game doesn't let addons put gold in a trade, so when the trade opens, the cursor goes to the gold box and the window says what to type. Once the gold is in, it says to press Trade.

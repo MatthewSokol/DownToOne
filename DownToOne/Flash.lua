@@ -118,6 +118,41 @@ local function Banner(step)
 end
 ns.Banner = Banner
 
+-- The pull timer: the final countdown's 3 · 2 · 1 as a huge number in the middle of the screen, like a
+-- raid pull timer. Only players in the game see it (UI.lua decides); spectators keep the window's number.
+-- Each beat pops in large and settles, then fades before the next.
+local pull, pullText
+function ns.PullTimer(n, life)
+  ns.lastPull = n
+  if not pull then
+    pull = CreateFrame("Frame", "DownToOnePullTimer", UIParent)
+    pull:SetSize(400, 300)
+    pull:SetPoint("CENTER", UIParent, "CENTER", 0, 120)
+    pull:SetFrameStrata("FULLSCREEN_DIALOG")
+    pull:EnableMouse(false)
+    pull:Hide()
+    pullText = pull:CreateFontString(nil, "OVERLAY")
+    pullText:SetFont(STANDARD_TEXT_FONT, 160, "THICKOUTLINE")
+    pullText:SetPoint("CENTER")
+  end
+  pullText:SetText(n)
+  if life then pullText:SetTextColor(0.3, 1, 0.35) else pullText:SetTextColor(1, 0.25, 0.2) end
+  local t = 0
+  pull:SetScale(1.8)
+  pull:SetAlpha(1)
+  pull:Show()
+  pull:SetScript("OnUpdate", function(self, elapsed)
+    t = t + elapsed
+    if t >= 0.95 then
+      self:SetScript("OnUpdate", nil)
+      self:Hide()
+      return
+    end
+    if t < 0.2 then self:SetScale(1.8 - 0.8 * (t / 0.2)) else self:SetScale(1) end
+    if t > 0.7 then self:SetAlpha(1 - (t - 0.7) / 0.25) end
+  end)
+end
+
 -- Plays the reaction steps from Game:Reaction one after another, about a second apart.
 function ns.React(steps)
   for i, step in ipairs(steps or {}) do

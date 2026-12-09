@@ -44,3 +44,22 @@ EXPECT("then 2", last().text == "2...", last().text)
 EXPECT("not revealed during the countdown", last().pending)
 SETTLE()
 EXPECT("revealed after 1", last().value == 5 and not last().pending)
+
+-- Players in the game also see the countdown as a pull timer in the middle of the screen.
+ns.lastPull = nil
+ns.StartGame(ns.Game.New({ kind = "solo", start = 8, players = { "Aldren" } }))
+STUB_ROLL = 4; DownToOneRollButton:Click()
+UPDATE(DownToOneFrame, 0.1)
+EXPECT("pull timer shows 3 for a player", ns.lastPull == 3 and DownToOnePullTimer:IsShown(), ns.lastPull)
+UPDATE(DownToOneFrame, 1.0)
+EXPECT("pull timer then 2", ns.lastPull == 2, ns.lastPull)
+SETTLE()
+
+-- Spectators keep the countdown in the window only: no pull timer.
+ns.lastPull = nil
+ns.StartGame(ns.Game.New({ kind = "duel", start = 8, players = { "Brisa", "Corvin" } }))
+ROLL_AS("Brisa", 6, 8)
+UPDATE(DownToOneFrame, 0.1)
+EXPECT("spectator sees the window countdown", last().text == "3...", last().text)
+EXPECT("spectator gets no pull timer", ns.lastPull == nil, ns.lastPull)
+SETTLE()

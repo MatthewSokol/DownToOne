@@ -70,5 +70,6 @@ A problem you note on a [beta] or [release] row is a failed test, and it blocks 
 
 ### 2.2.27 Final countdown (#27)
 
-- 2.2.27.1 [beta] `/dto practice 30` and roll down: from 10 or less, each roll counts 3 · 2 · 1 (the number grows each beat, with sounds), then reveals.
+- 2.2.27.1 [beta] `/dto practice 30` and roll down: from 10 or less, each roll counts 3 · 2 · 1 (the number grows each beat, with sounds), then reveals. Each 3, 2 and 1 also pops up huge in the middle of the screen, like a pull timer.
 - 2.2.27.2 [backlog] In a life roll, the countdown is green.
+- 2.2.27.3 [release] In a party, a player watching a game they are not in sees the 3 · 2 · 1 in the window only, with no pull timer in the middle of the screen.

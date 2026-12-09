@@ -49,7 +49,7 @@ Deathroll duels and party gold games in WoW Forever, on a ladder of shrinking ba
 When a game with a stake ends, the window shows who you owe:
 
 1. Click **Open trade with &lt;name&gt;**. Stand close, and the trade opens.
-2. Click **Put 5g in trade**, or use the button under the trade window.
+2. The cursor goes to the trade window's gold box: type the amount it shows (the game doesn't let addons put gold in a trade).
 3. Press **Trade** yourself. The addon never accepts a trade for you.
 
 In an elimination game, everyone pays the buy-in to the host before the first roll. The host sees who has paid, and guests get a **Pay buy-in** button. The host pays the pot to the winner the same way. Anything unpaid stays in the ledger: `/dto ledger` shows it, `/dto pay` picks it up again, and `/dto forgive <name>` clears it.

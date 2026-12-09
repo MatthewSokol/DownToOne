@@ -165,8 +165,16 @@ GetMoney = function() return STUB_MONEY end
 GetCoinTextureString = function(c) return c .. "c" end
 STUB_TRADE = nil -- { with = "Brisa", mine = 0, theirs = 0 }
 InitiateTrade = function(unit) STUB_TRADE_ASKED = unit end
-SetTradeMoney = function(c) if STUB_TRADE then STUB_TRADE.mine = c end end
+-- The game forbids addons from setting trade gold (ADDON_ACTION_FORBIDDEN), so any call is a test failure.
+SetTradeMoney = function() print("ERROR addon called the protected SetTradeMoney") end
 C_TradeInfo = { SetTradeMoney = SetTradeMoney }
+-- The trade window's gold box: the addon may focus it; the player types the amount (TYPE_TRADE_GOLD).
+TradePlayerInputMoneyFrameGold = { SetFocus = function() STUB_GOLD_FOCUSED = true end }
+function TYPE_TRADE_GOLD(c)
+  STUB_TRADE.mine = c
+  FIRE("TRADE_MONEY_CHANGED")
+  RUN_TIMERS()
+end
 GetPlayerTradeMoney = function() return STUB_TRADE and STUB_TRADE.mine or 0 end
 GetTargetTradeMoney = function() return STUB_TRADE and STUB_TRADE.theirs or 0 end
 ERR_TRADE_COMPLETE = "Trade complete."
@@ -215,7 +223,7 @@ issecretvalue = function() return false end
 local OPTIONAL = { LAST_CHAT = true, DownToOneDB = true, GetAddOnMetadata = true, MenuUtil = true,
   InterfaceOptions_AddCategory = true, STUB_ROLL = true, STUB_TRADE_ASKED = true, STUB_LAST_SOUND = true,
   STUB_OPENED = true, STUB_CATEGORY = true, LibStub = true, MoneyInputFrame_SetCopper = true,
-  TradePlayerInputMoneyFrame = true, StaticPopup_Show = true, C_InputInterfaceStyle = true, STUB_TARGET = true, STUB_PLAYER_SECOND = true, STUB_ROLL_NAME = true,
+  TradePlayerInputMoneyFrame = true, StaticPopup_Show = true, STUB_GOLD_FOCUSED = true, C_InputInterfaceStyle = true, STUB_TARGET = true, STUB_PLAYER_SECOND = true, STUB_ROLL_NAME = true,
   GetRealmName = true }
 setmetatable(_G, { __index = function(_, k)
   if OPTIONAL[k] then return nil end

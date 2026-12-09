@@ -4,6 +4,9 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 
 ## [Unreleased]
 
+### Fixed
+- Paying a wager no longer fails with a blocked-action error. The game doesn't let addons put gold in a trade, so when the trade opens, the cursor goes to the gold box and the window says what to type. Once the gold is in, it says to press Trade.
+
 ## [0.1.0] - 2026-12-09
 
 ### Added

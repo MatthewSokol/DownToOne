@@ -28,12 +28,22 @@ local function Contains(list, name)
   for _, p in ipairs(list or {}) do if p == name then return true end end
 end
 
--- When a game with a stake ends: duel and first-to-1 losers pay each winner the stake; in an
+-- When a game with a stake ends: duel and first-to-1 losers pay each winner the stake; in a life roll,
+-- everyone the winner beat pays them the stake; in an
 -- elimination game the host, who holds the buy-ins, pays the pot to the winner.
 ns.On("GAME_OVER", function(g, ev)
   local me = Me()
   if g.stake <= 0 or g.kind == "solo" or not g:IsIn(me) then return end
-  if g.mode == "elim" then
+  if g.mode == "life" then
+    -- A life roll: everyone the winner beat pays them the stake.
+    local winner = ev.winners[1]
+    if winner == me then
+      for _, l in ipairs(ev.losers or {}) do Book(l, g.stake) end
+    elseif Contains(ev.losers, me) then
+      Book(winner, -g.stake)
+      Due(winner, g.stake, "life roll")
+    end
+  elseif g.mode == "elim" then
     local winner, pot = ev.winners[1], g.stake * #g.players
     if g.host == me and winner ~= me then
       Book(winner, -pot)

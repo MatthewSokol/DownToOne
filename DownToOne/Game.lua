@@ -6,12 +6,16 @@ local Game = {}
 Game.__index = Game
 ns.Game = Game
 
--- opts: kind "duel"|"group"|"solo" (practice: roll down alone), mode "first"|"elim" (groups), start, stake (copper per player),
+-- opts: kind "duel"|"group"|"solo" (practice: roll down alone), mode "first"|"elim"|"life" (duels: "first" or
+-- "life"; a life roll is won by the first player to roll a 1), start, stake (copper per player),
 -- players (short names, in turn order; players[1] rolls first), host, id.
 function Game.New(opts)
   local g = setmetatable({}, Game)
   g.kind = opts.kind or "group"
-  g.mode = g.kind == "duel" and "first" or (opts.mode or "first")
+  local mode = (opts.mode == "elim" or opts.mode == "life") and opts.mode or "first"
+  if g.kind == "duel" and mode == "elim" then mode = "first" end
+  if g.kind == "solo" and mode == "elim" then mode = "first" end
+  g.mode = mode
   g.start = math.max(2, math.floor(opts.start or 1000))
   g.max = g.start
   g.stake = opts.stake or 0
@@ -69,6 +73,7 @@ end
 --   elim: everyone bought in, the last one standing takes the pot.
 function Game:Payout()
   local n = #self.players
+  if self.mode == "life" then return { each = self.stake, winnerGets = self.stake * (n - 1) } end
   if self.mode == "elim" then return { pot = self.stake * n, each = self.stake } end
   return { each = self.stake, loserPays = self.stake * (n - 1) }
 end
@@ -76,6 +81,7 @@ end
 -- The pot or prize shown in the YOU WON banner for one winner.
 function Game:Prize()
   if self.mode == "elim" then return self.stake * #self.players end
+  if self.mode == "life" then return self.stake * (#self.players - 1) end
   return self.stake
 end
 
@@ -98,6 +104,13 @@ function Game:OnRoll(name, roll, low, high)
     ev.result = "survive"
     self.max = roll
     self.turn = self:NextAfter(i)
+  elseif self.mode == "life" then
+    -- A life roll: the first 1 wins, and everyone else loses at once.
+    ev.result = "win"
+    self.state, ev.over = "over", true
+    ev.winners, self.winners = { name }, { name }
+    ev.losers = {}
+    for _, p in ipairs(self:Alive()) do if p ~= name then ev.losers[#ev.losers + 1] = p end end
   else
     ev.result = "out"
     self.out[name] = true
@@ -157,6 +170,23 @@ function Game:Reaction(ev, me)
       steps[#steps + 1] = { flash = "blue", text = "You survive: " .. ev.roll }
     else
       steps[#steps + 1] = { text = ns.Display(ev.player) .. " survives: " .. ev.roll }
+    end
+    return steps
+  end
+
+  -- A life roll's 1 wins: green for the winner (and onlookers), red for everyone it beat.
+  if ev.result == "win" then
+    if ev.player == me then
+      local prize = self:Prize()
+      steps[#steps + 1] = { flash = "green", text = "YOU WON", big = true, amount = prize > 0 and prize or nil,
+        sub = (self.kind == "solo" and #self.history .. " rolls") or nil }
+    elseif wasIn then
+      steps[#steps + 1] = { flash = "red", text = "YOU LOST", big = true, amount = self.stake > 0 and self.stake or nil }
+      if view == "group" then
+        steps[#steps + 1] = { flash = "green", text = ns.Display(ev.player) .. " wins" }
+      end
+    else
+      steps[#steps + 1] = { flash = "green", text = ns.Display(ev.player) .. " wins" }
     end
     return steps
   end

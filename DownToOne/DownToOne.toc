@@ -19,6 +19,7 @@ UI.lua
 Tension.lua
 Flash.lua
 Lobby.lua
+Wager.lua
 Menus.lua
 Settings.lua
 Bet.lua

@@ -6,13 +6,13 @@ local function lastAddon() return STUB_ADDON_SENT[#STUB_ADDON_SENT] or {} end
 local function lastChat() return STUB_SENT[#STUB_SENT] or {} end
 
 -- Solo: no group lobby.
-SLASH("group")
+SLASH("group"); START_PROMPT()
 EXPECT("no lobby without a group", ns.lobby == nil)
 
 -- Host: open, players join by chat "1" and by the addon, then start.
 STUB_GROUP = { "Aldren", "Brisa", "Corvin", "Dagny" }
 reset()
-SLASH("group")
+SLASH("group"); START_PROMPT()
 EXPECT("lobby open", ns.lobby and ns.lobby.host == "Aldren")
 EXPECT("lobby announced to the party", STUB_SENT[1] and STUB_SENT[1].chan == "PARTY" and STUB_SENT[1].msg:find("Type 1 to join"))
 EXPECT("lobby addon message", STUB_ADDON_SENT[1] and STUB_ADDON_SENT[1].msg:match("^L:%d+:1000:first:0:Aldren$"), STUB_ADDON_SENT[1] and STUB_ADDON_SENT[1].msg)
@@ -45,10 +45,10 @@ EXPECT("guest game started", ns.game and ns.game.mode == "elim" and ns.game.play
 -- Duel challenge sent: the target rolls first, which accepts.
 reset()
 STUB_TARGET = "Brisa"
-SLASH("duel")
+SLASH("duel"); START_PROMPT()
 EXPECT("duel game waiting on Brisa", ns.game and ns.game.kind == "duel" and ns.game.players[1] == "Brisa" and ns.game.waiting)
 EXPECT("challenge whispered", lastChat().chan == "WHISPER" and lastChat().target == "Brisa" and lastChat().msg:find("/roll 1000"))
-EXPECT("addon challenge whispered", lastAddon().chan == "WHISPER" and lastAddon().msg:match("^D:%d+:1000:0:Aldren$"))
+EXPECT("addon challenge whispered", lastAddon().chan == "WHISPER" and lastAddon().msg:match("^D:%d+:1000:0:Aldren:first$"))
 EXPECT("can't roll before she accepts", not DownToOneRollButton:IsEnabled())
 ROLL_AS("Brisa", 400, 1000)
 SETTLE()
@@ -70,7 +70,7 @@ DownToOneAltButton:Click()
 EXPECT("decline whispers N", lastAddon().msg == "N:778" and lastAddon().target == "Corvin" and ns.incoming == nil)
 -- The challenger hears the decline.
 reset()
-SLASH("duel")
+SLASH("duel"); START_PROMPT()
 FIRE("CHAT_MSG_ADDON", "DownToOne", "N:" .. ns.game.id, "WHISPER", "Brisa")
 EXPECT("declined duel cancelled", ns.game.state == "cancelled")
 
@@ -82,7 +82,7 @@ for _, it in ipairs(items) do labels[#labels + 1] = it.text or it.title end
 EXPECT("self menu: group, practice and ledger", table.concat(labels, ",") == "Down to One,Start group deathroll,Practice deathroll,Deathroll ledger", table.concat(labels, ","))
 items = OPEN_MENU("MENU_UNIT_TARGET", { unit = "target" })
 EXPECT("target menu: duel", items[2] and items[2].text == "Deathroll duel")
-items[2].fn()
+items[2].fn(); START_PROMPT()
 EXPECT("menu duel challenges the target", ns.game and ns.game.players[1] == "Brisa")
 STUB_TARGET = nil
 items = OPEN_MENU("MENU_UNIT_FRIEND", { name = "Corvin", server = "Testrealm" })
@@ -91,6 +91,6 @@ EXPECT("chat name menu: duel", items[2] and items[2].text == "Deathroll duel")
 -- A challenge nobody answers runs out.
 reset()
 STUB_TARGET = "Brisa"
-SLASH("duel")
+SLASH("duel"); START_PROMPT()
 EXPIRE()
 EXPECT("unanswered duel times out", ns.game.state == "cancelled" and ns.game.why:find("in time"))

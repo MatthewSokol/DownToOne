@@ -24,7 +24,7 @@ EXPECT("game over: no more rolls", #STUB_ROLLS == 3 and ns.game.state == "over")
 
 -- A challenger waits: auto-roll doesn't roll before the opponent accepts.
 STUB_TARGET = "Brisa"
-SLASH("duel"); SETTLE()
+SLASH("duel"); START_PROMPT(); SETTLE()
 EXPECT("waiting on Brisa: no roll", #STUB_ROLLS == 3)
 -- Accepting a challenge takes my click; auto-roll doesn't add a second roll for that turn.
 ns.game = nil

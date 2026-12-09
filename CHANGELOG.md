@@ -5,6 +5,8 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 ## [Unreleased]
 
 ### Added
+- Starting a group game or a duel asks for the game type, the starting number and the **wager per person**. It remembers your choice for next time, and refuses a wager you can't cover.
+- The wager shows big and gold at the top of the window, with what it comes to (the pot, or what the winner takes). Lobby invites and duel challenges lead with it, so everyone sees it before they join.
 - The window pulses as the number nears 1, faster and brighter the closer it gets: red in a deathroll, green in a life roll.
 - A turn countdown (20 seconds by default; `/dto timer <seconds>|off` or the settings). In the last 5 seconds it turns red and ticks, and at zero the player whose turn it is gets a YOUR ROLL! nudge. It never rolls or skips anyone.
 - Life rolls: the first player to roll a 1 wins, and everyone they beat pays them the wager. They work in duels, group games and practice (`/dto practice life`). The ladder runs blue to green, and the winning bar reads 1 WIN.

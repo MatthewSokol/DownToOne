@@ -54,3 +54,12 @@ A problem you note on a [beta] or [release] row is a failed test, and it blocks 
 - 2.4.2 [release] Way 2: right-click your own portrait → **Deathroll ledger** opens the same list.
 - 2.4.3 [backlog] Way 3: `/dto ledger` prints the entries in chat, and `/dto forgive <name>` clears one. A full name with surname works too.
 - 2.4.4 [release] Forgive asks first: one click turns the button into "Sure?", and a second click within 4 seconds clears the entry. Without that second click, the button goes back to "Forgive" and nothing is cleared.
+
+### 2.2.23 Life rolls, pulsing, countdown and wager (#23)
+
+- 2.2.23.1 [beta] `/dto practice 50 life`: the ladder runs blue to green, the window pulses green near 1, and rolling a 1 shows a green **1 WIN** bar and YOU WON.
+- 2.2.23.2 [beta] `/dto practice 1000`: below about 60 the window starts to pulse red, faster and brighter as it nears 1.
+- 2.2.23.3 [release] Countdown: in a duel or group game, a 20-second countdown shows beside the number. It turns red and ticks in the last 5 seconds, and at zero the player whose turn it is gets YOUR ROLL!. Nothing rolls by itself. `/dto timer off` hides it.
+- 2.2.23.4 [beta] Wager prompt: Group deathroll (or right-click a player → Deathroll duel) asks for the game, the starting number and the wager per person. A bad wager is refused, and Cancel starts nothing.
+- 2.2.23.5 [release] The wager shows big and gold at the window's top right, with the pot or what the winner takes. The party invite and the duel whisper start with "WAGER … per person".
+- 2.2.23.6 [backlog] Life roll duel and group game with a second player: the 1 wins, the others get YOU LOST, and the ledger records what they owe.

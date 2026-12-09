@@ -288,3 +288,10 @@ function COMPLETE_TRADE(theirs)
   STUB_TRADE = nil
   RUN_TIMERS()
 end
+
+-- Clicks Start on the wager prompt if it's open (starting a group game or a duel opens it).
+function START_PROMPT()
+  local f, b = rawget(_G, "DownToOneWagerFrame"), rawget(_G, "DownToOneWagerStart")
+  if f and b and f:IsShown() then b:Click() end
+  RUN_TIMERS()
+end

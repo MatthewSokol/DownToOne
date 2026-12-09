@@ -44,7 +44,7 @@ SLASH("forgive Brisa"); SLASH("forgive Corvin")
 -- Host of an elimination lobby with a 1g buy-in.
 ns.db.mode, ns.db.stake = "elim", 10000
 STUB_ADDON_SENT = {}
-SLASH("group")
+SLASH("group"); START_PROMPT()
 FIRE("CHAT_MSG_PARTY", "1", "Brisa"); FIRE("CHAT_MSG_PARTY", "1", "Corvin")
 EXPECT("unpaid marks", ns.LobbyMark(ns.lobby, "Brisa"):find("owes"))
 SLASH("start")

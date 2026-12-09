@@ -63,3 +63,12 @@ A problem you note on a [beta] or [release] row is a failed test, and it blocks 
 - 2.2.23.4 [beta] Wager prompt: Group deathroll (or right-click a player → Deathroll duel) asks for the game, the starting number and the wager per person. A bad wager is refused, and Cancel starts nothing.
 - 2.2.23.5 [release] The wager shows big and gold at the window's top right, with the pot or what the winner takes. The party invite and the duel whisper start with "WAGER … per person".
 - 2.2.23.6 [backlog] Life roll duel and group game with a second player: the 1 wins, the others get YOU LOST, and the ledger records what they owe.
+
+### 2.2.26 Paying a wager (#26)
+
+- 2.2.26.1 [beta] Lose a staked game, then click **Open trade with …**. When the trade opens, the cursor sits in the gold box and chat says what to type. Type it: the button reads "… is in: press Trade". No Lua error appears (`/console scriptErrors 1`).
+
+### 2.2.27 Final countdown (#27)
+
+- 2.2.27.1 [beta] `/dto practice 30` and roll down: from 10 or less, each roll counts 3 · 2 · 1 (the number grows each beat, with sounds), then reveals.
+- 2.2.27.2 [backlog] In a life roll, the countdown is green.

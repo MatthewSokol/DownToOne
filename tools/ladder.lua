@@ -32,3 +32,15 @@ SLASH("practice 50 life")
 EXPECT("practice life roll", ns.game.mode == "life" and ns.game.kind == "solo")
 STUB_ROLL = 1; DownToOneRollButton:Click(); SETTLE()
 EXPECT("the 1 is a WIN bar", last().won and not last().out and ns.game.state == "over")
+
+-- The final countdown: rolls from 10 or less count 3, 2, 1 before the reveal.
+ns.db.fast = false
+ns.StartGame(ns.Game.New({ kind = "solo", start = 8, players = { "Aldren" } }))
+STUB_ROLL = 5; DownToOneRollButton:Click()
+UPDATE(DownToOneFrame, 0.1)
+EXPECT("countdown shows 3 first", last().text == "3...", last().text)
+UPDATE(DownToOneFrame, 1.0)
+EXPECT("then 2", last().text == "2...", last().text)
+EXPECT("not revealed during the countdown", last().pending)
+SETTLE()
+EXPECT("revealed after 1", last().value == 5 and not last().pending)

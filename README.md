@@ -15,7 +15,10 @@ Deathroll duels and party gold games in WoW Forever, on a ladder of shrinking ba
 ## Features
 
 - **Duels:** right-click a player's portrait → Deathroll duel. They accept by rolling first.
-- **Group games:** right-click your own portrait → Start group deathroll. Pick *First to 1 loses* (the loser pays everyone) or *Elimination* (the last player standing takes the pot).
+- **Group games:** right-click your own portrait → Start group deathroll. Pick *First to 1 loses* (the loser pays everyone), *Elimination* (the last player standing takes the pot) or a *Life roll*.
+- **Life rolls:** the first to roll a 1 **wins**, and everyone else pays them the wager. The bars turn green as they near 1.
+- **The wager up front:** starting a game asks for the wager per person. It shows big in the window, and every invite and challenge leads with it.
+- **Tension:** the window pulses red (or green in a life roll) as the number nears 1, and each turn has a countdown that flashes in its last 5 seconds. The countdown never rolls for anyone.
 - **Final two:** in a group game, the last two players see it as a duel.
 - **Full names:** players show with first name and surname.
 - **Ledger:** remembers who still owes whom.
@@ -36,9 +39,9 @@ Deathroll duels and party gold games in WoW Forever, on a ladder of shrinking ba
 
 | Flash | When |
 |---|---|
-| Red | A player is eliminated in a group game, or you lose a duel |
+| Red | A player is eliminated in a group game, you lose a duel, or someone else wins a life roll |
 | Blue | You survive your roll |
-| Green | You win, or someone wins a group game |
+| Green | You win, or someone wins a group game or a life roll |
 ![The winner's screen: a green flash and YOU WON with the gold](docs/screenshots/won.png)
 
 ## Stakes and payouts
@@ -60,7 +63,7 @@ In an elimination game, everyone pays the buy-in to the host before the first ro
 ## Settings and commands
 
 - `/dto` opens the window. `/dto settings` (or `options`) opens the settings: starting number, stake, group mode, flashes, sounds, chat logging, and under Advanced, Fast mode and Auto-roll.
-- `/dto group`, `/dto duel [name]`, `/dto practice [start]`, `/dto roll`, `/dto cancel`
+- `/dto group`, `/dto duel [name]`, `/dto practice [start] [life]`, `/dto roll`, `/dto cancel`, `/dto timer <seconds>|off`
 - `/dto pay`, `/dto ledger`, `/dto forgive <name>`, `/dto start anyway` (starts an elimination game before every buy-in has arrived)
 - `/dto flash red|blue|green|won` previews the flashes.
 - `/dto log off|basic|verbose` sets how much the addon logs to chat (off by default).

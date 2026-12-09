@@ -85,24 +85,28 @@ local function UnitFor(name)
   end
 end
 
+-- The game forbids addons from setting a trade's gold (SetTradeMoney is protected, even on a click), so
+-- the addon puts the cursor in the trade window's gold box and says what to type; the player types it.
+local function FocusGold(d)
+  local box = _G.TradePlayerInputMoneyFrameGold
+  if box and box.SetFocus then box:SetFocus() end
+  ns.Print("type |cffffd100%s|r in the trade window's money boxes, then press Trade.", ns.MoneyText(d.amount))
+end
+
 function ns.PayLabel(d)
-  if trade and trade.with == d.to then return "Put " .. ns.MoneyText(d.amount) .. " in trade" end
+  if trade and trade.with == d.to then
+    if trade.mine >= d.amount then return ns.MoneyText(d.amount) .. " is in: press Trade" end
+    return "Type " .. ns.MoneyText(d.amount) .. " in the trade"
+  end
   return "Open trade with " .. ns.Display(d.to)
 end
 
--- One step of paying `d`: open the trade, or (when it's open with them) put the gold in.
+-- One step of paying `d`: open the trade, or (when it's open with them) point at the gold box.
 function ns.PayStep(d)
   d = d or FirstDue()
   if not d then return ns.Print("you don't owe anyone.") end
   if trade and trade.with == d.to then
-    local set = (C_TradeInfo and C_TradeInfo.SetTradeMoney) or SetTradeMoney
-    set(d.amount)
-    C_Timer.After(0.5, function()
-      if trade and trade.with == d.to and GetPlayerTradeMoney() ~= d.amount then
-        ns.Print("couldn't fill in the gold: type %s in the trade window's gold box.", ns.MoneyText(d.amount))
-      end
-    end)
-    return ns.Print("press Trade to send %s to %s.", ns.MoneyText(d.amount), ns.Display(d.to))
+    return FocusGold(d)
   end
   local unit = UnitFor(d.to)
   if not unit then
@@ -166,7 +170,7 @@ local function TradeButton()
   local d = FirstDue()
   if trade and d and d.to == trade.with then
     tradeBtn.due = d
-    tradeBtn:SetText("Down to One: put " .. ns.MoneyText(d.amount))
+    tradeBtn:SetText("Down to One: " .. ns.PayLabel(d))
     tradeBtn:Show()
   else
     tradeBtn:Hide()
@@ -175,14 +179,21 @@ end
 
 local f = CreateFrame("Frame")
 for _, e in ipairs({ "TRADE_SHOW", "TRADE_CLOSED", "TRADE_MONEY_CHANGED", "TRADE_ACCEPT_UPDATE", "UI_INFO_MESSAGE",
-  "ADDON_ACTION_BLOCKED" }) do f:RegisterEvent(e) end
+  "ADDON_ACTION_BLOCKED", "ADDON_ACTION_FORBIDDEN" }) do f:RegisterEvent(e) end
 f:SetScript("OnEvent", function(_, event, a1, a2)
   if event == "TRADE_SHOW" then
     trade = { with = ns.ShortName(UnitName("NPC")), mine = 0, theirs = 0 }
     TradeButton()
+    -- A trade with someone you owe: the cursor goes to the gold box, ready for the amount.
+    local d = FirstDue()
+    if d and d.to == trade.with then FocusGold(d) end
     ns.UI.Refresh()
   elseif event == "TRADE_MONEY_CHANGED" or event == "TRADE_ACCEPT_UPDATE" then
-    if trade then trade.mine, trade.theirs = GetPlayerTradeMoney(), GetTargetTradeMoney() end
+    if trade then
+      trade.mine, trade.theirs = GetPlayerTradeMoney(), GetTargetTradeMoney()
+      TradeButton()
+      ns.UI.Refresh()
+    end
   elseif event == "UI_INFO_MESSAGE" then
     if trade and a2 == ERR_TRADE_COMPLETE then
       local t = trade
@@ -194,7 +205,7 @@ f:SetScript("OnEvent", function(_, event, a1, a2)
     local t = trade
     C_Timer.After(1, function() if trade == t then trade = nil; ns.UI.Refresh() end end)
     if tradeBtn then tradeBtn:Hide() end
-  elseif event == "ADDON_ACTION_BLOCKED" and a1 == ADDON then
+  elseif (event == "ADDON_ACTION_BLOCKED" or event == "ADDON_ACTION_FORBIDDEN") and a1 == ADDON then
     ns.Print("the game blocked %s: open the trade yourself (right-click their portrait → Trade) and type the gold in.", tostring(a2))
   end
 end)

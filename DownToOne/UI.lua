@@ -23,12 +23,13 @@ end
 
 local function GameTitle(g)
   local stake = g.stake > 0 and ("  ·  stake " .. ns.MoneyText(g.stake)) or ""
-  if g.kind == "solo" then return "Practice from " .. g.start end
+  local life = g.mode == "life"
+  if g.kind == "solo" then return (life and "Practice life roll" or "Practice") .. " from " .. g.start end
   if g.kind == "duel" then
     local other = g.players[1] == Me() and g.players[2] or g.players[1]
-    return "Duel vs " .. ns.Display(other) .. stake
+    return (life and "Life roll duel" or "Duel") .. " vs " .. ns.Display(other) .. stake
   end
-  local mode = g.mode == "elim" and "Elimination" or "First to 1 loses"
+  local mode = (g.mode == "elim" and "Elimination") or (life and "Life roll: first to 1 wins") or "First to 1 loses"
   local pot = g.mode == "elim" and g.stake > 0 and ("  ·  pot " .. ns.MoneyText(g.stake * #g.players)) or stake
   return "Group  ·  " .. mode .. pot
 end
@@ -170,13 +171,17 @@ local function Reveal(item)
   if ev.result == "survive" then
     ShowNumber(ev.roll)
     ns.Bars.Set(e, { value = ev.roll, pending = false, text = false })
+  elseif ev.result == "win" then
+    numText:SetText(1)
+    numText:SetTextColor(0.3, 1, 0.35)
+    ns.Bars.Set(e, { value = 1, won = true, pending = false, text = false })
   else
     numText:SetText(1)
     numText:SetTextColor(1, 0.2, 0.2)
     ns.Bars.Set(e, { value = 1, out = true, pending = false, text = false })
   end
   if ns.React then ns.React(item.steps, g, ev) end
-  local hold = ns.db.fast and 0.2 or (ev.result == "out" and 1.6 or 0.5)
+  local hold = ns.db.fast and 0.2 or (ev.result == "survive" and 0.5 or 1.6)
   C_Timer.After(hold, function()
     if ev.reset then
       ShowNumber(g.start)
@@ -313,7 +318,7 @@ function ns.StartGame(g)
   if not frame then Create() end
   frame:SetScript("OnUpdate", nil)
   ShowNumber(g.start)
-  ns.Bars.Reset(g.start)
+  ns.Bars.Reset(g.start, g.mode == "life")
   frame:Show()
   ns.UI.Refresh()
   ns.Fire("GAME_START", g)
@@ -321,8 +326,8 @@ function ns.StartGame(g)
   Sound("READY_CHECK")
 end
 
-function ns.StartPractice(start)
-  ns.StartGame(ns.Game.New({ kind = "solo", start = start or ns.db.start, players = { Me() } }))
+function ns.StartPractice(start, mode)
+  ns.StartGame(ns.Game.New({ kind = "solo", mode = mode, start = start or ns.db.start, players = { Me() } }))
 end
 
 function ns.UI.Show()
@@ -346,7 +351,10 @@ ns.On("ROLL", function(g, ev)
 end)
 
 ns.commands.roll = { function() ns.RollMine() end, "roll your turn (also a keybinding)" }
-ns.commands.practice = { function(rest) ns.StartPractice(tonumber(rest)) end, "practice alone: roll down to 1" }
+ns.commands.practice = { function(rest)
+  local life = rest:lower():find("life", 1, true) ~= nil
+  ns.StartPractice(tonumber(rest:match("%d+")), life and "life" or nil)
+end, "practice alone: roll down to 1 (add 'life' for a life roll)" }
 
 BINDING_HEADER_DOWNTOONE = "Down to One"
 BINDING_NAME_DOWNTOONE_ROLL = "Roll my turn"

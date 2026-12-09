@@ -10,6 +10,7 @@ local ROW_H, GAP, MAX_ROWS = 20, 3, 10
 local area, width
 local entries, rows = {}, {}
 local start = 1000
+local life = false -- a life roll: the bars turn green, not red, as they near 1
 
 local function Frac(v)
   if not v or v <= 1 or start <= 1 then return 0 end
@@ -19,15 +20,21 @@ end
 -- The widest a bar gets: the row, less room for the number that sits at the bar's end.
 local function Full() return (width or 0) - 60 end
 
--- Green while there's room, amber, then red as it nears 1.
+-- Green while there's room, amber, then red as it nears 1. In a life roll the colors run the other way:
+-- blue while there's room, teal, then green near the winning 1.
 local function Color(f)
+  if life then
+    if f > 0.5 then return 0.3, 0.5, 0.9 end
+    if f > 0.25 then return 0.25, 0.75, 0.65 end
+    return 0.2, 0.95, 0.3
+  end
   if f > 0.5 then return 0.2, 0.85, 0.35 end
   if f > 0.25 then return 0.95, 0.7, 0.15 end
   return 0.9, 0.2, 0.15
 end
 
 local function TargetWidth(e)
-  if e.out then return 2 end
+  if e.out or e.won then return 2 end
   return math.max(2, Frac(e.value) * Full())
 end
 
@@ -76,7 +83,7 @@ function Bars.Render()
       rows[i] = r
       r.entry = e
       r.fill:SetWidth(math.max(1, e.w))
-      local f = e.out and 0 or Frac(e.value)
+      local f = (e.out or e.won) and 0 or Frac(e.value)
       local cr, cg, cb = Color(f)
       if e.reset or e.first then cr, cg, cb = 0.35, 0.6, 0.35 end
       r.fill:SetVertexColor(cr, cg, cb)
@@ -89,9 +96,10 @@ function Bars.Render()
       else
         r.value:SetPoint("LEFT", r.fill, "RIGHT", 6, 0)
       end
-      local v = e.text or (e.out and "1  OUT" or tostring(e.value))
+      local v = e.text or (e.out and "1  OUT") or (e.won and "1  WIN") or tostring(e.value)
       r.value:SetText(v)
-      if e.out then r.value:SetTextColor(1, 0.25, 0.2)
+      if e.won then r.value:SetTextColor(0.3, 1, 0.35)
+      elseif e.out then r.value:SetTextColor(1, 0.25, 0.2)
       elseif e.pending then r.value:SetTextColor(1, 0.85, 0.1)
       else r.value:SetTextColor(1, 1, 1) end
       r:Show()
@@ -103,8 +111,9 @@ function Bars.Render()
 end
 
 -- A fresh ladder: just the starting bar.
-function Bars.Reset(s)
+function Bars.Reset(s, isLife)
   start = math.max(2, s or 1000)
+  life = isLife and true or false
   wipe(entries)
   entries[1] = { label = "Start", value = start, w = Full(), first = true }
   Bars.Render()

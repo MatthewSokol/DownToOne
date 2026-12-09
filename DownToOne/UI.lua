@@ -4,7 +4,7 @@ local _, ns = ...
 
 local W, H = 460, 520
 local ROWS_TOP = -(60 + ns.Bars.HEIGHT + 122) -- the player list sits under the Roll button
-local frame, numText, headText, turnText, rollBtn, idle
+local frame, wagerText, wagerSub, numText, headText, turnText, rollBtn, idle
 local rows = {}
 local queue, revealing = {}, false
 ns.UI = {}
@@ -21,8 +21,24 @@ local function Font(fs, size, flags)
   fs:SetFont(STANDARD_TEXT_FONT, size, flags or "OUTLINE")
 end
 
+-- The wager, shown big at the top right: what each player puts in, and what it comes to.
+function ns.WagerLine(stake, mode, n)
+  if not stake or stake <= 0 then return "For fun", "no wager" end
+  local main = "WAGER " .. ns.MoneyText(stake)
+  if mode == "elim" then return main, "each · pot " .. ns.MoneyText(stake * n) end
+  if mode == "life" then return main, "each · winner takes " .. ns.MoneyText(stake * math.max(1, n - 1)) end
+  return main, "each · the loser pays everyone"
+end
+
+local function ShowWager(stake, mode, n)
+  if not wagerText then return end
+  local main, sub = ns.WagerLine(stake, mode, n)
+  wagerText:SetText(main)
+  wagerSub:SetText(sub)
+end
+
 local function GameTitle(g)
-  local stake = g.stake > 0 and ("  ·  stake " .. ns.MoneyText(g.stake)) or ""
+  local stake = ""
   local life = g.mode == "life"
   if g.kind == "solo" then return (life and "Practice life roll" or "Practice") .. " from " .. g.start end
   if g.kind == "duel" then
@@ -76,6 +92,7 @@ function ns.UI.Refresh()
   ns.UI.w.alt:Hide()
   idle:SetShown((not g or g.state ~= "playing") and not busy)
   if not g then
+    ShowWager(0)
     headText:SetText("No game running")
     turnText:SetText("Right-click a portrait to start one")
     rollBtn:Disable()
@@ -84,6 +101,7 @@ function ns.UI.Refresh()
     return
   end
   headText:SetText(GameTitle(g))
+  ShowWager(g.kind ~= "solo" and g.stake or 0, g.mode, #g.players)
   LayoutRows(g)
   local who = g:Expect()
   for i, name in ipairs(g.players) do
@@ -247,6 +265,12 @@ local function Create()
 
   local close = CreateFrame("Button", nil, frame, "UIPanelCloseButton")
   close:SetPoint("TOPRIGHT", -2, -2)
+  wagerText = frame:CreateFontString(nil, "OVERLAY")
+  Font(wagerText, 20, "THICKOUTLINE")
+  wagerText:SetTextColor(1, 0.82, 0.1)
+  wagerText:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -34, -10)
+  wagerSub = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  wagerSub:SetPoint("TOPRIGHT", wagerText, "BOTTOMRIGHT", 0, -2)
 
   local ladder = ns.Bars.Create(frame, W - 40)
   ladder:SetPoint("TOP", frame, "TOP", 0, -60)
@@ -299,7 +323,7 @@ local function Create()
   ns.UI.idle, ns.UI.frame = idle, frame
   ns.UI.num = numText
   ns.UI.w = { head = headText, turn = turnText, roll = rollBtn, alt = alt, rows = rows, idle = idle,
-    layout = LayoutRows, number = function(n) ShowNumber(n); ns.Bars.Reset(n) end }
+    layout = LayoutRows, number = function(n) ShowNumber(n); ns.Bars.Reset(n) end, wager = ShowWager }
   ShowNumber(ns.db.start)
   ns.Bars.Reset(ns.db.start)
 end

@@ -34,21 +34,33 @@ local function Busy()
   end
 end
 
-local function Describe(start, mode, stake)
-  local rule = mode == "elim" and "elimination" or "first to 1 loses"
-  local bet = stake > 0 and (", " .. ns.MoneyText(stake) .. (mode == "elim" and " buy-in" or " stake")) or ""
-  return ("deathroll from %d, %s%s"):format(start, rule, bet)
+-- The game modes a message may carry; anything else reads as a plain deathroll.
+local function ModeOf(s)
+  return (s == "elim" or s == "life") and s or "first"
 end
+ns.ModeOf = ModeOf
+
+-- What a game is, for chat and the window: the wager comes first, so everyone sees it before joining.
+local function Describe(start, mode, stake)
+  local game = (mode == "life" and "LIFE ROLL (first to 1 wins)") or (mode == "elim" and "DEATHROLL (elimination)")
+    or "DEATHROLL (first to 1 loses)"
+  local bet = stake > 0 and ("WAGER " .. ns.MoneyText(stake) .. " per person") or "for fun, no wager"
+  return ("%s · %s · from %d"):format(bet, game, start)
+end
+ns.Describe = Describe
 
 -- Group lobby ---------------------------------------------------------------------------------
 
 -- The host opens a lobby; addon users see it with a Join button, others type 1 in group chat.
-function ns.OpenGroupLobby()
+-- Without opts, the wager prompt asks the host for the game type, start and per-person wager first.
+function ns.OpenGroupLobby(opts)
   local chan = GroupChannel()
   if not chan then return ns.Print("you need a party or raid for a group deathroll. Try /dto practice.") end
   if Busy() then return end
+  if not opts and ns.PromptGame then return ns.PromptGame({ kind = "group" }, ns.OpenGroupLobby) end
   local db = ns.db
-  ns.lobby = { id = NewId(), host = Me(), start = db.start, mode = db.mode, stake = db.stake, players = { Me() }, chan = chan }
+  opts = opts or { start = db.start, mode = db.mode, stake = db.stake }
+  ns.lobby = { id = NewId(), host = Me(), start = opts.start, mode = ModeOf(opts.mode), stake = opts.stake, players = { Me() }, chan = chan }
   local L = ns.lobby
   Send(("L:%s:%d:%s:%d:%s"):format(L.id, L.start, L.mode, L.stake, ns.MyFullName()), chan)
   Say(("Down to One: %s. Type 1 to join, -1 to leave!"):format(Describe(L.start, L.mode, L.stake)), chan)
@@ -117,7 +129,7 @@ local function UnitFullName(unit)
 end
 
 -- Challenge a unit (or a name from a chat menu). The challenged player rolls first: that roll accepts.
-function ns.ChallengeDuel(unit, fullName)
+function ns.ChallengeDuel(unit, fullName, opts)
   local full, short = fullName, fullName and ns.ShortName(fullName)
   if unit then
     if not UnitExists(unit) or not UnitIsPlayer(unit) or UnitIsUnit(unit, "player") then
@@ -127,14 +139,18 @@ function ns.ChallengeDuel(unit, fullName)
   end
   if not short then return ns.Print("target another player to challenge them.") end
   if Busy() then return end
+  if not opts and ns.PromptGame then
+    return ns.PromptGame({ kind = "duel", target = short }, function(o) ns.ChallengeDuel(nil, full, o) end)
+  end
   ns.CancelLobby(true)
   local db = ns.db
-  local g = ns.Game.New({ kind = "duel", start = db.start, stake = db.stake, players = { short, Me() }, host = Me() })
+  opts = opts or { start = db.start, stake = db.stake, mode = db.duelMode }
+  local g = ns.Game.New({ kind = "duel", mode = ModeOf(opts.mode), start = opts.start, stake = opts.stake,
+    players = { short, Me() }, host = Me() })
   g.waiting, g.whisper = true, full
   ns.StartGame(g)
-  Send(("D:%s:%d:%d:%s"):format(g.id, g.start, g.stake, ns.MyFullName()), "WHISPER", full)
-  Say(("Down to One: deathroll duel from %d%s? /roll %d to accept."):format(g.start,
-    g.stake > 0 and (" for " .. ns.MoneyText(g.stake)) or "", g.start), "WHISPER", full)
+  Send(("D:%s:%d:%d:%s:%s"):format(g.id, g.start, g.stake, ns.MyFullName(), g.mode), "WHISPER", full)
+  Say(("Down to One: duel? %s. /roll %d to accept."):format(Describe(g.start, g.mode, g.stake), g.start), "WHISPER", full)
   C_Timer.After(DUEL_TIMEOUT, function()
     if ns.game == g and g.state == "playing" and #g.history == 0 then
       g.state, g.why = "cancelled", ns.Display(short) .. " didn't roll in time"
@@ -144,9 +160,10 @@ function ns.ChallengeDuel(unit, fullName)
 end
 
 -- An incoming challenge from an addon user: the window offers Roll to accept, or Decline.
-local function Incoming(from, id, start, stake)
+local function Incoming(from, id, start, stake, mode)
   if ns.game and ns.game.state == "playing" then return Send("N:" .. id, "WHISPER", from) end
-  ns.incoming = { from = from, short = ns.ShortName(from), id = id, start = start, stake = stake, at = GetTime() }
+  ns.incoming = { from = from, short = ns.ShortName(from), id = id, start = start, stake = stake, mode = ModeOf(mode),
+    at = GetTime() }
   ns.Sound("READY_CHECK")
   ns.UI.Show()
 end
@@ -155,7 +172,8 @@ local function AcceptIncoming()
   local c = ns.incoming
   ns.incoming = nil
   if not c then return end
-  local g = ns.Game.New({ kind = "duel", start = c.start, stake = c.stake, players = { Me(), c.short }, host = c.short, id = c.id })
+  local g = ns.Game.New({ kind = "duel", mode = c.mode, start = c.start, stake = c.stake, players = { Me(), c.short },
+    host = c.short, id = c.id })
   ns.StartGame(g)
   g.sentAt, g.sentTime = 0, GetTime()
   RandomRoll(1, c.start) -- this click is the roll: rolling is accepting
@@ -187,7 +205,7 @@ local function OnAddonMessage(msg, chan, sender)
   local fullField = (kind == "L" and p[6]) or (kind == "J" and p[3]) or (kind == "D" and p[5])
   if fullField and ns.ShortName(fullField) == from then ns.LearnName(fullField) end
   if kind == "L" and not (ns.game and ns.game.state == "playing") then
-    ns.lobby = { id = id, host = from, start = tonumber(p[3]) or 1000, mode = p[4] == "elim" and "elim" or "first",
+    ns.lobby = { id = id, host = from, start = tonumber(p[3]) or 1000, mode = ModeOf(p[4]),
       stake = tonumber(p[5]) or 0, players = { from }, chan = chan }
     ns.UI.Show()
   elseif kind == "R" and L and L.id == id and L.host == from then
@@ -210,10 +228,10 @@ local function OnAddonMessage(msg, chan, sender)
     local players = {}
     for name in (p[6] or ""):gmatch("[^,]+") do players[#players + 1] = name end
     ns.lobby = nil
-    ns.StartGame(ns.Game.New({ kind = "group", mode = p[4] == "elim" and "elim" or "first", start = tonumber(p[3]),
+    ns.StartGame(ns.Game.New({ kind = "group", mode = ModeOf(p[4]), start = tonumber(p[3]),
       stake = tonumber(p[5]) or 0, players = players, host = from, id = id }))
   elseif kind == "D" and chan == "WHISPER" then
-    Incoming(sender, id, tonumber(p[3]) or 1000, tonumber(p[4]) or 0)
+    Incoming(sender, id, tonumber(p[3]) or 1000, tonumber(p[4]) or 0, p[6])
   elseif kind == "N" then
     local g = ns.game
     if g and g.id == id and g.state == "playing" and #g.history == 0 then
@@ -242,8 +260,9 @@ function ns.LobbyView(w)
   if c then
     w.idle:Hide()
     w.layout(nil)
-    w.head:SetText(ns.Display(c.short) .. " challenges you to a duel")
-    w.turn:SetText(("from %d%s"):format(c.start, c.stake > 0 and ("  ·  stake " .. ns.MoneyText(c.stake)) or ""))
+    w.head:SetText(ns.Display(c.short) .. " challenges you to a " .. (c.mode == "life" and "life roll" or "deathroll") .. " duel")
+    w.turn:SetText(Describe(c.start, c.mode, c.stake))
+    w.wager(c.stake, c.mode, 2)
     w.roll:SetText("Roll 1-" .. c.start .. " to accept")
     w.roll:Enable()
     w.alt:SetText("Decline")
@@ -253,6 +272,7 @@ function ns.LobbyView(w)
   if not L then return false end
   w.idle:Hide()
   w.head:SetText((L.host == Me() and "Your lobby: " or (ns.Display(L.host) .. "'s lobby: ")) .. Describe(L.start, L.mode, L.stake))
+  w.wager(L.stake, L.mode, #L.players)
   w.layout(L)
   for i, name in ipairs(L.players) do
     local mark = ns.LobbyMark and ns.LobbyMark(L, name) or ""

@@ -4,6 +4,8 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-09
+
 ### Added
 - The final countdown: once a roll is from 10 or less, the reveal counts down a big 3 · 2 · 1, each beat louder and bigger (red, or green in a life roll), before the number lands. Players in the game also see it as a pull timer in the middle of the screen; spectators do not.
 

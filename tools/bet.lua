@@ -70,3 +70,9 @@ DownToOneRollButton:Click()
 EXPECT("buy-in in the trade", STUB_TRADE.mine == 10000)
 COMPLETE_TRADE(0)
 EXPECT("buy-in done", ns.lobby.myPaid and btn() == "Joined", btn())
+
+-- Life roll lost: I owe the winner the stake.
+ns.dues = {}
+ns.StartGame(ns.Game.New({ kind = "duel", mode = "life", start = 100, stake = 30000, players = { "Brisa", "Aldren" } }))
+ROLL_AS("Brisa", 1, 100); SETTLE()
+EXPECT("life roll lost: owe Brisa 3g", ns.dues[1] and ns.dues[1].to == "Brisa" and ns.dues[1].amount == 30000)

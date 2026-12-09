@@ -26,3 +26,9 @@ ns.StartGame(ns.Game.New({ kind = "solo", start = 100000, players = { "Aldren" }
 local v = 100000
 for _ = 1, 12 do v = math.floor(v * 0.8); STUB_ROLL = v; DownToOneRollButton:Click(); SETTLE() end
 EXPECT("13 bars in a long game", B.Count() == 13)
+
+-- A life roll's winning 1 is a WIN bar.
+SLASH("practice 50 life")
+EXPECT("practice life roll", ns.game.mode == "life" and ns.game.kind == "solo")
+STUB_ROLL = 1; DownToOneRollButton:Click(); SETTLE()
+EXPECT("the 1 is a WIN bar", last().won and not last().out and ns.game.state == "over")

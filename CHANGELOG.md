@@ -5,6 +5,7 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 ## [Unreleased]
 
 ### Added
+- Life rolls: the first player to roll a 1 wins, and everyone they beat pays them the wager. They work in duels, group games and practice (`/dto practice life`). The ladder runs blue to green, and the winning bar reads 1 WIN.
 - A ledger window, opened by the **Ledger** button or by right-clicking your portrait → Deathroll ledger, lists who owes whom with a Forgive button per entry that asks "Sure?" first. `/dto forgive` now also takes a full name.
 
 ### Changed

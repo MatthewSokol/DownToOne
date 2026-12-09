@@ -140,6 +140,33 @@ local function ShowNumber(n)
   if n <= 10 then numText:SetTextColor(1, 0.3, 0.3) else numText:SetTextColor(1, 1, 1) end
 end
 
+-- The final countdown: for rolls from 10 or less, a big 3 · 2 · 1 instead of the spin, each beat louder
+-- and bigger, then the reveal.
+local COUNT_BEAT = 1.0
+local COUNT_SOUNDS = { "UI_BATTLEGROUND_COUNTDOWN_TIMER", "UI_BATTLEGROUND_COUNTDOWN_TIMER", "RAID_WARNING" }
+local function Countdown(life, done, entry)
+  local t, shown = 0, 0
+  frame:SetScript("OnUpdate", function(_, elapsed)
+    t = t + elapsed
+    local beat = math.floor(t / COUNT_BEAT) + 1
+    if beat > 3 then
+      frame:SetScript("OnUpdate", nil)
+      numText:SetFont(STANDARD_TEXT_FONT, 30, "THICKOUTLINE")
+      return done()
+    end
+    if beat ~= shown then
+      shown = beat
+      local n = 4 - beat
+      numText:SetFont(STANDARD_TEXT_FONT, 30 + beat * 10, "THICKOUTLINE")
+      if life then numText:SetTextColor(0.3, 1, 0.35) else numText:SetTextColor(1, 0.25, 0.2) end
+      numText:SetText(n)
+      if entry then ns.Bars.Set(entry, { text = n .. "..." }) end
+      Sound(COUNT_SOUNDS[beat])
+    end
+  end)
+end
+ns.UI.COUNTDOWN_FROM = 10
+
 -- The spin: random numbers that slow down, ticking, before the real roll appears.
 local function Spin(max, duration, done, entry)
   if duration <= 0 then return done() end
@@ -221,6 +248,9 @@ function ns.UI.Pump()
   local max = item.ev.max
   -- The new bar starts as wide as the one above it, then shrinks to the roll when it's revealed.
   item.entry = ns.Bars.Add(ns.Display(item.ev.player), max, { pending = true })
+  if not ns.db.fast and max <= ns.UI.COUNTDOWN_FROM then
+    return Countdown(item.g.mode == "life", function() Reveal(item) end, item.entry)
+  end
   local duration = ns.db.fast and 0 or (max <= 20 and 2.4 or 1.4)
   Spin(max, duration, function() Reveal(item) end, item.entry)
 end

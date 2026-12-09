@@ -16,6 +16,7 @@ Rolls.lua
 Game.lua
 Bars.lua
 UI.lua
+Tension.lua
 Flash.lua
 Lobby.lua
 Menus.lua

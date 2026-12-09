@@ -117,6 +117,7 @@ end
 
 -- The big number under the ladder: the range of the next roll, red near the end.
 local function ShowNumber(n)
+  ns.UI.shownMax = n
   numText:SetText(n)
   if n <= 10 then numText:SetTextColor(1, 0.3, 0.3) else numText:SetTextColor(1, 1, 1) end
 end
@@ -190,6 +191,9 @@ local function Reveal(item)
     Finish()
   end)
 end
+
+-- True while rolls are still being revealed (the engine is ahead of the screen).
+function ns.UI.Busy() return revealing or #queue > 0 end
 
 function ns.UI.Pump()
   if revealing or #queue == 0 then return end
@@ -293,6 +297,7 @@ local function Create()
   ledger:SetText("Ledger")
   ledger:SetScript("OnClick", function() if ns.ToggleLedger then ns.ToggleLedger() end end)
   ns.UI.idle, ns.UI.frame = idle, frame
+  ns.UI.num = numText
   ns.UI.w = { head = headText, turn = turnText, roll = rollBtn, alt = alt, rows = rows, idle = idle,
     layout = LayoutRows, number = function(n) ShowNumber(n); ns.Bars.Reset(n) end }
   ShowNumber(ns.db.start)

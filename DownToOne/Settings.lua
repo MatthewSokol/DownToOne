@@ -82,7 +82,13 @@ local function Create()
   local stakeL = Label("Stake per player (0 plays for fun)", startL)
   Edit("DownToOneStakeBox", stakeL, 100, ns.ParseMoney, ns.MoneyText, "stake")
 
-  local modeL = Label("Group games", stakeL)
+  local timerL = Label("Turn countdown in seconds (0 = off)", stakeL)
+  Edit("DownToOneTimerBox", timerL, 50, function(t)
+    local n = tonumber(t)
+    return n and n >= 0 and n <= 300 and math.floor(n) or nil
+  end, tostring, "turnTimer")
+
+  local modeL = Label("Group games", timerL)
   local mode = ChoiceDropDown("DownToOneModeDropDown", panel, 180, function()
     return {
       { value = "first", text = "First to 1 loses", tip = "One shrinking number for everyone. The first player to roll a 1 pays the stake to every other player." },

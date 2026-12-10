@@ -7,7 +7,7 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 ## [0.2.0] - 2026-12-09
 
 ### Added
-- The final countdown: once a roll is from 10 or less, the reveal counts down a big 3 · 2 · 1, each beat louder and bigger (red, or green in a life roll), before the number lands. Players in the game also see it as a pull timer in the middle of the screen; spectators do not.
+- **Final countdown:** once a roll is from 10 or less, the reveal counts down a big 3 · 2 · 1, each beat louder and bigger (red, or green in a life roll), before the number lands. Players in the game also see it as a pull timer in the middle of the screen; spectators do not.
 
 ### Fixed
 - Paying a wager no longer fails with a blocked-action error. The game doesn't let addons put gold in a trade, so when the trade opens, the cursor goes to the gold box and the window says what to type. Once the gold is in, it says to press Trade.
@@ -15,12 +15,12 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 ## [0.1.0] - 2026-12-09
 
 ### Added
-- Starting a group game or a duel asks for the game type, the starting number and the **wager per person**. It remembers your choice for next time, and refuses a wager you can't cover.
-- The wager shows big and gold at the top of the window, with what it comes to (the pot, or what the winner takes). Lobby invites and duel challenges lead with it, so everyone sees it before they join.
-- The window pulses as the number nears 1, faster and brighter the closer it gets: red in a deathroll, green in a life roll.
-- A turn countdown (20 seconds by default; `/dto timer <seconds>|off` or the settings). In the last 5 seconds it turns red and ticks, and at zero the player whose turn it is gets a YOUR ROLL! nudge. It never rolls or skips anyone.
-- Life rolls: the first player to roll a 1 wins, and everyone they beat pays them the wager. They work in duels, group games and practice (`/dto practice life`). The ladder runs blue to green, and the winning bar reads 1 WIN.
-- A ledger window, opened by the **Ledger** button or by right-clicking your portrait → Deathroll ledger, lists who owes whom with a Forgive button per entry that asks "Sure?" first. `/dto forgive` now also takes a full name.
+- **Wager prompt:** starting a group game or a duel asks for the game type, the starting number and the **wager per person**. It remembers your choice for next time, and refuses a wager you can't cover.
+- **Wager on show:** the wager shows big and gold at the top of the window, with what it comes to (the pot, or what the winner takes). Lobby invites and duel challenges lead with it, so everyone sees it before they join.
+- **Pulsing near 1:** the window pulses as the number nears 1, faster and brighter the closer it gets: red in a deathroll, green in a life roll.
+- **Turn countdown:** 20 seconds by default (`/dto timer <seconds>|off` or the settings). In the last 5 seconds it turns red and ticks, and at zero the player whose turn it is gets a YOUR ROLL! nudge. It never rolls or skips anyone.
+- **Life rolls:** the first player to roll a 1 wins, and everyone they beat pays them the wager. They work in duels, group games and practice (`/dto practice life`). The ladder runs blue to green, and the winning bar reads 1 WIN.
+- **Ledger window:** opened by the **Ledger** button or by right-clicking your portrait → Deathroll ledger, lists who owes whom with a Forgive button per entry that asks "Sure?" first. `/dto forgive` now also takes a full name.
 
 ### Changed
 - `/dto help` (or `/dto ?`) lists the commands. A word the addon doesn't know gets a one-line reply instead of the whole list.
@@ -33,18 +33,18 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 ## [0.0.1] - 2026-11-29
 
 ### Added
-- Deathroll window with a shrinking bar: each roll spins before it's revealed, then the bar shrinks and turns red near 1.
-- Click-to-roll: the Roll button, a keybinding and `/dto roll` each roll your turn, and only on your turn.
-- Practice mode (`/dto practice`): roll down to 1 on your own.
-- Screen flashes: red when a player is eliminated (or you lose a duel), blue when you survive your roll, green when someone wins. You see a group game as a duel once you're in the final two.
-- A big flashing YOU WON banner with the amount you won. `/dto flash red|blue|green|won` previews them.
-- Group deathrolls: open a lobby, and players join by clicking Join (with the addon) or typing 1 in party or raid chat. The host starts, and the rolling order is announced.
-- Duels: challenge your target or a player in chat. They accept by rolling first, with the addon's Roll button or a plain `/roll`.
-- Right-click menus: your own portrait starts a group deathroll or practice, another player's portrait (target, party, raid, focus, chat name) starts a duel.
-- Settings page (`/dto settings` or `/dto options`): starting number, stake, group mode, screen flashes, sounds and chat logging. Fast mode, which skips the suspense, is tucked under Advanced.
-- Stakes: when you lose, the window shows who you owe. One click opens the trade, the next puts the gold in, and you press Trade yourself. Elimination games collect buy-ins to the host first, and the host pays the pot to the winner.
-- A ledger of unpaid stakes: `/dto ledger`, `/dto pay`, `/dto forgive <name>`.
-- Auto-roll, off by default under Settings → Advanced: rolls your turn by itself after the last reveal. Joining, accepting and paying still take your click.
+- **Deathroll window:** each roll spins before it's revealed, then the bar shrinks and turns red near 1.
+- **Click to roll:** the Roll button, a keybinding and `/dto roll` each roll your turn, and only on your turn.
+- **Practice:** `/dto practice` lets you roll down to 1 on your own.
+- **Screen flashes:** red when a player is eliminated (or you lose a duel), blue when you survive your roll, green when someone wins. You see a group game as a duel once you're in the final two.
+- **YOU WON banner:** a big flashing banner with the amount you won. `/dto flash red|blue|green|won` previews them.
+- **Group deathrolls:** open a lobby, and players join by clicking Join (with the addon) or typing 1 in party or raid chat. The host starts, and the rolling order is announced.
+- **Duels:** challenge your target or a player in chat. They accept by rolling first, with the addon's Roll button or a plain `/roll`.
+- **Right-click menus:** your own portrait starts a group deathroll or practice, another player's portrait (target, party, raid, focus, chat name) starts a duel.
+- **Settings:** `/dto settings` or `/dto options` sets the starting number, stake, group mode, screen flashes, sounds and chat logging. Fast mode, which skips the suspense, is tucked under Advanced.
+- **Stakes:** when you lose, the window shows who you owe, and one click opens the trade. You put the gold in and press Trade yourself. Elimination games collect buy-ins to the host first, and the host pays the pot to the winner.
+- **Ledger:** unpaid stakes, with `/dto ledger`, `/dto pay`, `/dto forgive <name>`.
+- **Auto-roll:** off by default under Settings → Advanced: rolls your turn by itself after the last reveal. Joining, accepting and paying still take your click.
 
 ### Fixed
 - A double click (or a late auto-roll) can no longer roll twice in one turn.

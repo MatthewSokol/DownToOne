@@ -68,6 +68,35 @@ In an elimination game, everyone pays the buy-in to the host before the first ro
 - `/dto flash red|blue|green|won` previews the flashes.
 - `/dto log off|basic|verbose` sets how much the addon logs to chat (off by default).
 
+<!-- feature-status:start -->
+## Feature status
+
+### In Beta
+
+In the Beta version. To get Betas in the CurseForge app, right-click the addon and set its release type to Beta.
+
+- **Final countdown:** once a roll is from 10 or less, the reveal counts down a big 3 · 2 · 1, each beat louder and bigger (red, or green in a life roll), before the number lands. Players in the game also see it as a pull timer in the middle of the screen; spectators do not.
+- **Wager prompt:** starting a group game or a duel asks for the game type, the starting number and the **wager per person**. It remembers your choice for next time, and refuses a wager you can't cover.
+- **Wager on show:** the wager shows big and gold at the top of the window, with what it comes to (the pot, or what the winner takes). Lobby invites and duel challenges lead with it, so everyone sees it before they join.
+- **Pulsing near 1:** the window pulses as the number nears 1, faster and brighter the closer it gets: red in a deathroll, green in a life roll.
+- **Turn countdown:** 20 seconds by default (`/dto timer <seconds>|off` or the settings). In the last 5 seconds it turns red and ticks, and at zero the player whose turn it is gets a YOUR ROLL! nudge. It never rolls or skips anyone.
+- **Life rolls:** the first player to roll a 1 wins, and everyone they beat pays them the wager. They work in duels, group games and practice (`/dto practice life`). The ladder runs blue to green, and the winning bar reads 1 WIN.
+- **Ledger window:** opened by the **Ledger** button or by right-clicking your portrait → Deathroll ledger, lists who owes whom with a Forgive button per entry that asks "Sure?" first. `/dto forgive` now also takes a full name.
+- **Deathroll window:** each roll spins before it's revealed, then the bar shrinks and turns red near 1.
+- **Click to roll:** the Roll button, a keybinding and `/dto roll` each roll your turn, and only on your turn.
+- **Practice:** `/dto practice` lets you roll down to 1 on your own.
+- **Screen flashes:** red when a player is eliminated (or you lose a duel), blue when you survive your roll, green when someone wins. You see a group game as a duel once you're in the final two.
+- **YOU WON banner:** a big flashing banner with the amount you won. `/dto flash red|blue|green|won` previews them.
+- **Group deathrolls:** open a lobby, and players join by clicking Join (with the addon) or typing 1 in party or raid chat. The host starts, and the rolling order is announced.
+- **Duels:** challenge your target or a player in chat. They accept by rolling first, with the addon's Roll button or a plain `/roll`.
+- **Right-click menus:** your own portrait starts a group deathroll or practice, another player's portrait (target, party, raid, focus, chat name) starts a duel.
+- **Settings:** `/dto settings` or `/dto options` sets the starting number, stake, group mode, screen flashes, sounds and chat logging. Fast mode, which skips the suspense, is tucked under Advanced.
+- **Stakes:** when you lose, the window shows who you owe, and one click opens the trade. You put the gold in and press Trade yourself. Elimination games collect buy-ins to the host first, and the host pays the pot to the winner.
+- **Ledger:** unpaid stakes, with `/dto ledger`, `/dto pay`, `/dto forgive <name>`.
+- **Auto-roll:** off by default under Settings → Advanced: rolls your turn by itself after the last reveal. Joining, accepting and paying still take your click.
+
+<!-- feature-status:end -->
+
 ## Support
 
 This is an alpha. Report bugs and ideas in the CurseForge comments. A screenshot of the window helps.

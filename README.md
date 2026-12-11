@@ -14,7 +14,7 @@ Deathroll duels and party gold games in WoW Forever, on a ladder of shrinking ba
 
 ## Features
 
-- **Duels:** right-click a player's portrait → Deathroll duel. They accept by rolling first.
+- **Duels:** right-click a player's portrait → Deathroll duel. They accept by rolling first, within a minute. Changed your mind? **Cancel** withdraws the challenge.
 - **Group games:** right-click your own portrait → Start group deathroll. Pick *First to 1 loses* (the loser pays everyone), *Elimination* (the last player standing takes the pot) or a *Life roll*.
 - **Life rolls:** the first to roll a 1 **wins**, and everyone else pays them the wager. The bars turn green as they near 1.
 - **The wager up front:** starting a game asks for the wager per person. It shows big in the window, and every invite and challenge leads with it.
@@ -94,6 +94,12 @@ In the Beta version. To get Betas in the CurseForge app, right-click the addon a
 - **Stakes:** when you lose, the window shows who you owe, and one click opens the trade. You put the gold in and press Trade yourself. Elimination games collect buy-ins to the host first, and the host pays the pot to the winner.
 - **Ledger:** unpaid stakes, with `/dto ledger`, `/dto pay`, `/dto forgive <name>`.
 - **Auto-roll:** off by default under Settings → Advanced: rolls your turn by itself after the last reveal. Joining, accepting and paying still take your click.
+
+### In development
+
+Done, not released yet.
+
+- **Cancel a challenge:** while you wait for someone to accept your duel, a **Cancel** button (or `/dto cancel`) withdraws it, and their prompt goes away too. A challenge nobody answers now runs out after 1 minute instead of 2, with the time left shown on both sides.
 
 <!-- feature-status:end -->
 

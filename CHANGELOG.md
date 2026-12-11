@@ -4,6 +4,9 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 
 ## [Unreleased]
 
+### Added
+- **Cancel a challenge:** while you wait for someone to accept your duel, a **Cancel** button (or `/dto cancel`) withdraws it, and their prompt goes away too. A challenge nobody answers now runs out after 1 minute instead of 2, with the time left shown on both sides.
+
 ### Fixed
 - Paying a wager no longer hits a Lua error when the trade opens. The trade window's gold box is off limits to addons, so the addon no longer puts the cursor there: click the box and type the amount chat shows.
 

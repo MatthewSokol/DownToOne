@@ -94,3 +94,35 @@ STUB_TARGET = "Brisa"
 SLASH("duel"); START_PROMPT()
 EXPIRE()
 EXPECT("unanswered duel times out", ns.game.state == "cancelled" and ns.game.why:find("in time"))
+
+-- The challenger can withdraw: Cancel, and the other player's prompt goes away too.
+reset()
+STUB_TARGET = "Brisa"
+SLASH("duel"); START_PROMPT()
+EXPECT("challenge times out after a minute", ns.DUEL_TIMEOUT == 60)
+EXPECT("Cancel shown while waiting", DownToOneAltButton:IsShown() and DownToOneAltButton:GetText() == "Cancel", DownToOneAltButton:GetText())
+local id = ns.game.id
+DownToOneAltButton:Click()
+EXPECT("cancelled", ns.game.state == "cancelled" and ns.game.why == "Challenge cancelled", ns.game.why)
+EXPECT("the other addon hears it", lastAddon().msg == "N:" .. id and lastAddon().target == "Brisa")
+EXPECT("a player without the addon gets a whisper", lastChat().chan == "WHISPER" and lastChat().msg:find("cancelled"))
+EXPECT("no Cancel once it's withdrawn", not DownToOneAltButton:IsShown())
+-- /dto cancel does the same.
+reset()
+SLASH("duel"); START_PROMPT()
+id = ns.game.id
+SLASH("cancel")
+EXPECT("/dto cancel withdraws the challenge", ns.game.state == "cancelled" and lastAddon().msg == "N:" .. id)
+STUB_TARGET = nil
+
+-- The challenged side: a withdrawn challenge disappears, and one left alone runs out.
+reset()
+FIRE("CHAT_MSG_ADDON", "DownToOne", "D:779:250:0", "WHISPER", "Corvin")
+FIRE("CHAT_MSG_ADDON", "DownToOne", "N:779", "WHISPER", "Corvin")
+EXPECT("withdrawn challenge gone", ns.incoming == nil)
+reset()
+FIRE("CHAT_MSG_ADDON", "DownToOne", "D:780:250:0", "WHISPER", "Corvin")
+FIRE("CHAT_MSG_ADDON", "DownToOne", "N:780", "WHISPER", "Brisa")
+EXPECT("someone else can't withdraw it", ns.incoming and ns.incoming.id == "780")
+EXPIRE()
+EXPECT("an unanswered incoming challenge runs out", ns.incoming == nil)

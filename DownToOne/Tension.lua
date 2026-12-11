@@ -73,7 +73,14 @@ driver:SetScript("OnUpdate", function(_, elapsed)
     glow:SetAlpha(0)
   end
 
-  -- Countdown
+  -- Countdown. A challenge nobody has answered yet counts down to when it runs out, on both sides.
+  local c, ends = ns.ChallengePending and ns.ChallengePending(), nil
+  if c then ends = c.expires elseif ns.incoming then ends = ns.incoming.at + (ns.DUEL_TIMEOUT or 60) end
+  if ends then
+    local s = math.max(0, math.ceil(ends - GetTime()))
+    timerText:SetText(string.format("%d:%02d", math.floor(s / 60), s % 60))
+    return
+  end
   local left = playing and ns.TurnSecondsLeft(GetTime())
   if not left then
     timerText:SetText("")

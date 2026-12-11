@@ -5,7 +5,8 @@
 local _, ns = ...
 
 local PREFIX = "DownToOne"
-local DUEL_TIMEOUT = 120
+local DUEL_TIMEOUT = 60
+ns.DUEL_TIMEOUT = DUEL_TIMEOUT
 local function Me() return ns.Me() end
 
 local function GroupChannel()
@@ -147,16 +148,30 @@ function ns.ChallengeDuel(unit, fullName, opts)
   opts = opts or { start = db.start, stake = db.stake, mode = db.duelMode }
   local g = ns.Game.New({ kind = "duel", mode = ModeOf(opts.mode), start = opts.start, stake = opts.stake,
     players = { short, Me() }, host = Me() })
-  g.waiting, g.whisper = true, full
+  g.waiting, g.whisper, g.expires = true, full, GetTime() + DUEL_TIMEOUT
   ns.StartGame(g)
   Send(("D:%s:%d:%d:%s:%s"):format(g.id, g.start, g.stake, ns.MyFullName(), g.mode), "WHISPER", full)
   Say(("Down to One: duel? %s. /roll %d to accept."):format(Describe(g.start, g.mode, g.stake), g.start), "WHISPER", full)
   C_Timer.After(DUEL_TIMEOUT, function()
-    if ns.game == g and g.state == "playing" and #g.history == 0 then
-      g.state, g.why = "cancelled", ns.Display(short) .. " didn't roll in time"
-      ns.UI.Refresh()
-    end
+    if ns.ChallengePending() == g then ns.CancelChallenge(ns.Display(short) .. " didn't roll in time") end
   end)
+end
+
+-- My challenge that nobody has accepted yet (nil when there is none).
+function ns.ChallengePending()
+  local g = ns.game
+  if g and g.waiting and g.host == Me() and g.state == "playing" and #g.history == 0 then return g end
+end
+
+-- Withdraw my challenge (the Cancel button, /dto cancel, or the timeout): the other player's prompt
+-- goes away too, and a player without the addon gets a whisper.
+function ns.CancelChallenge(why)
+  local g = ns.ChallengePending()
+  if not g then return end
+  g.state, g.why = "cancelled", why or "Challenge cancelled"
+  Send("N:" .. g.id, "WHISPER", g.whisper)
+  Say("Down to One: duel cancelled.", "WHISPER", g.whisper)
+  ns.UI.Refresh()
 end
 
 -- An incoming challenge from an addon user: the window offers Roll to accept, or Decline.
@@ -164,8 +179,12 @@ local function Incoming(from, id, start, stake, mode)
   if ns.game and ns.game.state == "playing" then return Send("N:" .. id, "WHISPER", from) end
   ns.incoming = { from = from, short = ns.ShortName(from), id = id, start = start, stake = stake, mode = ModeOf(mode),
     at = GetTime() }
+  local c = ns.incoming
   ns.Sound("READY_CHECK")
   ns.UI.Show()
+  C_Timer.After(DUEL_TIMEOUT, function()
+    if ns.incoming == c then ns.incoming = nil; ns.UI.Refresh() end
+  end)
 end
 
 local function AcceptIncoming()
@@ -232,6 +251,10 @@ local function OnAddonMessage(msg, chan, sender)
       stake = tonumber(p[5]) or 0, players = players, host = from, id = id }))
   elseif kind == "D" and chan == "WHISPER" then
     Incoming(sender, id, tonumber(p[3]) or 1000, tonumber(p[4]) or 0, p[6])
+  elseif kind == "N" and ns.incoming and ns.incoming.id == id and ns.incoming.short == from then
+    ns.incoming = nil
+    ns.Print("%s withdrew the duel challenge.", ns.Display(from))
+    ns.UI.Refresh()
   elseif kind == "N" then
     local g = ns.game
     if g and g.id == id and g.state == "playing" and #g.history == 0 then
@@ -306,6 +329,7 @@ end
 
 function ns.LobbyAlt()
   if ns.incoming then return DeclineIncoming() end
+  if ns.ChallengePending() then return ns.CancelChallenge() end
   local L = ns.lobby
   if not L then return end
   if L.host == Me() then return ns.CancelLobby() end
@@ -338,9 +362,11 @@ end, "challenge your target (or a name) to a duel" }
 ns.commands.start = { function() ns.StartLobby() end, "start your lobby" }
 ns.commands.cancel = { function()
   if ns.lobby then return ns.CancelLobby() end
+  if ns.incoming then return DeclineIncoming() end
+  if ns.ChallengePending() then return ns.CancelChallenge() end
   local g = ns.game
   if g and g.state == "playing" then
     g.state, g.why = "cancelled", "Cancelled"
     ns.UI.Refresh()
   end
-end, "cancel the lobby or stop following the game" }
+end, "cancel the lobby or your challenge, decline one, or stop following the game" }

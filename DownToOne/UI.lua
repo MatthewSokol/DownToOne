@@ -116,6 +116,11 @@ function ns.UI.Refresh()
   end
   local mine = g:IsMyTurn(Me()) and not revealing
   rollBtn:SetEnabled(mine)
+  -- My challenge that nobody has accepted yet can be withdrawn.
+  if ns.ChallengePending and ns.ChallengePending() == g then
+    ns.UI.w.alt:SetText("Cancel")
+    ns.UI.w.alt:Show()
+  end
   if busy then rollBtn:SetText("Rolling...")
   else rollBtn:SetText(g.state == "playing" and ("Roll 1-" .. g.max) or "Game over") end
   if revealing then

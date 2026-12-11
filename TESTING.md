@@ -73,3 +73,9 @@ A problem you note on a [beta] or [release] row is a failed test, and it blocks 
 - 2.2.27.1 [beta] `/dto practice 30` and roll down: from 10 or less, each roll counts 3 · 2 · 1 (the number grows each beat, with sounds), then reveals. Each 3, 2 and 1 also pops up huge in the middle of the screen, like a pull timer.
 - 2.2.27.2 [backlog] In a life roll, the countdown is green.
 - 2.2.27.3 [release] In a party, a player watching a game they are not in sees the 3 · 2 · 1 in the window only, with no pull timer in the middle of the screen.
+
+### 2.2.31 Challenge cancel and timeout (#31)
+
+- 2.2.31.1 [beta] Challenge your target (`/dto duel`): the window shows a **Cancel** button and a 1:00 countdown. Click Cancel: the game shows "Challenge cancelled" and they get a whisper.
+- 2.2.31.2 [release] Challenge a party member with the addon and let it sit: both windows count down from 1:00, and at zero both prompts go away.
+- 2.2.31.3 [release] Challenge a party member with the addon, then Cancel: their Roll-to-accept prompt disappears and chat says you withdrew it.

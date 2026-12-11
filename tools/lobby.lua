@@ -126,3 +126,31 @@ FIRE("CHAT_MSG_ADDON", "DownToOne", "N:780", "WHISPER", "Brisa")
 EXPECT("someone else can't withdraw it", ns.incoming and ns.incoming.id == "780")
 EXPIRE()
 EXPECT("an unanswered incoming challenge runs out", ns.incoming == nil)
+
+-- A challenge I accepted, then withdrawn by the challenger, ends my side of the game.
+reset()
+FIRE("CHAT_MSG_ADDON", "DownToOne", "D:781:250:0", "WHISPER", "Corvin")
+STUB_ROLL = 100; DownToOneRollButton:Click(); SETTLE()
+EXPECT("accepted: playing", ns.game.id == "781" and ns.game.state == "playing")
+FIRE("CHAT_MSG_ADDON", "DownToOne", "N:781", "WHISPER", "Corvin")
+EXPECT("withdrawn after I accepted: cancelled", ns.game.state == "cancelled" and ns.game.why:find("cancelled"), ns.game.why)
+
+-- Stuck in a duel with Corvin (he left it): his new challenge replaces it instead of an automatic no.
+reset()
+FIRE("CHAT_MSG_ADDON", "DownToOne", "D:782:250:0", "WHISPER", "Corvin")
+STUB_ROLL = 100; DownToOneRollButton:Click(); SETTLE()
+FIRE("CHAT_MSG_ADDON", "DownToOne", "D:783:300:0", "WHISPER", "Corvin")
+EXPECT("old duel dropped, new challenge shown", ns.game.state == "cancelled" and ns.incoming and ns.incoming.id == "783")
+EXPECT("no automatic decline", lastAddon().msg ~= "N:783")
+-- In a game with someone else: a busy reply, which the challenger doesn't read as a no.
+reset()
+FIRE("CHAT_MSG_ADDON", "DownToOne", "D:784:250:0", "WHISPER", "Corvin")
+STUB_ROLL = 100; DownToOneRollButton:Click(); SETTLE()
+FIRE("CHAT_MSG_ADDON", "DownToOne", "D:785:250:0", "WHISPER", "Brisa")
+EXPECT("busy reply", lastAddon().msg == "N:785:busy" and ns.incoming == nil)
+reset()
+STUB_TARGET = "Brisa"
+SLASH("duel"); START_PROMPT()
+FIRE("CHAT_MSG_ADDON", "DownToOne", "N:" .. ns.game.id .. ":busy", "WHISPER", "Brisa")
+EXPECT("challenger sees busy, not declined", ns.game.state == "cancelled" and ns.game.why:find("another game"), ns.game.why)
+STUB_TARGET = nil

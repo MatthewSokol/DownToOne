@@ -176,7 +176,15 @@ end
 
 -- An incoming challenge from an addon user: the window offers Roll to accept, or Decline.
 local function Incoming(from, id, start, stake, mode)
-  if ns.game and ns.game.state == "playing" then return Send("N:" .. id, "WHISPER", from) end
+  local g = ns.game
+  if g and g.state == "playing" then
+    -- A new challenge from the player I'm in a duel with means they left that game: drop it.
+    if g.kind == "duel" and Contains(g.players, ns.ShortName(from)) then
+      g.state, g.why = "cancelled", ns.Display(ns.ShortName(from)) .. " started a new duel"
+    else
+      return Send("N:" .. id .. ":busy", "WHISPER", from) -- busy, not a no
+    end
+  end
   ns.incoming = { from = from, short = ns.ShortName(from), id = id, start = start, stake = stake, mode = ModeOf(mode),
     at = GetTime() }
   local c = ns.incoming
@@ -257,9 +265,15 @@ local function OnAddonMessage(msg, chan, sender)
     ns.UI.Refresh()
   elseif kind == "N" then
     local g = ns.game
-    if g and g.id == id and g.state == "playing" and #g.history == 0 then
-      g.state, g.why = "cancelled", ns.Display(from) .. " declined"
-      ns.Print("%s declined the duel.", ns.Display(from))
+    if g and g.id == id and g.state == "playing" and g.host == from and g.host ~= Me() then
+      -- The challenger withdrew a challenge I had already accepted.
+      g.state, g.why = "cancelled", ns.Display(from) .. " cancelled the duel"
+      ns.Print("%s cancelled the duel.", ns.Display(from))
+      ns.UI.Refresh()
+    elseif g and g.id == id and g.state == "playing" and #g.history == 0 then
+      local busy = p[3] == "busy"
+      g.state, g.why = "cancelled", ns.Display(from) .. (busy and " is in another game" or " declined")
+      ns.Print(busy and "%s is in another game." or "%s declined the duel.", ns.Display(from))
       ns.UI.Refresh()
     end
   end

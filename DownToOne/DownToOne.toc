@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: Down to One (Deathroll)
 ## Notes: Deathroll duels and party gold games on a ladder of shrinking bars, with click-to-roll suspense, screen flashes and two-click payouts.
-## Author: MatthewSokol
+## Author: ViperXpyro
 ## Version: @project-version@
 ## OptionalDeps: !Mechanic
 ## SavedVariables: DownToOneDB

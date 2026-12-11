@@ -4,6 +4,9 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 
 ## [Unreleased]
 
+### Fixed
+- Paying a wager no longer hits a Lua error when the trade opens. The trade window's gold box is off limits to addons, so the addon no longer puts the cursor there: click the box and type the amount chat shows.
+
 ## [0.2.0] - 2026-12-09
 
 ### Added

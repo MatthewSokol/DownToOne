@@ -66,7 +66,7 @@ A problem you note on a [beta] or [release] row is a failed test, and it blocks 
 
 ### 2.2.26 Paying a wager (#26)
 
-- 2.2.26.1 [release] Lose a staked game, then click **Open trade with …**. When the trade opens, the cursor sits in the gold box and chat says what to type. Type it: the button reads "… is in: press Trade". No Lua error appears (`/console scriptErrors 1`).
+- 2.2.26.1 [release] Lose a staked game, then click **Open trade with …**. When the trade opens, chat says what to type. Click the gold box and type it: the button reads "… is in: press Trade". No Lua error appears (`/console scriptErrors 1`).
 
 ### 2.2.27 Final countdown (#27)
 

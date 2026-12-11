@@ -85,12 +85,11 @@ local function UnitFor(name)
   end
 end
 
--- The game forbids addons from setting a trade's gold (SetTradeMoney is protected, even on a click), so
--- the addon puts the cursor in the trade window's gold box and says what to type; the player types it.
+-- The game forbids addons from setting a trade's gold (SetTradeMoney is protected, even on a click), and
+-- the trade window's money boxes are forbidden objects (even SetFocus errors), so the addon only says
+-- what to type; the player clicks the gold box and types it.
 local function FocusGold(d)
-  local box = _G.TradePlayerInputMoneyFrameGold
-  if box and box.SetFocus then box:SetFocus() end
-  ns.Print("type |cffffd100%s|r in the trade window's money boxes, then press Trade.", ns.MoneyText(d.amount))
+  ns.Print("type |cffffd100%s|r in the trade window's gold box, then press Trade.", ns.MoneyText(d.amount))
 end
 
 function ns.PayLabel(d)
@@ -184,7 +183,7 @@ f:SetScript("OnEvent", function(_, event, a1, a2)
   if event == "TRADE_SHOW" then
     trade = { with = ns.ShortName(UnitName("NPC")), mine = 0, theirs = 0 }
     TradeButton()
-    -- A trade with someone you owe: the cursor goes to the gold box, ready for the amount.
+    -- A trade with someone you owe: chat says what to type in the gold box.
     local d = FirstDue()
     if d and d.to == trade.with then FocusGold(d) end
     ns.UI.Refresh()

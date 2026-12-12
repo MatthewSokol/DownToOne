@@ -28,10 +28,11 @@ try {
         Check ($ver -and $ver -ne "@project-version@") "TOC version filled in ($ver)" "still @project-version@"
         $listed = @($toc -split "`r?`n" | ForEach-Object { $_.Trim() } | Where-Object { $_ -and -not $_.StartsWith("#") })
         $missing = @($listed | Where-Object { $names -notcontains "DownToOne/$_" })
+        Check ($toc -notmatch '(?m)^#@(end-)?do-not-package@') "no #@do-not-package@ block in the TOC" "dev-only lines left in"
         Check ($missing.Count -eq 0) "every TOC file in the zip ($($listed -join ', '))" ($missing -join ", ")
     }
 
-    $dev = @($names | Where-Object { $_ -match '/(tools|docs|dist|\.devroutine)/|CLAUDE\.md|BACKLOG\.md|TESTING\.md|RELEASING\.md|\.ps1$|\.luacheckrc|\.pkgmeta' })
+    $dev = @($names | Where-Object { $_ -match '/(tools|docs|dist|\.devroutine)/|CLAUDE\.md|BACKLOG\.md|TESTING\.md|RELEASING\.md|\.ps1$|\.luacheckrc|\.pkgmeta|DemoShots\.lua' })
     Check ($dev.Count -eq 0) "no dev files" ($dev -join ", ")
     $timed = @($z.Entries | Where-Object { $_.LastWriteTime.TimeOfDay.TotalSeconds -ne 0 -and $_.LastWriteTime.UtcDateTime.TimeOfDay.TotalSeconds -ne 0 })
     Check ($timed.Count -eq 0) "entries dated 00:00" (($timed | ForEach-Object { $_.FullName }) -join ", ")

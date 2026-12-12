@@ -1,0 +1,6 @@
+# Releases are built by package.ps1 (release.yml), and CurseForge's packaging webhook stays off. This file only
+# makes sure a packager run could never ship the dev-only files the TOC lists in its #@do-not-package@ block.
+package-as: DownToOne
+
+ignore:
+  - DownToOne/DemoShots.lua

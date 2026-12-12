@@ -4,7 +4,8 @@
 local _, ns = ...
 local Demo = ns.Demo
 
-local panel, stepText, nextBtn
+local panel, stepText, bodyText, nextBtn
+local W = 280
 local marks = {}
 
 local function F(name) return rawget(_G, name) end
@@ -45,8 +46,8 @@ end
 
 local function Create()
   panel = CreateFrame("Frame", "DownToOneTourPanel", UIParent, "BackdropTemplate")
-  panel:SetSize(300, 78)
-  panel:SetPoint("BOTTOM", UIParent, "BOTTOM", 0, 190)
+  panel:SetSize(W, 120)
+  panel:SetPoint("TOP", UIParent, "TOP", 0, -120)
   panel:SetFrameStrata("DIALOG")
   panel:SetBackdrop({ bgFile = "Interface\\Tooltips\\UI-Tooltip-Background",
     edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border", edgeSize = 16, insets = { left = 4, right = 4, top = 4, bottom = 4 } })
@@ -56,13 +57,22 @@ local function Create()
   panel:EnableMouse(true)
   panel:RegisterForDrag("LeftButton")
   panel:SetScript("OnDragStart", panel.StartMoving)
-  panel:SetScript("OnDragStop", panel.StopMovingOrSizing)
+  -- Once the player drags it, it stays where they put it for the rest of the tour.
+  panel:SetScript("OnDragStop", function(self)
+    self:StopMovingOrSizing()
+    if ns.demo then ns.demo.panelMoved = true end
+  end)
   panel:SetClampedToScreen(true)
   local title = panel:CreateFontString(nil, "OVERLAY", "GameFontNormal")
   title:SetPoint("TOPLEFT", 12, -10)
   title:SetText("|cff7fff3fDown to One|r tour  |cffff8020DEMO|r")
   stepText = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
   stepText:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -4)
+  bodyText = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  bodyText:SetPoint("TOPLEFT", stepText, "BOTTOMLEFT", 0, -6)
+  bodyText:SetWidth(W - 24)
+  bodyText:SetJustifyH("LEFT")
+  bodyText:SetSpacing(2)
   local back = Button("Back", 70, function() Demo.Back() end)
   back:SetPoint("BOTTOMLEFT", 10, 10)
   nextBtn = Button("Next", 90, function() Demo.Next() end)
@@ -71,6 +81,19 @@ local function Create()
   stop:SetPoint("BOTTOMRIGHT", -10, 10)
   panel.back = back
   panel:Hide()
+end
+
+-- Beside the right edge of the frame the step shows (it moves with that frame), or top center for a step
+-- with no frame. A panel the player dragged stays put.
+local function Place(step)
+  if ns.demo.panelMoved then return end
+  local target = step.frame and F(step.frame)
+  panel:ClearAllPoints()
+  if target and target:IsShown() then
+    panel:SetPoint("TOPLEFT", target, "TOPRIGHT", 6, 0)
+  else
+    panel:SetPoint("TOP", UIParent, "TOP", 0, -120)
+  end
 end
 
 function Demo.OnChange()
@@ -82,11 +105,17 @@ function Demo.OnChange()
       stepText:SetText(("%d/%d  %s"):format(d.step, #Demo.STEPS, step.title))
       nextBtn:SetText(d.step == #Demo.STEPS and "Finish" or "Next")
       panel.back:SetEnabled(d.step > 1)
+      bodyText:SetText(table.concat(d.lines or {}, "\n\n"))
+      panel:SetHeight(84 + (bodyText:GetStringHeight() or 40))
+      Place(step)
     end
     panel:SetShown(d ~= nil and not Shots())
   end
   Marks()
 end
+
+-- What the panel says now (for the tests).
+function Demo.PanelText() return bodyText and bodyText:GetText() end
 
 -- Frames created later (the banner, the pull timer) get their marker on the next frame.
 Demo.OnTick = Marks

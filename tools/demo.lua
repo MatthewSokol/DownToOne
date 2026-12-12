@@ -73,3 +73,11 @@ EXPECT("still nothing saved", Snap(DownToOneDB) == before)
 ns.StartGame(ns.Game.New({ kind = "duel", players = { "Brisa", "Kestrel" } }))
 SLASH("demo")
 EXPECT("no tour during a real game", ns.demo == nil)
+
+-- The tour panel: the step's lines, beside the frame the step shows; once dragged, it stays put.
+SLASH("demo off"); ns.game = nil
+SLASH("demo ledger")
+EXPECT("the panel shows the step's lines", (ns.Demo.PanelText() or ""):find("Forgive", 1, true) ~= nil)
+DownToOneTourPanel:GetScript("OnDragStop")(DownToOneTourPanel)
+EXPECT("a dragged panel stays put", ns.demo.panelMoved)
+SLASH("demo off")

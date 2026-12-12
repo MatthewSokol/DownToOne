@@ -56,31 +56,31 @@ end
 
 -- The scenarios, in the README's feature order. Each stages its screen and says 1-3 lines.
 local STEPS = {
-  { key = "duel", title = "A wagered duel", run = function()
+  { key = "duel", title = "A wagered duel", frame = "DownToOneFrame", run = function()
     Stage({ kind = "duel", mode = "first", start = 1000, stake = 10 * G, players = { A, Me() }, host = Me() },
       { { A, 742 }, { Me(), 318 }, { A, 64 } })
     return { "Duels: a 10g duel against a made-up player. The wager sits big at the top right, every roll adds a shorter bar, and the clock next to the number counts down your turn.",
       "Click |cffffd100Roll|r (or /dto roll) to take your turn, and Demo Aldren answers. For real: right-click a player's portrait → Deathroll duel." }
   end },
-  { key = "won", title = "The finish", run = function()
+  { key = "won", title = "The finish", frame = "DownToOneFrame", run = function()
     Stage({ kind = "duel", mode = "first", start = 1000, stake = 25 * G, players = { A, Me() }, host = Me() },
       { { A, 431 }, { Me(), 96 }, { A, 23 }, { Me(), 7 } },
       function() FakeRoll(A, 1) end)
     return { "The finish: from 10 or less, everyone in the game counts down 3 · 2 · 1 before the number lands.",
       "Demo Aldren rolls a 1, so you get the YOU WON banner with the 25g you won." }
   end },
-  { key = "group", title = "A group game", run = function()
+  { key = "group", title = "A group game", frame = "DownToOneFrame", run = function()
     Stage({ kind = "group", mode = "elim", start = 1000, stake = 5 * G, players = { A, B, Me(), C }, host = A },
       { { A, 640 }, { B, 1 }, { Me(), 512 }, { C, 233 }, { A, 97 } })
     return { "Group games: four players in an Elimination game, 5g each into a 20g pot. A 1 knocks a player out (Demo Brisa) and the number goes back to 1000.",
       "Click |cffffd100Roll|r on your turn. For real: right-click your own portrait → Start group deathroll, or /dto group." }
   end },
-  { key = "life", title = "A life roll", run = function()
+  { key = "life", title = "A life roll", frame = "DownToOneFrame", run = function()
     Stage({ kind = "group", mode = "life", start = 1000, stake = 5 * G, players = { D, Me(), C }, host = D },
       { { D, 820 }, { Me(), 270 }, { C, 41 }, { D, 12 } })
     return { "Life rolls turn it around: the first 1 wins, and everyone else pays the winner. The bars run blue to green, and the window pulses green near 1." }
   end },
-  { key = "wager", title = "The wager prompt", run = function()
+  { key = "wager", title = "The wager prompt", frame = "DownToOneWagerFrame", run = function()
     ns.game = nil
     ns.UI.Show()
     ns.db.stake, ns.db.start, ns.db.duelMode = 10 * G, 1000, "first"
@@ -89,13 +89,13 @@ local STEPS = {
     end)
     return { "Every game starts here: pick the game type, the starting number and the wager per person. Players see the wager before they accept." }
   end },
-  { key = "owe", title = "Paying up", run = function()
+  { key = "owe", title = "Paying up", frame = "DownToOneFrame", run = function()
     Stage({ kind = "duel", mode = "first", start = 1000, stake = 10 * G, players = { B, Me() }, host = Me() },
       { { B, 512 }, { Me(), 88 }, { B, 9 }, { Me(), 1 } })
     return { "Paying up: after a loss, the window says who you owe. In real play |cffffd100Open trade|r opens the trade; you type the gold in and press Trade yourself.",
       "The addon never accepts a trade. In the tour the button does nothing." }
   end },
-  { key = "ledger", title = "The ledger", run = function()
+  { key = "ledger", title = "The ledger", frame = "DownToOneLedgerFrame", run = function()
     ns.game = nil
     ns.db.ledger = { [A] = 25 * G, [B] = -10 * G, [C] = 5 * G + 75 * 100, [D] = -3 * G }
     ns.UI.Show()
@@ -164,6 +164,7 @@ function Demo.Show(i)
   if F("DownToOneWagerFrame") then F("DownToOneWagerFrame"):Hide() end
   if F("DownToOneLedgerFrame") then F("DownToOneLedgerFrame"):Hide() end
   local lines = step.run()
+  d.lines = lines -- the tour panel shows them too; chat keeps them to scroll back
   for n, line in ipairs(lines) do
     if n == 1 then Say(("%d/%d "):format(i, #STEPS) .. line) else ns.Print(line) end
   end

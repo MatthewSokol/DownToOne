@@ -15,10 +15,12 @@ local function GroupChannel()
 end
 
 local function Send(msg, chan, target)
+  if ns.demo then return end -- the demo tour sends nothing
   if C_ChatInfo and C_ChatInfo.SendAddonMessage then C_ChatInfo.SendAddonMessage(PREFIX, msg, chan, target) end
 end
 
 local function Say(msg, chan, target)
+  if ns.demo then return end
   SendChatMessage(msg, chan, nil, target)
 end
 
@@ -55,6 +57,7 @@ ns.Describe = Describe
 -- The host opens a lobby; addon users see it with a Join button, others type 1 in group chat.
 -- Without opts, the wager prompt asks the host for the game type, start and per-person wager first.
 function ns.OpenGroupLobby(opts)
+  if ns.DemoBlocks() then return end
   local chan = GroupChannel()
   if not chan then return ns.Print("you need a party or raid for a group deathroll. Try /dto practice.") end
   if Busy() then return end
@@ -131,6 +134,7 @@ end
 
 -- Challenge a unit (or a name from a chat menu). The challenged player rolls first: that roll accepts.
 function ns.ChallengeDuel(unit, fullName, opts)
+  if ns.DemoBlocks() then return end
   local full, short = fullName, fullName and ns.ShortName(fullName)
   if unit then
     if not UnitExists(unit) or not UnitIsPlayer(unit) or UnitIsUnit(unit, "player") then
@@ -196,6 +200,7 @@ local function Incoming(from, id, start, stake, mode)
 end
 
 local function AcceptIncoming()
+  if ns.DemoBlocks() then return end
   local c = ns.incoming
   ns.incoming = nil
   if not c then return end

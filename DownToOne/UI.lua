@@ -368,6 +368,7 @@ end
 -- One roll per turn: a roll already sent (its line not back from the server yet) blocks another,
 -- so a double click or a late auto-roll can't roll twice.
 function ns.RollMine()
+  if ns.demo then return ns.Demo.Roll() end -- the tour rolls made-up numbers; nothing reaches the server
   local g = ns.game
   if not (g and g:IsMyTurn(Me())) or revealing then return end
   -- (A roll whose line never comes back, or that the game didn't count, frees the button after 3 s.)
@@ -392,6 +393,7 @@ function ns.StartGame(g)
 end
 
 function ns.StartPractice(start, mode)
+  if ns.DemoBlocks() then return end
   ns.StartGame(ns.Game.New({ kind = "solo", mode = mode, start = start or ns.db.start, players = { Me() } }))
 end
 

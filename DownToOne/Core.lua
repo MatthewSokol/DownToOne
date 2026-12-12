@@ -92,6 +92,14 @@ function ns.MigrateChatLevel(fresh)
   db.chatLogMigrated = true
 end
 
+-- The demo tour's guard (Demo.lua): while it's on, nothing that rolls, trades, starts a real game or
+-- sends anything goes through. Every such action starts with `if ns.DemoBlocks() then return end`.
+function ns.DemoBlocks()
+  if not ns.demo then return false end
+  Print("not in demo mode: /dto demo off ends the tour.")
+  return true
+end
+
 -- Player names. Games keep one short name per player: no realm ("Name-Realm" from other realms),
 -- and only the first word, because some clients show a full name with a surname ("Name Surname")
 -- in roll lines while UnitName gives just the name.
@@ -228,6 +236,7 @@ boot:SetScript("OnEvent", function(self, event, name)
   if name ~= ADDON then return end
   self:UnregisterEvent("ADDON_LOADED")
   local fresh = DownToOneDB == nil
+  ns.fresh = fresh
   DownToOneDB = DownToOneDB or {}
   local db = DownToOneDB
   for k, v in pairs(DEFAULTS) do

@@ -102,6 +102,7 @@ end
 
 -- One step of paying `d`: open the trade, or (when it's open with them) point at the gold box.
 function ns.PayStep(d)
+  if ns.DemoBlocks() then return end
   d = d or FirstDue()
   if not d then return ns.Print("you don't owe anyone.") end
   if trade and trade.with == d.to then

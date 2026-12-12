@@ -26,6 +26,7 @@ Bet.lua
 Ledger.lua
 Demo.lua
 DemoPanel.lua
+WhatsNew.lua
 #@do-not-package@
 DemoShots.lua
 #@end-do-not-package@

@@ -7,7 +7,8 @@ KNOWN_EVENTS = { ADDON_LOADED = true, PLAYER_LOGIN = true, CHAT_MSG_SYSTEM = tru
   GROUP_ROSTER_UPDATE = true, CHAT_MSG_PARTY = true, CHAT_MSG_PARTY_LEADER = true, CHAT_MSG_RAID = true,
   CHAT_MSG_RAID_LEADER = true, CHAT_MSG_WHISPER = true, TRADE_SHOW = true, TRADE_CLOSED = true,
   TRADE_MONEY_CHANGED = true, TRADE_ACCEPT_UPDATE = true, UI_INFO_MESSAGE = true, PLAYER_TARGET_CHANGED = true,
-  ADDON_ACTION_BLOCKED = true, ADDON_ACTION_FORBIDDEN = true }
+  ADDON_ACTION_BLOCKED = true, ADDON_ACTION_FORBIDDEN = true, PLAYER_ENTERING_WORLD = true,
+  PLAYER_REGEN_ENABLED = true }
 
 local frames = {}
 local function stub(name)
@@ -219,6 +220,8 @@ TradeFrame = CreateFrame("Frame", "TradeFrame")
 STANDARD_TEXT_FONT = "Fonts\\FRIZQT__.TTF"
 C_AddOns = { GetAddOnMetadata = function(_, key) return key == "Version" and "test" or nil end }
 issecretvalue = function() return false end
+STUB_COMBAT = false
+InCombatLockdown = function() return STUB_COMBAT end
 
 -- Optional globals the addon checks for on purpose; reading them while they're nil is fine.
 local OPTIONAL = { LAST_CHAT = true, DownToOneDB = true, GetAddOnMetadata = true, MenuUtil = true,

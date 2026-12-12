@@ -25,6 +25,8 @@ Deathroll duels and party gold games in WoW Forever, on a ladder of shrinking ba
 
 ## How to use it
 
+New here? Type `/dto demo` for a two-minute tour of every feature, with made-up players. Nothing is rolled, sent or traded during it.
+
 1. Type `/dto practice` to try it alone: click **Roll** until you hit 1.
 2. Set a starting number and a stake in `/dto settings`, or play for fun with no stake.
 3. Right-click a portrait to start a duel or a group game.

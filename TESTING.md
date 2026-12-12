@@ -74,6 +74,12 @@ A problem you note on a [beta] or [release] row is a failed test, and it blocks 
 - 2.2.27.2 [backlog] In a life roll, the countdown is green.
 - 2.2.27.3 [release] In a party, a player watching a game they are not in sees the 3 · 2 · 1 in the window only, with no pull timer in the middle of the screen.
 
+### 2.2.34 Demo tour and What's new (#34)
+
+- 2.2.34.1 [beta] Run the whole tour (`/dto demo`, then **Next** to the end): every step shows its screen with made-up names and a DEMO marker, and nothing rolls in chat, nobody gets a whisper and no trade opens, even when you click Roll, Start or Open trade.
+- 2.2.34.2 [beta] After the upgrade, a few seconds after login: the What's new popup lists the new highlights. **Take the tour** starts the tour; after `/reload` it doesn't show again. `/dto whatsnew` shows it.
+- 2.2.34.3 [release] `/dto demo off` in the middle of a step: your own ledger (`/dto ledger`) and settings are as before, and the window shows no demo game.
+
 ### 2.2.31 Challenge cancel and timeout (#31)
 
 - 2.2.31.1 [beta] Challenge your target (`/dto duel`): the window shows a **Cancel** button and a 1:00 countdown. Click Cancel: the game shows "Challenge cancelled" and they get a whisper.

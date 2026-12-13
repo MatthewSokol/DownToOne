@@ -317,6 +317,7 @@ local function Create()
   turnText = frame:CreateFontString(nil, "OVERLAY")
   Font(turnText, 16)
   turnText:SetPoint("TOP", numText, "BOTTOM", 0, -6)
+  turnText:SetWidth(W - 40) -- long lines wrap instead of running past the window
 
   rollBtn = CreateFrame("Button", "DownToOneRollButton", frame, "UIPanelButtonTemplate")
   rollBtn:SetSize(180, 34)

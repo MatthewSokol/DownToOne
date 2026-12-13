@@ -9,7 +9,7 @@ local W = 280
 local marks = {}
 
 local function F(name) return rawget(_G, name) end
-local function Shots() return ns.demo and ns.demo.shots end
+local function Shots() return ns.demo ~= nil and Demo.shots end -- kept on Demo: survives step changes and restarts
 
 -- One marker per frame, created the first time the frame exists while the demo is on.
 local function Mark(frame, point, x, y)

@@ -47,7 +47,7 @@ end
 local function Create()
   panel = CreateFrame("Frame", "DownToOneTourPanel", UIParent, "BackdropTemplate")
   panel:SetSize(W, 120)
-  panel:SetPoint("TOP", UIParent, "TOP", 0, -120)
+  panel:SetPoint("BOTTOM", UIParent, "BOTTOM", 0, 160)
   panel:SetFrameStrata("DIALOG")
   panel:SetBackdrop({ bgFile = "Interface\\Tooltips\\UI-Tooltip-Background",
     edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border", edgeSize = 16, insets = { left = 4, right = 4, top = 4, bottom = 4 } })
@@ -83,16 +83,17 @@ local function Create()
   panel:Hide()
 end
 
--- Beside the right edge of the frame the step shows (it moves with that frame), or top center for a step
--- with no frame. A panel the player dragged stays put.
+-- Beside the bottom right of the frame the step shows (it moves with that frame), so it stays clear of the
+-- banner and the pull timer at the top and middle of the screen; for a step with no frame, low center. A
+-- panel the player dragged stays put.
 local function Place(step)
   if ns.demo.panelMoved then return end
   local target = step.frame and F(step.frame)
   panel:ClearAllPoints()
   if target and target:IsShown() then
-    panel:SetPoint("TOPLEFT", target, "TOPRIGHT", 6, 0)
+    panel:SetPoint("BOTTOMLEFT", target, "BOTTOMRIGHT", 6, 0)
   else
-    panel:SetPoint("TOP", UIParent, "TOP", 0, -120)
+    panel:SetPoint("BOTTOM", UIParent, "BOTTOM", 0, 160)
   end
 end
 

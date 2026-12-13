@@ -22,8 +22,12 @@ project-id: 1840850
 docs/logo.png
 
 ## Screenshots
-- docs/screenshots/ladder.png | Every roll adds a shorter bar, all the way down to 1.
+- docs/screenshots/ladder.png | A group game: every roll adds a shorter bar, and a 1 knocks a player out.
 - docs/screenshots/won.png | The winner's screen: a green flash and YOU WON with the gold.
+- docs/screenshots/duel.png | A 10g duel: your turn, with the turn countdown.
+- docs/screenshots/life.png | A life roll: the first to roll a 1 wins the pot.
+- docs/screenshots/wager.png | Set the game, the starting number and the wager before you challenge.
+- docs/screenshots/ledger.png | The ledger: who owes whom, with a Forgive button per row.
 
 ## Description
 README.md

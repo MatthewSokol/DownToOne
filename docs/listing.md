@@ -27,6 +27,7 @@ docs/logo.png
 - docs/screenshots/duel.png | A 10g duel: your turn, with the turn countdown.
 - docs/screenshots/life.png | A life roll: the first to roll a 1 wins the pot.
 - docs/screenshots/wager.png | Set the game, the starting number and the wager before you challenge.
+- docs/screenshots/owe.png | Lost? The window says who you owe and opens the trade.
 - docs/screenshots/ledger.png | The ledger: who owes whom, with a Forgive button per row.
 
 ## Description

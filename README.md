@@ -37,6 +37,12 @@ New here? Type `/dto demo` for a two-minute tour of every feature, with made-up 
 | Duel | Right-click a player's portrait → **Deathroll duel** · `/dto duel` with them targeted · **Duel target** in the window |
 | Roll on your turn | The **Roll** button · the keybinding (Key Bindings → Down to One) · `/dto roll` |
 
+![Set the game, the starting number and the wager before you challenge](docs/screenshots/wager.png)
+
+![A 10g duel: your turn, with the turn countdown](docs/screenshots/duel.png)
+
+![A life roll: the first to roll a 1 wins the pot](docs/screenshots/life.png)
+
 ## Screen flashes
 
 | Flash | When |
@@ -44,7 +50,10 @@ New here? Type `/dto demo` for a two-minute tour of every feature, with made-up 
 | Red | A player is eliminated in a group game, you lose a duel, or someone else wins a life roll |
 | Blue | You survive your roll |
 | Green | You win, or someone wins a group game or a life roll |
-![The winner's screen: a green flash and YOU WON with the gold](docs/screenshots/won.png)
+
+![The final countdown: 3, 2, 1 in the middle of the screen, then YOU WON](docs/screenshots/countdown.gif)
+
+![The winner's screen: YOU WON with the gold](docs/screenshots/won.png)
 
 ## Stakes and payouts
 
@@ -54,7 +63,11 @@ When a game with a stake ends, the window shows who you owe:
 2. Click the trade window's gold box and type the amount the addon shows (the game doesn't let addons put gold in a trade).
 3. Press **Trade** yourself. The addon never accepts a trade for you.
 
+![Lost? The window says who you owe and opens the trade](docs/screenshots/owe.png)
+
 In an elimination game, everyone pays the buy-in to the host before the first roll. The host sees who has paid, and guests get a **Pay buy-in** button. The host pays the pot to the winner the same way. Anything unpaid stays in the ledger: `/dto ledger` shows it, `/dto pay` picks it up again, and `/dto forgive <name>` clears it.
+
+![The ledger: who owes whom, with a Forgive button per row](docs/screenshots/ledger.png)
 
 ## Game versions and the rules
 

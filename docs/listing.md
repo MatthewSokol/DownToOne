@@ -23,7 +23,8 @@ docs/logo.png
 
 ## Screenshots
 - docs/screenshots/ladder.png | A group game: every roll adds a shorter bar, and a 1 knocks a player out.
-- docs/screenshots/won.png | The winner's screen: a green flash and YOU WON with the gold.
+- docs/screenshots/won.png | The winner's screen: YOU WON with the gold.
+- docs/screenshots/countdown.gif | The final countdown: 3 · 2 · 1 in the middle of the screen, then the green flash and YOU WON.
 - docs/screenshots/duel.png | A 10g duel: your turn, with the turn countdown.
 - docs/screenshots/life.png | A life roll: the first to roll a 1 wins the pot.
 - docs/screenshots/wager.png | Set the game, the starting number and the wager before you challenge.

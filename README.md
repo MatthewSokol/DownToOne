@@ -115,7 +115,7 @@ In the Beta version. To get Betas in the CurseForge app, right-click the addon a
 
 ## Support
 
-This is an alpha. Report bugs and ideas in the CurseForge comments. A screenshot of the window helps.
+Down to One is in Beta. Report bugs and ideas in the CurseForge comments. A screenshot of the window helps.
 
 ## License
 

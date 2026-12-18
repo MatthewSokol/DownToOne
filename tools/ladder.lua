@@ -71,6 +71,9 @@ UPDATE(DownToOneFrame, 0.1)
 local row = ns.UI.w.rows[1]:GetText() or ""
 EXPECT("countdown running", last().text == "3...", last().text)
 EXPECT("no (out) or 1 in the list before the reveal", not row:find("out") and not row:find(" 1"), row)
+UPDATE(DownToOneFrame, 3.0)
+row = ns.UI.w.rows[1]:GetText() or ""
+EXPECT("the knockout shows the moment the 1 is revealed", row:find("out") ~= nil, row)
 SETTLE()
 row = ns.UI.w.rows[1]:GetText() or ""
 EXPECT("after the reveal the list shows the knockout", row:find("out") ~= nil, row)

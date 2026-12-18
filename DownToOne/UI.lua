@@ -226,6 +226,7 @@ local function Reveal(item)
   local g, ev, e = item.g, item.ev, item.entry
   shown.last[ev.player] = ev.roll
   if ev.result ~= "survive" and ev.result ~= "win" then shown.out[ev.player] = true end
+  ns.UI.Refresh() -- the list catches up with the reveal, not after the hold
   if ev.result == "survive" then
     ShowNumber(ev.roll)
     ns.Bars.Set(e, { value = ev.roll, pending = false, text = false })

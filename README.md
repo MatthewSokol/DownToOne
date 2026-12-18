@@ -9,7 +9,7 @@ Deathroll duels and party gold games in WoW Forever, on a ladder of shrinking ba
 - **Every roll stays on screen.** Each roll adds a bar under the last one, starting as wide as it and shrinking to the new number, so you see the whole fall to 1.
 - **Suspense, not a dice log.** Each roll spins and ticks before the number lands (longer near the end). Red, blue and green screen flashes mark eliminations, survivals and wins.
 - **You click your own roll.** The Roll button only lights up on your turn. Auto-roll exists, but it's off and tucked under Advanced.
-- **Stakes paid in two clicks.** One click opens the trade, the next puts the gold in, and you press Trade. Elimination games collect buy-ins to the host first, so the pot is real.
+- **Stakes paid in two clicks.** One click opens the trade, you type the gold, and the second click is Trade. Elimination games collect buy-ins to the host first, so the pot is real.
 - **Nobody else needs the addon.** Others join by typing `1` in party chat and roll with plain `/roll`. Rolls are read from the server's own roll lines, so they can't be faked.
 
 ## Features

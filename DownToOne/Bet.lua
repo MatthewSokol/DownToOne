@@ -274,7 +274,7 @@ ns.commands.pay = { function()
   if not FirstDue() and ns.laterDues then ns.dues, ns.laterDues = ns.laterDues, nil end
   ns.PayStep()
   ns.UI.Show()
-end, "pay what you owe: opens the trade, then puts the gold in" }
+end, "pay what you owe: opens the trade; you type the gold and press Trade" }
 ns.commands.ledger = { function()
   local any
   for name, amount in pairs(Ledger()) do

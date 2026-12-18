@@ -10,6 +10,7 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 
 ### Fixed
 - The player list under the ladder no longer gives the result away: during the spin and the 3 · 2 · 1, it shows only rolls already revealed, so a knockout appears with the reveal.
+- `/dto help` no longer says `/dto pay` puts the gold in: it opens the trade, and you type the gold and press Trade.
 - The "You owe" line now says to type the gold yourself (the addon can't put it in), and long status lines wrap inside the window.
 
 ## [0.3.0] - 2026-12-11

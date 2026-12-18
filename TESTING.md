@@ -86,3 +86,7 @@ A problem you note on a [beta] or [release] row is a failed test, and it blocks 
 - 2.2.31.2 [release] Challenge a party member with the addon and let it sit: both windows count down from 1:00, and at zero both prompts go away.
 - 2.2.31.3 [release] Challenge a party member with the addon, then Cancel: their Roll-to-accept prompt disappears and chat says you withdrew it.
 - 2.2.31.4 [release] With a party member on this version: challenge them, they click Roll to accept, then you Cancel. Their game shows "… cancelled the duel". Challenge them again: the new challenge shows up for them, with no "declined".
+
+### 2.2.36 Player list keeps the suspense (#36)
+
+- 2.2.36.1 [beta] `/dto demo won`: during the 3 · 2 · 1, the list under the ladder still shows Demo Aldren at 23, not "1 (out)". The knockout shows once the 1 is revealed.

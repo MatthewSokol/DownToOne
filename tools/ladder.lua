@@ -63,3 +63,14 @@ UPDATE(DownToOneFrame, 0.1)
 EXPECT("spectator sees the window countdown", last().text == "3...", last().text)
 EXPECT("spectator gets no pull timer", ns.lastPull == nil, ns.lastPull)
 SETTLE()
+
+-- The player list doesn't give the result away: during the countdown, a knockout roll isn't shown yet.
+ns.StartGame(ns.Game.New({ kind = "duel", start = 8, players = { "Brisa", "Aldren" } }))
+ROLL_AS("Brisa", 1, 8)
+UPDATE(DownToOneFrame, 0.1)
+local row = ns.UI.w.rows[1]:GetText() or ""
+EXPECT("countdown running", last().text == "3...", last().text)
+EXPECT("no (out) or 1 in the list before the reveal", not row:find("out") and not row:find(" 1"), row)
+SETTLE()
+row = ns.UI.w.rows[1]:GetText() or ""
+EXPECT("after the reveal the list shows the knockout", row:find("out") ~= nil, row)

@@ -76,6 +76,10 @@ local function LayoutRows(g)
   end
 end
 
+-- What the screen has revealed so far: the engine runs ahead of the spin and the countdown, so while
+-- rolls are still being revealed the player list shows only revealed rolls and knockouts.
+local shown = { last = {}, out = {} }
+
 local function LastRoll(g, name)
   for i = #g.history, 1, -1 do
     if g.history[i].player == name then return g.history[i].roll end
@@ -105,9 +109,9 @@ function ns.UI.Refresh()
   LayoutRows(g)
   local who = g:Expect()
   for i, name in ipairs(g.players) do
-    local last = LastRoll(g, name)
+    local last; if busy then last = shown.last[name] else last = LastRoll(g, name) end
     local text = ns.Display(name) .. (last and ("  " .. last) or "")
-    if g.out[name] then
+    if (busy and shown.out[name]) or (not busy and g.out[name]) then
       text = "|cff777777" .. text .. "  (out)|r"
     elseif g.state == "playing" and name == who and not revealing then
       text = "|cffffd100> " .. text .. "|r"
@@ -220,6 +224,8 @@ end
 
 local function Reveal(item)
   local g, ev, e = item.g, item.ev, item.entry
+  shown.last[ev.player] = ev.roll
+  if ev.result ~= "survive" and ev.result ~= "win" then shown.out[ev.player] = true end
   if ev.result == "survive" then
     ShowNumber(ev.roll)
     ns.Bars.Set(e, { value = ev.roll, pending = false, text = false })
@@ -380,6 +386,7 @@ end
 
 function ns.StartGame(g)
   ns.game = g
+  shown = { last = {}, out = {} }
   wipe(queue)
   revealing = false
   if not frame then Create() end

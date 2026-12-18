@@ -37,6 +37,8 @@ local function stub(name)
         local ev = rawget(t, "__ev") or {}; ev[a[1]] = true; rawset(t, "__ev", ev); return
       end
       if k == "UnregisterEvent" then local ev = rawget(t, "__ev"); if ev then ev[a[1]] = nil end return end
+      if k == "SetBackdropColor" then rawset(t, "__bg", a); return end
+      if k == "GetBackdropColor" then local c = rawget(t, "__bg") or {}; return c[1], c[2], c[3], c[4] end
       if k == "SetChecked" then rawset(t, "__checked", a[1] and true or false); return end
       if k == "GetChecked" then return rawget(t, "__checked") or false end
       if k == "SetValue" then rawset(t, "__value", a[1]); return end

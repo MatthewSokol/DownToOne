@@ -4,6 +4,8 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-19
+
 ### Added
 - **Demo tour:** `/dto demo` walks you through every feature with made-up players, in about two minutes: a wagered duel with the turn countdown, the final countdown and YOU WON, a group game, a life roll, the wager prompt, paying up and the ledger. **Next**, **Back** and **End tour** move through it. Every window shows DEMO, and nothing is rolled, sent, traded or saved while it's on.
 - **What's new:** after an update, a small popup lists what's new since the version you last played, with a **Take the tour** button. A new install gets a welcome instead. `/dto whatsnew` shows it again.

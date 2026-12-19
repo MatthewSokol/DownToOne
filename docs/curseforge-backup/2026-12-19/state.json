@@ -1,0 +1,28 @@
+{
+  "project": 1840850,
+  "readAt": "2026-12-19T19:30:16.742Z",
+  "source": "author pages (read only): description editor, media gallery, relations, general settings",
+  "gallery": [
+    {
+      "title": "The ladder",
+      "caption": "Every roll adds a shorter bar, all the way down to 1.",
+      "featured": true,
+      "file": "gallery/ladder-png.png",
+      "url": "https://media.forgecdn.net/attachments/2302/564/ladder-png.png"
+    },
+    {
+      "title": "Win notification",
+      "caption": "The winner's screen: a green flash and YOU WON with the gold.",
+      "featured": false,
+      "file": "gallery/won-png.png",
+      "url": "https://media.forgecdn.net/attachments/2302/565/won-png.png"
+    }
+  ],
+  "relations": [],
+  "general": {
+    "name": "Down to One (Deathroll)",
+    "slug": "down-to-one-deathroll",
+    "summary": "Deathroll duels and party gold games on a ladder of shrinking bars, with click-to-roll suspense, screen flashes and two-click payouts.",
+    "mainCategory": "Minigames"
+  }
+}

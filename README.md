@@ -90,6 +90,8 @@ In an elimination game, everyone pays the buy-in to the host before the first ro
 
 In the Beta version. To get Betas in the CurseForge app, right-click the addon and set its release type to Beta.
 
+- **Demo tour:** `/dto demo` walks you through every feature with made-up players, in about two minutes: a wagered duel with the turn countdown, the final countdown and YOU WON, a group game, a life roll, the wager prompt, paying up and the ledger. **Next**, **Back** and **End tour** move through it. Every window shows DEMO, and nothing is rolled, sent, traded or saved while it's on.
+- **What's new:** after an update, a small popup lists what's new since the version you last played, with a **Take the tour** button. A new install gets a welcome instead. `/dto whatsnew` shows it again.
 - **Cancel a challenge:** while you wait for someone to accept your duel, a **Cancel** button (or `/dto cancel`) withdraws it, and their prompt goes away too. A challenge nobody answers now runs out after 1 minute instead of 2, with the time left shown on both sides.
 - **Final countdown:** once a roll is from 10 or less, the reveal counts down a big 3 · 2 · 1, each beat louder and bigger (red, or green in a life roll), before the number lands. Players in the game also see it as a pull timer in the middle of the screen; spectators do not.
 - **Wager prompt:** starting a group game or a duel asks for the game type, the starting number and the **wager per person**. It remembers your choice for next time, and refuses a wager you can't cover.

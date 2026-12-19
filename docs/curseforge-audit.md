@@ -18,7 +18,7 @@ Every change made to this project's CurseForge pages through the browser: the pl
   - 6.3.1 replace the description with the approved text (9,587 characters; shown as a diff against the live text)
 - **Approved:** 11 of 11 rows ticked on the plan page and "Proceed with UI driven update" clicked 2026-12-19 18:52 UTC (ticked content matched each row's hash). Then every row of sections 3-15 was approved in chat: "Ok all are approved, run them all then give me the validation page".
 - **Backup:** `docs/curseforge-backup/2026-12-19/`: the live description, gallery (images, titles, captions, featured), relations and general settings as read at 19:30 UTC, before any change.
-- **Done (20:00 UTC):** signed in and on project 1840850 checked first; then:
+- **Done (2026-12-19, after the backup above; finished by 20:10 UTC):** signed in and on project 1840850 checked first; then:
   - 6.1.1-6.1.2 deleted 2
   - 6.2.1-6.2.8 uploaded 8 (the first attempt sent nothing; the retry uploaded all 8); titles, captions, featured read back twice
   - 6.3.1 description saved; words match after reload

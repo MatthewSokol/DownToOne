@@ -4,6 +4,10 @@ Work to pick from. One line per item: `- [ ] P3 **Title:** what and why (source;
 
 ## Inbox
 
+- [ ] P2 **Auto-fill the owed gold:** test on Forever whether `/run PickupPlayerMoney(10000) AddTradeMoney()` puts 1g in an open trade. If it does, the pay button fills in the amount on your click (Trade stays your click). If it errors, auto-fill is impossible (SetTradeMoney and the gold box are forbidden). (user, 2026-12-20; level: P2 if the test works)
+- [ ] P3 **Wager prompt defaults:** a player reported 50g from 500 as the defaults. The code defaults are 1000 and 0g; the prompt remembers your last wager and start. Ask whether it was their own prompt or a challenge they got. Option: start the wager at 0g every time, keep remembering the start. (verbal report, 2026-12-20)
+- [ ] P3 **Several games at once:** play more than one game at a time. The server's roll line only says name and range, so before each roll the addon sends the game id on the addon channel, and when you're in more than one game a chat line says which game the roll is for ("this roll is for the game with …"). Rolls still come only from the server. (user, 2026-12-20)
+
 ## Next
 
 ## Later

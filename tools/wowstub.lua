@@ -109,6 +109,7 @@ function RUN_TIMERS()
 end
 GetTime = function() return STUB_NOW end
 time = os.time
+date = os.date
 debugprofilestop = function() return 0 end
 
 -- The player and their group. STUB_GROUP = { "Aldren", "Brisa", ... } (the player first).

@@ -24,6 +24,7 @@ Menus.lua
 Settings.lua
 Bet.lua
 Ledger.lua
+History.lua
 Demo.lua
 DemoPanel.lua
 WhatsNew.lua

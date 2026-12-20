@@ -10,19 +10,19 @@ A problem you note on a [beta] or [release] row is a failed test, and it blocks 
 
 ## 1 Standing rows (every release)
 
-- 1.1 [beta] [P1] Clean install: the addon loads with no Lua errors (`/console scriptErrors 1`), and `/dto` opens the window.
-- 1.2 [release] [P2] `/dto settings` and `/dto options` both open the settings page.
-- 1.3 [release] [P2] Chat logging: `/dto log` shows the level, off on a new install and your saved level otherwise. `/dto log off` silences routine lines, and `/dto debug` twice returns to the level you had, not to off.
-- 1.4 [beta] [P2] Bare command and help (sm-help): `/dto` toggles the window. `/dto help` and `/dto ?` list every command, one line each. `/dto frobnicate` prints only "Unknown command 'frobnicate': /dto help lists them."
-- 1.5 [beta] [P2] Upgrade from v0.0.1: install over your existing copy and `/reload`. Your settings, ledger and saved names are still there. A dev install that never saved a logging level now shows basic, once.
-- 1.6 [beta] [P4] Screenshots: retake `docs/screenshots/ladder.png`, because the window now has a **Ledger** button in its bottom row. Hide every name, as before.
+- 1.1 [backlog] [P3] Clean install: the addon loads with no Lua errors (`/console scriptErrors 1`), and `/dto` opens the window.
+- 1.2 [backlog] [P3] `/dto settings` and `/dto options` both open the settings page.
+- 1.3 [backlog] [P3] Chat logging: `/dto log` shows the level, off on a new install and your saved level otherwise. `/dto log off` silences routine lines, and `/dto debug` twice returns to the level you had, not to off.
+- 1.4 [backlog] [P3] Bare command and help (sm-help): `/dto` toggles the window. `/dto help` and `/dto ?` list every command, one line each. `/dto frobnicate` prints only "Unknown command 'frobnicate': /dto help lists them."
+- 1.5 [backlog] [P3] Upgrade from v0.0.1: install over your existing copy and `/reload`. Your settings, ledger and saved names are still there. A dev install that never saved a logging level now shows basic, once.
+- 1.6 [backlog] [P4] Screenshots: retake `docs/screenshots/ladder.png`, because the window now has a **Ledger** button in its bottom row. Hide every name, as before.
 
 ## 2 Unit: first playable version (PRs #1–#6)
 
 ### 2.1 Solo
 
 - 2.1.1 [backlog] [P3] `/dto practice 100`: the bar is full and the Roll button says "Roll 1-100". Nothing rolls until you click.
-- 2.1.2 [beta] [P2] Click Roll: a new bar appears under the last one, as wide as it, while the number spins and slows, ticking. Then the bar shrinks to the roll, with a blue flash and "You survive". Earlier bars stay, so you see every roll.
+- 2.1.2 [backlog] [P3] Click Roll: a new bar appears under the last one, as wide as it, while the number spins and slows, ticking. Then the bar shrinks to the roll, with a blue flash and "You survive". Earlier bars stay, so you see every roll.
 - 2.1.3 [backlog] [P3] Roll down to 1: a red flash and "DOWN TO ONE" with the number of rolls.
 - 2.1.4 [backlog] [P3] Below 20 the spin lasts longer. Near 1 the bar turns amber, then red, and the number turns red.
 - 2.1.5 [backlog] [P3] The keybinding (Key Bindings → AddOns → Down to One → Roll my turn) and `/dto roll` each roll once.
@@ -30,7 +30,7 @@ A problem you note on a [beta] or [release] row is a failed test, and it blocks 
 - 2.1.7 [backlog] [P4] Settings: turning off Screen flashes stops the wash but keeps the banner. Turning on Fast mode (Advanced) reveals at once.
 - 2.1.8 [backlog] [P3] Right-click your own portrait: "Practice deathroll" is in the menu, plus "Start group deathroll" in a group.
 - 2.1.9 [backlog] [P3] Auto-roll (Advanced): `/dto practice 100` then roll once. Each next turn rolls by itself after the reveal and stops at 1. With it off again, nothing rolls without your click.
-- 2.1.10 [release] [P2] On bars at 4 or below and on the final bar, the number (and **1 OUT**) sits after the name, not on top of it.
+- 2.1.10 [backlog] [P3] On bars at 4 or below and on the final bar, the number (and **1 OUT**) sits after the name, not on top of it.
 
 ### 2.2 Duel (needs a second player)
 
@@ -50,43 +50,43 @@ A problem you note on a [beta] or [release] row is a failed test, and it blocks 
 
 ### 2.4 Ledger view (needs an entry: lose or win a game with a stake)
 
-- 2.4.1 [release] [P2] Way 1: the window's **Ledger** button (with no game running) opens the ledger list, and clicking it again closes it. Each entry shows the full name, then "owes you" in green or "you owe" in red.
-- 2.4.2 [release] [P2] Way 2: right-click your own portrait → **Deathroll ledger** opens the same list.
+- 2.4.1 [backlog] [P3] Way 1: the window's **Ledger** button (with no game running) opens the ledger list, and clicking it again closes it. Each entry shows the full name, then "owes you" in green or "you owe" in red.
+- 2.4.2 [backlog] [P3] Way 2: right-click your own portrait → **Deathroll ledger** opens the same list.
 - 2.4.3 [backlog] [P3] Way 3: `/dto ledger` prints the entries in chat, and `/dto forgive <name>` clears one. A full name with surname works too.
-- 2.4.4 [release] [P2] Forgive asks first: one click turns the button into "Sure?", and a second click within 4 seconds clears the entry. Without that second click, the button goes back to "Forgive" and nothing is cleared.
+- 2.4.4 [backlog] [P3] Forgive asks first: one click turns the button into "Sure?", and a second click within 4 seconds clears the entry. Without that second click, the button goes back to "Forgive" and nothing is cleared.
 
 ### 2.2.23 Life rolls, pulsing, countdown and wager (#23)
 
-- 2.2.23.1 [beta] [P2] `/dto practice 50 life`: the ladder runs blue to green, the window pulses green near 1, and rolling a 1 shows a green **1 WIN** bar and YOU WON.
-- 2.2.23.2 [beta] [P2] `/dto practice 1000`: below about 60 the window starts to pulse red, faster and brighter as it nears 1.
-- 2.2.23.3 [release] [P2] Countdown: in a duel or group game, a 20-second countdown shows beside the number. It turns red and ticks in the last 5 seconds, and at zero the player whose turn it is gets YOUR ROLL!. Nothing rolls by itself. `/dto timer off` hides it.
-- 2.2.23.4 [beta] [P2] Wager prompt: Group deathroll (or right-click a player → Deathroll duel) asks for the game, the starting number and the wager per person. A bad wager is refused, and Cancel starts nothing.
-- 2.2.23.5 [release] [P2] The wager shows big and gold at the window's top right, with the pot or what the winner takes. The party invite and the duel whisper start with "WAGER … per person".
+- 2.2.23.1 [backlog] [P3] `/dto practice 50 life`: the ladder runs blue to green, the window pulses green near 1, and rolling a 1 shows a green **1 WIN** bar and YOU WON.
+- 2.2.23.2 [backlog] [P3] `/dto practice 1000`: below about 60 the window starts to pulse red, faster and brighter as it nears 1.
+- 2.2.23.3 [backlog] [P3] Countdown: in a duel or group game, a 20-second countdown shows beside the number. It turns red and ticks in the last 5 seconds, and at zero the player whose turn it is gets YOUR ROLL!. Nothing rolls by itself. `/dto timer off` hides it.
+- 2.2.23.4 [backlog] [P3] Wager prompt: Group deathroll (or right-click a player → Deathroll duel) asks for the game, the starting number and the wager per person. A bad wager is refused, and Cancel starts nothing.
+- 2.2.23.5 [backlog] [P3] The wager shows big and gold at the window's top right, with the pot or what the winner takes. The party invite and the duel whisper start with "WAGER … per person".
 - 2.2.23.6 [backlog] [P3] Life roll duel and group game with a second player: the 1 wins, the others get YOU LOST, and the ledger records what they owe.
 
 ### 2.2.26 Paying a wager (#26)
 
-- 2.2.26.1 [release] [P2] Lose a staked game, then click **Open trade with …**. When the trade opens, chat says what to type. Click the gold box and type it: the button reads "… is in: press Trade". No Lua error appears (`/console scriptErrors 1`).
+- 2.2.26.1 [backlog] [P3] Lose a staked game, then click **Open trade with …**. When the trade opens, chat says what to type. Click the gold box and type it: the button reads "… is in: press Trade". No Lua error appears (`/console scriptErrors 1`).
 
 ### 2.2.27 Final countdown (#27)
 
-- 2.2.27.1 [beta] [P2] `/dto practice 30` and roll down: from 10 or less, each roll counts 3 · 2 · 1 (the number grows each beat, with sounds), then reveals. Each 3, 2 and 1 also pops up huge in the middle of the screen, like a pull timer.
+- 2.2.27.1 [backlog] [P3] `/dto practice 30` and roll down: from 10 or less, each roll counts 3 · 2 · 1 (the number grows each beat, with sounds), then reveals. Each 3, 2 and 1 also pops up huge in the middle of the screen, like a pull timer.
 - 2.2.27.2 [backlog] [P4] In a life roll, the countdown is green.
-- 2.2.27.3 [release] [P2] In a party, a player watching a game they are not in sees the 3 · 2 · 1 in the window only, with no pull timer in the middle of the screen.
+- 2.2.27.3 [backlog] [P3] In a party, a player watching a game they are not in sees the 3 · 2 · 1 in the window only, with no pull timer in the middle of the screen.
 
 ### 2.2.34 Demo tour and What's new (#34)
 
-- 2.2.34.1 [beta] [P1] Run the whole tour (`/dto demo`, then **Next** to the end): every step shows its screen with made-up names and a DEMO marker, and nothing rolls in chat, nobody gets a whisper and no trade opens, even when you click Roll, Start or Open trade.
-- 2.2.34.2 [beta] [P1] After the upgrade, a few seconds after login: the What's new popup lists the new highlights. **Take the tour** starts the tour; after `/reload` it doesn't show again. `/dto whatsnew` shows it.
-- 2.2.34.3 [release] [P2] `/dto demo off` in the middle of a step: your own ledger (`/dto ledger`) and settings are as before, and the window shows no demo game.
+- 2.2.34.1 [backlog] [P3] Run the whole tour (`/dto demo`, then **Next** to the end): every step shows its screen with made-up names and a DEMO marker, and nothing rolls in chat, nobody gets a whisper and no trade opens, even when you click Roll, Start or Open trade.
+- 2.2.34.2 [backlog] [P3] After the upgrade, a few seconds after login: the What's new popup lists the new highlights. **Take the tour** starts the tour; after `/reload` it doesn't show again. `/dto whatsnew` shows it.
+- 2.2.34.3 [backlog] [P3] `/dto demo off` in the middle of a step: your own ledger (`/dto ledger`) and settings are as before, and the window shows no demo game.
 
 ### 2.2.31 Challenge cancel and timeout (#31)
 
-- 2.2.31.1 [beta] [P2] Challenge your target (`/dto duel`): the window shows a **Cancel** button and a 1:00 countdown. Click Cancel: the game shows "Challenge cancelled" and they get a whisper.
-- 2.2.31.2 [release] [P2] Challenge a party member with the addon and let it sit: both windows count down from 1:00, and at zero both prompts go away.
-- 2.2.31.3 [release] [P2] Challenge a party member with the addon, then Cancel: their Roll-to-accept prompt disappears and chat says you withdrew it.
-- 2.2.31.4 [release] [P2] With a party member on this version: challenge them, they click Roll to accept, then you Cancel. Their game shows "… cancelled the duel". Challenge them again: the new challenge shows up for them, with no "declined".
+- 2.2.31.1 [backlog] [P3] Challenge your target (`/dto duel`): the window shows a **Cancel** button and a 1:00 countdown. Click Cancel: the game shows "Challenge cancelled" and they get a whisper.
+- 2.2.31.2 [backlog] [P3] Challenge a party member with the addon and let it sit: both windows count down from 1:00, and at zero both prompts go away.
+- 2.2.31.3 [backlog] [P3] Challenge a party member with the addon, then Cancel: their Roll-to-accept prompt disappears and chat says you withdrew it.
+- 2.2.31.4 [backlog] [P3] With a party member on this version: challenge them, they click Roll to accept, then you Cancel. Their game shows "… cancelled the duel". Challenge them again: the new challenge shows up for them, with no "declined".
 
 ### 2.2.36 Player list keeps the suspense (#36)
 
-- 2.2.36.1 [beta] [P1] `/dto demo won`: during the 3 · 2 · 1, the list under the ladder still shows Demo Aldren at 23, not "1 (out)". The knockout shows once the 1 is revealed.
+- 2.2.36.1 [backlog] [P3] `/dto demo won`: during the 3 · 2 · 1, the list under the ladder still shows Demo Aldren at 23, not "1 (out)". The knockout shows once the 1 is revealed.

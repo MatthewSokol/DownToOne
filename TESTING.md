@@ -90,3 +90,8 @@ A problem you note on a [beta] or [release] row is a failed test, and it blocks 
 ### 2.2.36 Player list keeps the suspense (#36)
 
 - 2.2.36.1 [backlog] [P3] `/dto demo won`: during the 3 · 2 · 1, the list under the ladder still shows Demo Aldren at 23, not "1 (out)". The knockout shows once the 1 is revealed.
+
+### 2.2.38 Challenges while busy (#38)
+
+- 2.2.38.1 [beta] [P1] In a game with one party member, have another (with the addon) challenge you: the challenge shows over your game, and chat says accepting leaves it. **Decline** brings your game back.
+- 2.2.38.2 [release] [P2] Do it again and click **Leave game, roll …**: the new duel starts, and the player you left sees "… left the game".

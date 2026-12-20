@@ -92,7 +92,9 @@ function ns.UI.Refresh()
   -- A lobby or an incoming challenge takes the window over while no game is being played.
   -- (Not while rolls are still being revealed: the engine is ahead of the screen until they play out.)
   local busy = revealing or #queue > 0
-  if ns.LobbyView and not (g and (g.state == "playing" or busy)) and ns.LobbyView(ns.UI.w) then return end
+  -- An incoming challenge shows even during a game (accepting it leaves that game).
+  if ns.LobbyView and not (g and busy) and (ns.incoming or not (g and g.state == "playing"))
+    and ns.LobbyView(ns.UI.w) then return end
   ns.UI.w.alt:Hide()
   idle:SetShown((not g or g.state ~= "playing") and not busy)
   if not g then
@@ -125,6 +127,12 @@ function ns.UI.Refresh()
     ns.UI.w.alt:SetText("Cancel")
     ns.UI.w.alt:Show()
   end
+  -- A game that can't go on (someone offline, gone or not rolling) can be ended: nobody pays.
+  local trouble = g.state == "playing" and not busy and ns.GameTrouble and ns.GameTrouble()
+  if trouble then
+    ns.UI.w.alt:SetText("End game")
+    ns.UI.w.alt:Show()
+  end
   if busy then rollBtn:SetText("Rolling...")
   else rollBtn:SetText(g.state == "playing" and ("Roll 1-" .. g.max) or "Game over") end
   if revealing then
@@ -137,6 +145,8 @@ function ns.UI.Refresh()
     turnText:SetText("Waiting for " .. ns.Display(g.players[1]) .. " to roll " .. g.start .. "...")
   elseif mine then
     turnText:SetText("|cff7fff3fYOUR TURN|r")
+  elseif trouble then
+    turnText:SetText(trouble .. ". Wait, or End game (nobody pays).")
   else
     turnText:SetText((who and ns.Display(who) or "Anyone") .. " is rolling...")
   end

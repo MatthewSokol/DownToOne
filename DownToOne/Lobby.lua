@@ -179,6 +179,8 @@ function ns.CancelChallenge(why)
 end
 
 -- An incoming challenge from an addon user: the window offers Roll to accept, or Decline.
+-- While I'm in another game the challenge still shows (it used to be turned down unseen, so a game stuck on
+-- someone who logged out hid every new challenge). Accepting it leaves that game.
 local function Incoming(from, id, start, stake, mode)
   local g = ns.game
   if g and g.state == "playing" then
@@ -186,7 +188,9 @@ local function Incoming(from, id, start, stake, mode)
     if g.kind == "duel" and Contains(g.players, ns.ShortName(from)) then
       g.state, g.why = "cancelled", ns.Display(ns.ShortName(from)) .. " started a new duel"
     else
-      return Send("N:" .. id .. ":busy", "WHISPER", from) -- busy, not a no
+      Send("B:" .. id, "WHISPER", from) -- tells the challenger I'm in a game but can see it
+      ns.Print("%s challenges you to a duel (%s). Accepting leaves your current game.",
+        ns.Display(ns.ShortName(from)), Describe(start, ModeOf(mode), stake))
     end
   end
   ns.incoming = { from = from, short = ns.ShortName(from), id = id, start = start, stake = stake, mode = ModeOf(mode),
@@ -199,13 +203,40 @@ local function Incoming(from, id, start, stake, mode)
   end)
 end
 
+-- Tells the other players' addons that I left a game (E:id): in the group for a group game, a whisper in a duel.
+local function Notify(g, msg)
+  if g.kind == "solo" or g.demo then return end
+  if g.kind == "group" then
+    local chan = GroupChannel()
+    if chan then Send(msg, chan) end
+  else
+    local other
+    for _, p in ipairs(g.players) do if p ~= Me() then other = p end end
+    local to = g.whisper or other
+    if to then Send(msg, "WHISPER", to) end
+  end
+end
+
+-- Stop playing the current game (End game, /dto cancel, or accepting another duel). Nobody pays: stakes
+-- only go on the ledger when a game finishes. Players with the addon see that I left.
+function ns.LeaveGame(why)
+  local g = ns.game
+  if not (g and g.state == "playing") then return end
+  Notify(g, "E:" .. g.id)
+  g.state, g.why = "cancelled", why or "Game ended: nobody pays"
+  ns.Log("basic", "left the game: %s", g.why)
+  ns.UI.Refresh()
+end
+
 local function AcceptIncoming()
   if ns.DemoBlocks() then return end
   local c = ns.incoming
   ns.incoming = nil
   if not c then return end
+  ns.LeaveGame("You left for a duel with " .. ns.Display(c.short))
   local g = ns.Game.New({ kind = "duel", mode = c.mode, start = c.start, stake = c.stake, players = { Me(), c.short },
     host = c.short, id = c.id })
+  g.whisper = c.from
   ns.StartGame(g)
   g.sentAt, g.sentTime = 0, GetTime()
   RandomRoll(1, c.start) -- this click is the roll: rolling is accepting
@@ -264,6 +295,23 @@ local function OnAddonMessage(msg, chan, sender)
       stake = tonumber(p[5]) or 0, players = players, host = from, id = id }))
   elseif kind == "D" and chan == "WHISPER" then
     Incoming(sender, id, tonumber(p[3]) or 1000, tonumber(p[4]) or 0, p[6])
+  elseif kind == "B" then
+    local g = ns.ChallengePending()
+    if g and g.id == id then
+      ns.Print("%s is in another game. They see your challenge and can leave that game to accept.", ns.Display(from))
+    end
+  elseif kind == "E" then
+    local g = ns.game
+    if g and g.id == id and g.state == "playing" and g:IsIn(from) then
+      if g.kind == "duel" then
+        g.state, g.why = "cancelled", ns.Display(from) .. " left the game"
+      else
+        g.gone = g.gone or {}
+        g.gone[from] = "left the game"
+      end
+      ns.Print("%s left the game.", ns.Display(from))
+      ns.UI.Refresh()
+    end
   elseif kind == "N" and ns.incoming and ns.incoming.id == id and ns.incoming.short == from then
     ns.incoming = nil
     ns.Print("%s withdrew the duel challenge.", ns.Display(from))
@@ -305,7 +353,13 @@ function ns.LobbyView(w)
     w.head:SetText(ns.Display(c.short) .. " challenges you to a " .. (c.mode == "life" and "life roll" or "deathroll") .. " duel")
     w.turn:SetText(Describe(c.start, c.mode, c.stake))
     w.wager(c.stake, c.mode, 2)
-    w.roll:SetText("Roll 1-" .. c.start .. " to accept")
+    local g = ns.game
+    if g and g.state == "playing" then
+      w.turn:SetText(Describe(c.start, c.mode, c.stake) .. "\nAccepting leaves your current game.")
+      w.roll:SetText("Leave game, roll 1-" .. c.start)
+    else
+      w.roll:SetText("Roll 1-" .. c.start .. " to accept")
+    end
     w.roll:Enable()
     w.alt:SetText("Decline")
     w.alt:Show()
@@ -349,6 +403,7 @@ end
 function ns.LobbyAlt()
   if ns.incoming then return DeclineIncoming() end
   if ns.ChallengePending() then return ns.CancelChallenge() end
+  if ns.GameTrouble and ns.GameTrouble() then return ns.LeaveGame() end
   local L = ns.lobby
   if not L then return end
   if L.host == Me() then return ns.CancelLobby() end
@@ -383,9 +438,5 @@ ns.commands.cancel = { function()
   if ns.lobby then return ns.CancelLobby() end
   if ns.incoming then return DeclineIncoming() end
   if ns.ChallengePending() then return ns.CancelChallenge() end
-  local g = ns.game
-  if g and g.state == "playing" then
-    g.state, g.why = "cancelled", "Cancelled"
-    ns.UI.Refresh()
-  end
-end, "cancel the lobby or your challenge, decline one, or stop following the game" }
+  ns.LeaveGame("Cancelled: nobody pays")
+end, "cancel the lobby or your challenge, decline one, or leave the game (nobody pays)" }

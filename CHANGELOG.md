@@ -4,6 +4,8 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-20
+
 ### Changed
 - **First full release:** Down to One leaves Beta. Same features as 0.4.0: duels, group games, life rolls, wagers and the ledger, the demo tour and the What's new popup.
 

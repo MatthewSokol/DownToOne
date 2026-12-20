@@ -4,6 +4,9 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 
 ## [Unreleased]
 
+### Fixed
+- A challenge now shows even while you're in another game, instead of being turned down unseen. **Leave game** accepts it and leaves that game; the challenger is told you're busy but can see it.?
+
 ## [1.0.0] - 2026-12-20
 
 ### Changed

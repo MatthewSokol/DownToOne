@@ -142,12 +142,32 @@ STUB_ROLL = 100; DownToOneRollButton:Click(); SETTLE()
 FIRE("CHAT_MSG_ADDON", "DownToOne", "D:783:300:0", "WHISPER", "Corvin")
 EXPECT("old duel dropped, new challenge shown", ns.game.state == "cancelled" and ns.incoming and ns.incoming.id == "783")
 EXPECT("no automatic decline", lastAddon().msg ~= "N:783")
--- In a game with someone else: a busy reply, which the challenger doesn't read as a no.
+-- In a game with someone else: the challenge still shows, and accepting it leaves that game.
 reset()
 FIRE("CHAT_MSG_ADDON", "DownToOne", "D:784:250:0", "WHISPER", "Corvin")
 STUB_ROLL = 100; DownToOneRollButton:Click(); SETTLE()
-FIRE("CHAT_MSG_ADDON", "DownToOne", "D:785:250:0", "WHISPER", "Brisa")
-EXPECT("busy reply", lastAddon().msg == "N:785:busy" and ns.incoming == nil)
+FIRE("CHAT_MSG_ADDON", "DownToOne", "D:785:300:0", "WHISPER", "Brisa")
+EXPECT("the challenger hears I'm in a game, not a no", lastAddon().msg == "B:785")
+EXPECT("the challenge shows over my game", ns.incoming and ns.incoming.id == "785" and ns.game.state == "playing")
+EXPECT("its button says it leaves my game", DownToOneRollButton:GetText() == "Leave game, roll 1-300", DownToOneRollButton:GetText())
+DownToOneAltButton:Click()
+EXPECT("Decline goes back to my game", ns.incoming == nil and ns.game.id == "784" and ns.game.state == "playing"
+  and DownToOneRollButton:GetText():find("^Roll"))
+FIRE("CHAT_MSG_ADDON", "DownToOne", "D:786:300:0", "WHISPER", "Brisa")
+local old = ns.game
+STUB_ROLL = 120; DownToOneRollButton:Click(); SETTLE()
+EXPECT("accepting leaves the old game", old.state == "cancelled" and old.why:find("left for a duel"), old.why)
+local told
+for _, m in ipairs(STUB_ADDON_SENT) do if m.msg == "E:784" and m.target == "Corvin" then told = true end end
+EXPECT("Corvin's addon hears I left", told)
+EXPECT("the new duel runs", ns.game.id == "786" and ns.game.state == "playing" and ns.game.max == 120)
+-- The challenger is told the player is busy, and keeps waiting.
+reset()
+STUB_TARGET = "Brisa"
+SLASH("duel"); START_PROMPT()
+FIRE("CHAT_MSG_ADDON", "DownToOne", "B:" .. ns.game.id, "WHISPER", "Brisa")
+EXPECT("a busy note keeps the challenge open", ns.game.state == "playing" and ns.ChallengePending() == ns.game)
+STUB_TARGET = nil
 reset()
 STUB_TARGET = "Brisa"
 SLASH("duel"); START_PROMPT()

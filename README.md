@@ -86,9 +86,7 @@ In an elimination game, everyone pays the buy-in to the host before the first ro
 <!-- feature-status:start -->
 ## Feature status
 
-### In Beta
-
-In the Beta version. To get Betas in the CurseForge app, right-click the addon and set its release type to Beta.
+### Released
 
 - **Demo tour:** `/dto demo` walks you through every feature with made-up players, in about two minutes: a wagered duel with the turn countdown, the final countdown and YOU WON, a group game, a life roll, the wager prompt, paying up and the ledger. **Next**, **Back** and **End tour** move through it. Every window shows DEMO, and nothing is rolled, sent, traded or saved while it's on.
 - **What's new:** after an update, a small popup lists what's new since the version you last played, with a **Take the tour** button. A new install gets a welcome instead. `/dto whatsnew` shows it again.

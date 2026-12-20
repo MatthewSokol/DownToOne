@@ -17,6 +17,7 @@ Game.lua
 Bars.lua
 UI.lua
 Tension.lua
+Recover.lua
 Flash.lua
 Lobby.lua
 Wager.lua

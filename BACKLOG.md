@@ -1,6 +1,6 @@
 # Backlog
 
-Work to pick from. One line per item: `- [ ] **Title:** what and why (source; level)`.
+Work to pick from. One line per item: `- [ ] P3 **Title:** what and why (source; level)`, where P3 is the priority (P0-P5).
 
 ## Inbox
 
@@ -8,14 +8,14 @@ Work to pick from. One line per item: `- [ ] **Title:** what and why (source; le
 
 ## Later
 
-- [ ] **Screenshot retakes** #screenshot-retake: 6 minor shots from the 2026-12-18 listing sweep. Do them while working on this mod, or in the next broad screenshot sweep (screenshot sweep 2026-12-18; level: none)
-  - [ ] Shared setup: install the PR #37 build (`chore/shots-solid-backdrop`: solid window backdrops in screenshot mode), with only Down to One on (no HUD, nameplate or chat-bubble addons). Stand somewhere dark and even, with no red ground or sky, then `/reload` and `/dto demo shots`. Crop each window with 4 px of 0x0d0b0a fill outside its border, like `wager.png`. Afterwards: `/dto demo shots` (off), `/dto demo off`, turn the other addons back on and put window positions back.
-  - [ ] `docs/screenshots/duel.png`: red world in a 3-4 px margin outside the border, and the world tints the window brown. Staging: `/dto demo duel`, main window only, crop 554x626.
-  - [ ] `docs/screenshots/ladder.png`: red world margin and brown tint, as in duel. Staging: `/dto demo group`, main window only, crop 554x626.
-  - [ ] `docs/screenshots/life.png`: red world margin and brown tint, as in duel. Staging: `/dto demo life`, main window only, crop 554x626.
-  - [ ] `docs/screenshots/ledger.png`: red world margin and brown tint. Staging: `/dto demo ledger`, ledger window only.
-  - [ ] `docs/screenshots/countdown.gif`: the red world tints the window maroon. Staging: `/dto demo won`, record before taking won.png: window plus the centre-screen 3 · 2 · 1 then YOU WON, 720x444, 5 fps, in a dark spot.
-  - [ ] `docs/screenshots/won.png`: another addon's HUD (health/power arcs and a bubble icon) is in frame. Staging: the end state of `/dto demo won`, after the GIF: window plus YOU WON 25g, with no HUD addon on.
-  - [ ] `docs/screenshots/owe.png` (optional): its margins are dark world, not fill, and 2 px wider than the others (560x630). Staging: `/dto demo owe`, main window only, crop 554x626.
+- [ ] P3 **Screenshot retakes** #screenshot-retake: 6 minor shots from the 2026-12-18 listing sweep. Do them while working on this mod, or in the next broad screenshot sweep (screenshot sweep 2026-12-18; level: none)
+  - [ ] P3 Shared setup: install the PR #37 build (`chore/shots-solid-backdrop`: solid window backdrops in screenshot mode), with only Down to One on (no HUD, nameplate or chat-bubble addons). Stand somewhere dark and even, with no red ground or sky, then `/reload` and `/dto demo shots`. Crop each window with 4 px of 0x0d0b0a fill outside its border, like `wager.png`. Afterwards: `/dto demo shots` (off), `/dto demo off`, turn the other addons back on and put window positions back.
+  - [ ] P3 `docs/screenshots/duel.png`: red world in a 3-4 px margin outside the border, and the world tints the window brown. Staging: `/dto demo duel`, main window only, crop 554x626.
+  - [ ] P3 `docs/screenshots/ladder.png`: red world margin and brown tint, as in duel. Staging: `/dto demo group`, main window only, crop 554x626.
+  - [ ] P3 `docs/screenshots/life.png`: red world margin and brown tint, as in duel. Staging: `/dto demo life`, main window only, crop 554x626.
+  - [ ] P3 `docs/screenshots/ledger.png`: red world margin and brown tint. Staging: `/dto demo ledger`, ledger window only.
+  - [ ] P3 `docs/screenshots/countdown.gif`: the red world tints the window maroon. Staging: `/dto demo won`, record before taking won.png: window plus the centre-screen 3 · 2 · 1 then YOU WON, 720x444, 5 fps, in a dark spot.
+  - [ ] P3 `docs/screenshots/won.png`: another addon's HUD (health/power arcs and a bubble icon) is in frame. Staging: the end state of `/dto demo won`, after the GIF: window plus YOU WON 25g, with no HUD addon on.
+  - [ ] P4 `docs/screenshots/owe.png` (optional): its margins are dark world, not fill, and 2 px wider than the others (560x630). Staging: `/dto demo owe`, main window only, crop 554x626.
 
 ## Done

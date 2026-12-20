@@ -89,6 +89,7 @@ In an elimination game, everyone pays the buy-in to the host before the first ro
 
 ### Released
 
+- **History:** every duel and group game you finish is kept, and a History window sums it up side by side: this session, this week, this month and all time (games, won, lost, win rate, gold won and paid, net), with your latest games below. Open it with `/dto history`, the Ledger's **History** button, or right-click your portrait → Deathroll history. `/dto history chat` prints the summary. Practice doesn't count, and the tour shows made-up history.
 - **Demo tour:** `/dto demo` walks you through every feature with made-up players, in about two minutes: a wagered duel with the turn countdown, the final countdown and YOU WON, a group game, a life roll, the wager prompt, paying up and the ledger. **Next**, **Back** and **End tour** move through it. Every window shows DEMO, and nothing is rolled, sent, traded or saved while it's on.
 - **What's new:** after an update, a small popup lists what's new since the version you last played, with a **Take the tour** button. A new install gets a welcome instead. `/dto whatsnew` shows it again.
 - **Cancel a challenge:** while you wait for someone to accept your duel, a **Cancel** button (or `/dto cancel`) withdraws it, and their prompt goes away too. A challenge nobody answers now runs out after 1 minute instead of 2, with the time left shown on both sides.

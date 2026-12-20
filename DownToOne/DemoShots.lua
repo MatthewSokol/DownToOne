@@ -17,7 +17,7 @@ ns.Demo.Command = function(word)
 end
 
 -- Solid windows while screenshot mode is on; their own alpha comes back when it's off or the tour ends.
-local SOLID = { "DownToOneFrame", "DownToOneLedgerFrame", "DownToOneWagerFrame" }
+local SOLID = { "DownToOneFrame", "DownToOneLedgerFrame", "DownToOneWagerFrame", "DownToOneHistoryFrame" }
 local ownAlpha = {} -- frame -> its alpha before screenshot mode
 local onChange = ns.Demo.OnChange
 ns.Demo.OnChange = function(...)

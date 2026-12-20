@@ -25,6 +25,7 @@ Pipeline: `.devroutine/pipeline.json`, run with the dev-routine skill (`pipeline
 | `wager` | the wager prompt for a duel | wager prompt |
 | `owe` | after a loss: You owe … / Open trade | paying up |
 | `ledger` | Ledger window, debts both ways, Forgive buttons | ledger |
+| `history` | History window: session, week, month, all time, latest games | history |
 
 ## Rules for this addon
 

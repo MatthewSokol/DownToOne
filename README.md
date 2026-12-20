@@ -22,6 +22,7 @@ Deathroll duels and party gold games in WoW Forever, on a ladder of shrinking ba
 - **Final two:** in a group game, the last two players see it as a duel.
 - **Full names:** players show with first name and surname.
 - **Ledger:** remembers who still owes whom.
+- **History:** your games this session, this week, this month and all time, side by side.
 
 ## How to use it
 
@@ -79,7 +80,7 @@ In an elimination game, everyone pays the buy-in to the host before the first ro
 
 - `/dto` opens the window. `/dto settings` (or `options`) opens the settings: starting number, stake, group mode, flashes, sounds, chat logging, and under Advanced, Fast mode and Auto-roll.
 - `/dto group`, `/dto duel [name]`, `/dto practice [start] [life]`, `/dto roll`, `/dto cancel`, `/dto timer <seconds>|off`
-- `/dto pay`, `/dto ledger`, `/dto forgive <name>`, `/dto start anyway` (starts an elimination game before every buy-in has arrived)
+- `/dto history` (`/dto history chat` prints it), `/dto pay`, `/dto ledger`, `/dto forgive <name>`, `/dto start anyway` (starts an elimination game before every buy-in has arrived)
 - `/dto flash red|blue|green|won` previews the flashes.
 - `/dto log off|basic|verbose` sets how much the addon logs to chat (off by default).
 

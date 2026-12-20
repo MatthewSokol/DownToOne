@@ -4,6 +4,9 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 
 ## [Unreleased]
 
+### Added
+- **History:** every duel and group game you finish is kept, and a History window sums it up side by side: this session, this week, this month and all time (games, won, lost, win rate, gold won and paid, net), with your latest games below. Open it with `/dto history`, the Ledger's **History** button, or right-click your portrait → Deathroll history. `/dto history chat` prints the summary. Practice doesn't count, and the tour shows made-up history.
+
 ## [1.0.0] - 2026-12-20
 
 ### Changed

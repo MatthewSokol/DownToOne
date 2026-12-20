@@ -4,6 +4,7 @@ local _, ns = ...
 
 -- Newest first, at most three lines per version, in player words (from the changelog's ### Added bullets).
 ns.WhatsNew = {
+  { v = "1.1.0", "History: your games by session, week, month and all time (/dto history)." },
   { v = "0.4.0", "Take the tour: /dto demo shows every feature with made-up players.",
     "This popup: what's new after each update (/dto whatsnew)." },
   { v = "0.3.0", "Cancel a duel challenge while you wait; unanswered ones end after 1 minute." },

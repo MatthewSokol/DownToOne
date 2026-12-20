@@ -71,6 +71,8 @@ EXPECT("the ledger is solid too", select(4, DownToOneLedgerFrame:GetBackdropColo
 SLASH("demo shots")
 EXPECT("screenshot mode off puts the window's own alpha back", math.abs(select(4, DownToOneFrame:GetBackdropColor()) - 0.92) < 1e-6)
 SLASH("demo next")
+EXPECT("after the ledger comes history", ns.demo and ns.demo.step == #ns.Demo.STEPS and DownToOneHistoryFrame:IsShown())
+SLASH("demo next")
 EXPECT("Finish ends the tour", ns.demo == nil and not DownToOneTourPanel:IsShown())
 EXPECT("everything is back", ns.db == DownToOneDB and ns.db.autoRoll == true and ns.db.ledger.Realone == 30000
   and ns.Display("DemoAldren") == "DemoAldren" and ns.game == nil)

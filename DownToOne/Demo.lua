@@ -100,7 +100,27 @@ local STEPS = {
     ns.db.ledger = { [A] = 25 * G, [B] = -10 * G, [C] = 5 * G + 75 * 100, [D] = -3 * G }
     ns.UI.Show()
     ns.ShowLedger()
-    return { "The Ledger keeps what's still owed, both ways, with a |cffffd100Forgive|r button per row (it asks Sure? first).",
+    return { "The Ledger keeps what's still owed, both ways, with a |cffffd100Forgive|r button per row (it asks Sure? first)." }
+  end },
+  { key = "history", title = "Your history", frame = "DownToOneHistoryFrame", run = function()
+    ns.game = nil
+    local now, H = time(), 3600
+    local function E(ago, kind, mode, stake, won, net, vs)
+      return { t = now - ago, kind = kind, mode = mode, stake = stake, won = won, net = net, vs = vs }
+    end
+    ns.db.sessionStart = now - 2 * H
+    ns.db.history = {
+      E(20 * 86400, "group", "elim", 5 * G, false, -5 * G, { A, B, C }),
+      E(9 * 86400, "duel", "first", 10 * G, true, 10 * G, { B }),
+      E(3 * 86400, "group", "life", 5 * G, true, 10 * G, { D, C }),
+      E(26 * H, "duel", "first", 0, false, 0, { C }),
+      E(H, "duel", "first", 25 * G, true, 25 * G, { A }),
+      E(H / 2, "duel", "first", 10 * G, false, -10 * G, { B }),
+    }
+    ns.db.historyTotals = { games = 41, won = 23, lost = 18, gold = 310 * G, paid = 245 * G }
+    ns.UI.Show()
+    ns.ShowHistory()
+    return { "History sums up your games side by side: this session, this week, this month and all time, with your latest games below. Open it with the Ledger's |cffffd100History|r button, /dto history, or right-click your portrait.",
       "That's the tour. To play for real: /dto practice to roll alone, or right-click a portrait. /dto demo plays the tour again." }
   end },
 }
@@ -123,6 +143,7 @@ local function Begin()
     db = db, names = ns.fullNames, dues = ns.dues, laterDues = ns.laterDues, game = g,
     display = { fast = db.fast, flash = db.flash, sound = db.sound },
     window = ns.UI.frame and ns.UI.frame:IsShown(), ledger = F("DownToOneLedgerFrame") and F("DownToOneLedgerFrame"):IsShown(),
+    history = F("DownToOneHistoryFrame") and F("DownToOneHistoryFrame"):IsShown(),
   }
   local copy = Copy(db)
   copy.autoRoll = false -- automatic features pause
@@ -146,6 +167,8 @@ function Demo.Stop(quiet)
   ns.game = d.game
   if F("DownToOneWagerFrame") then F("DownToOneWagerFrame"):Hide() end
   if F("DownToOneLedgerFrame") and not d.ledger then F("DownToOneLedgerFrame"):Hide() end
+  if F("DownToOneHistoryFrame") and not d.history then F("DownToOneHistoryFrame"):Hide() end
+  if ns.RefreshHistory then ns.RefreshHistory() end
   if ns.UI.frame and not d.window then ns.UI.frame:Hide() end
   if ns.RefreshLedger then ns.RefreshLedger() end
   ns.UI.Refresh()
@@ -163,6 +186,7 @@ function Demo.Show(i)
   ns.dues, ns.laterDues = {}, nil
   if F("DownToOneWagerFrame") then F("DownToOneWagerFrame"):Hide() end
   if F("DownToOneLedgerFrame") then F("DownToOneLedgerFrame"):Hide() end
+  if F("DownToOneHistoryFrame") then F("DownToOneHistoryFrame"):Hide() end
   local lines = step.run()
   d.lines = lines -- the tour panel shows them too; chat keeps them to scroll back
   for n, line in ipairs(lines) do

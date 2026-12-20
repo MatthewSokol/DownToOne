@@ -128,6 +128,8 @@ UnitName = function(unit)
   end
   return nil
 end
+STUB_OFFLINE = {} -- names that are offline
+UnitIsConnected = function(unit) local n = UnitName(unit); return n ~= nil and not STUB_OFFLINE[n] end
 UnitIsPlayer = function(unit) return UnitName(unit) ~= nil end
 UnitExists = function(unit) return UnitName(unit) ~= nil end
 UnitIsUnit = function(a, b) return UnitName(a) == UnitName(b) end

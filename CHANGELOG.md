@@ -4,6 +4,9 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 
 ## [Unreleased]
 
+### Added
+- **End a stuck game:** when a player goes offline, leaves the group or the game, or doesn't roll for the turn time (a minute with the timer off), the window says so and offers **End game**. Ending moves no gold: nobody pays.
+
 ### Fixed
 - A challenge now shows even while you're in another game, instead of being turned down unseen. **Leave game** accepts it and leaves that game; the challenger is told you're busy but can see it.?
 

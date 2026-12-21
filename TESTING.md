@@ -103,4 +103,4 @@ A problem you note on a [beta] or [release] row is a failed test, and it blocks 
 
 ### 2.2.44 LagLens reports (#44)
 
-- 2.2.44.1 [beta] [P2] With LagLens on: play a practice game or a duel, then `/laglens api`. DownToOne is listed with its counts (syslines, rolls) and its state (game, players, number). With LagLens off, Down to One works as before.
+- 2.2.44.1 [beta] [P2] With LagLens on: start a practice game or a duel and, after your first roll while it still runs, type `/laglens api`. DownToOne is listed with its counts (syslines, rolls) and its state (game solo or duel, players, number). If it says "no counts in the last N s", LagLens took a snapshot since your roll, and `/laglens` shows the counts in it. With LagLens off, Down to One works as before.

@@ -100,3 +100,7 @@ A problem you note on a [beta] or [release] row is a failed test, and it blocks 
 ### 2.2.43 No menu taint in restricted content (#43)
 
 - 2.2.43.1 [beta] [P1] Out of combat, right-click your portrait and a party member's: the Down to One entries are there as before. In combat, right-click them: no Down to One entries, and no "tainted by 'DownToOne'" error (`/console scriptErrors 1`, or BugSack).
+
+### 2.2.44 LagLens reports (#44)
+
+- 2.2.44.1 [beta] [P2] With LagLens on: play a practice game or a duel, then `/laglens api`. DownToOne is listed with its counts (syslines, rolls) and its state (game, players, number). With LagLens off, Down to One works as before.

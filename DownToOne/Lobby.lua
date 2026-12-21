@@ -364,7 +364,7 @@ f:RegisterEvent("CHAT_MSG_ADDON")
 for _, e in ipairs({ "CHAT_MSG_PARTY", "CHAT_MSG_PARTY_LEADER", "CHAT_MSG_RAID", "CHAT_MSG_RAID_LEADER" }) do f:RegisterEvent(e) end
 f:SetScript("OnEvent", function(_, event, a1, a2, a3, a4)
   if event == "CHAT_MSG_ADDON" then
-    if a1 == PREFIX and not (issecretvalue and issecretvalue(a2)) then OnAddonMessage(a2, a3, a4) end
+    if a1 == PREFIX and not (issecretvalue and issecretvalue(a2)) then ns.LagCount("addonmsgs"); OnAddonMessage(a2, a3, a4) end
   else
     OnGroupChat(a1, a2)
   end

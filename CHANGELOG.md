@@ -4,6 +4,9 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 
 ## [Unreleased]
 
+### Added
+- **LagLens reports:** with LagLens installed, its lag snapshots now show what Down to One was doing: system lines read, rolls and addon messages per second, when games start and end, and the game, lobby, challenge and ledger state. No player names. Without LagLens nothing changes.
+
 ### Fixed
 - Right-clicking a portrait in combat or in restricted content no longer causes "execution tainted by 'DownToOne'" errors in the game's menu: Down to One leaves its menu entries out there (use `/dto` instead).
 

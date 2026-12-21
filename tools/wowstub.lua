@@ -227,7 +227,7 @@ STUB_COMBAT = false
 InCombatLockdown = function() return STUB_COMBAT end
 
 -- Optional globals the addon checks for on purpose; reading them while they're nil is fine.
-local OPTIONAL = { LAST_CHAT = true, DownToOneDB = true, GetAddOnMetadata = true, MenuUtil = true,
+local OPTIONAL = { LagLens = true, LAST_CHAT = true, DownToOneDB = true, GetAddOnMetadata = true, MenuUtil = true,
   InterfaceOptions_AddCategory = true, STUB_ROLL = true, STUB_TRADE_ASKED = true, STUB_LAST_SOUND = true,
   STUB_OPENED = true, STUB_CATEGORY = true, LibStub = true, MoneyInputFrame_SetCopper = true,
   TradePlayerInputMoneyFrame = true, StaticPopup_Show = true, STUB_FORBIDDEN_TOUCHED = true, C_InputInterfaceStyle = true, STUB_TARGET = true, STUB_PLAYER_SECOND = true, STUB_ROLL_NAME = true,

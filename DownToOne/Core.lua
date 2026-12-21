@@ -21,6 +21,17 @@ local DEFAULTS = {
 }
 ns.DEFAULTS = DEFAULTS
 
+-- LagLens (optional): counts and marks for its lag snapshots, so a hitch can be matched to our work.
+-- Each does nothing without LagLens. Keys and marks are our own words, never names or chat text.
+function ns.LagCount(key, n)
+  local LL = LagLens
+  if LL and LL.Count then LL.Count("DownToOne", key, n) end
+end
+function ns.LagMark(text)
+  local LL = LagLens
+  if LL and LL.Mark then LL.Mark("DownToOne", text) end
+end
+
 local function Print(msg, ...)
   if select("#", ...) > 0 then msg = msg:format(...) end
   DEFAULT_CHAT_FRAME:AddMessage("|T" .. ICON .. ":0|t |cff7fff3fDown to One|r: " .. msg)

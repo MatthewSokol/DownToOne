@@ -3,7 +3,7 @@
 ## Notes: Deathroll duels and party gold games on a ladder of shrinking bars, with click-to-roll suspense, screen flashes and two-click payouts.
 ## Author: ViperXpyro
 ## Version: @project-version@
-## OptionalDeps: !Mechanic
+## OptionalDeps: !Mechanic, LagLens
 ## SavedVariables: DownToOneDB
 ## IconTexture: Interface\AddOns\DownToOne\Icon
 ## Category: Minigames
@@ -25,6 +25,7 @@ Settings.lua
 Bet.lua
 Ledger.lua
 History.lua
+LagLensReports.lua
 Demo.lua
 DemoPanel.lua
 WhatsNew.lua

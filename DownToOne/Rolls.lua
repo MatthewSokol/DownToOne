@@ -65,9 +65,11 @@ end
 local f = CreateFrame("Frame")
 f:RegisterEvent("CHAT_MSG_SYSTEM")
 f:SetScript("OnEvent", function(_, _, text)
+  ns.LagCount("syslines")
   local name, roll, low, high = ns.ParseRoll(text)
   if not name then return end
   ns.Log("verbose", "roll seen: %s %d (%d-%d)", name, roll, low, high)
+  ns.LagCount("rolls")
   ns.LearnName(name)
   ns.Fire("RAW_ROLL", ns.ShortName(name), roll, low, high)
 end)

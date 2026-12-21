@@ -387,6 +387,7 @@ end
 
 function ns.StartGame(g)
   ns.game = g
+  if not g.demo then ns.LagMark("game started") end
   shown = { last = {}, out = {} }
   wipe(queue)
   revealing = false

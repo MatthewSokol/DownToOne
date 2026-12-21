@@ -96,3 +96,7 @@ A problem you note on a [beta] or [release] row is a failed test, and it blocks 
 - 2.2.42.1 [backlog] [P2] `/reload`, then `/dto history`: the History window opens with Session, This week, This month and All time columns, and says "No games yet" if you've never finished a game on this version. `/dto history` again closes it.
 - 2.2.42.2 [backlog] [P2] Finish a duel with a party member (any wager, or 0 for fun): it shows under Latest games with won or lost and the gold, and every column counts it. `/dto practice` games don't.
 - 2.2.42.3 [backlog] [P2] `/dto ledger` window → **History** button opens it, and right-click your portrait → **Deathroll history** too. `/dto demo history` shows made-up history; after `/dto demo off`, yours is back.
+
+### 2.2.43 No menu taint in restricted content (#43)
+
+- 2.2.43.1 [beta] [P1] Out of combat, right-click your portrait and a party member's: the Down to One entries are there as before. In combat, right-click them: no Down to One entries, and no "tainted by 'DownToOne'" error (`/console scriptErrors 1`, or BugSack).

@@ -4,6 +4,9 @@ All notable changes. The format follows Keep a Changelog; versions follow Semant
 
 ## [Unreleased]
 
+### Fixed
+- Right-clicking a portrait in combat or in restricted content no longer causes "execution tainted by 'DownToOne'" errors in the game's menu: Down to One leaves its menu entries out there (use `/dto` instead).
+
 ## [1.1.0] - 2026-12-20
 
 ### Added

@@ -6,6 +6,11 @@ Work to pick from. One line per item: `- [ ] P3 **Title:** what and why (source;
 
 ## Next
 
+- [ ] P3 **Listing: name with the keyword and the difference:** rename to "Down to One: Deathroll Duels & Party Games" on CurseForge and in `## Title` (slug stays). We rank 17th of 20+ for "deathroll" with 47 downloads, so win the click; group ladders are what 1v1 competitors lack (listing audit 2026-12-22; P3)
+- [ ] P3 **Listing: countdown GIF as the featured image:** make `docs/screenshots/countdown.gif` the first gallery image, since motion sells a minigame. Retake it first if the retake below is still open (listing audit 2026-12-22; P3)
+- [ ] P3 **Listing: cross-link footer:** a "More by the same author" footer in the description linking 2-3 related mods; settle with the user which ones and whether the author name goes in the repo README or only on CurseForge (listing audit 2026-12-22; P3)
+- [ ] P4 **Listing: Wago and WoWInterface:** cross-post (name search there favors a keyword name); after the TipTrim cross-post shows the routine (listing audit 2026-12-22; P4)
+
 ## Later
 
 - [ ] P3 **Second-player test session:** with a friend who has Down to One in your party, play the 11 [backlog] party rows in TESTING.md: duels (2.2.1, 2.2.2, 2.2.4), life roll (2.2.23.6), challenge timeout and Cancel (2.2.31.2-2.2.31.4), group games (2.3.1-2.3.4). Mod Todo can't stage a second player (demo tour session 2026-12-13; level: P3)

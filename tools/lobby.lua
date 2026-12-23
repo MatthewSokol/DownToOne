@@ -88,6 +88,20 @@ STUB_TARGET = nil
 items = OPEN_MENU("MENU_UNIT_FRIEND", { name = "Corvin", server = "Testrealm" })
 EXPECT("chat name menu: duel", items[2] and items[2].text == "Deathroll duel")
 
+-- Restricted menus get no entries: they would taint Blizzard's layout of secret numbers.
+local SECRET = {}
+local realSecret = issecretvalue
+issecretvalue = function(v) return v == SECRET end
+local owner = { GetRect = function() return SECRET, 10, 100, 40 end }
+EXPECT("a frame at a secret position: no entries", #OPEN_MENU("MENU_UNIT_SELF", {}, owner) == 0)
+EXPECT("a secret unit: no entries", #OPEN_MENU("MENU_UNIT_TARGET", { unit = SECRET }) == 0)
+owner.GetRect = function() return 1, 2, 3, 4 end
+EXPECT("a plain frame: entries as usual", #OPEN_MENU("MENU_UNIT_SELF", {}, owner) == 5)
+STUB_COMBAT = true
+EXPECT("in combat: no entries", #OPEN_MENU("MENU_UNIT_SELF", {}, owner) == 0)
+STUB_COMBAT = false
+issecretvalue = realSecret
+
 -- A challenge nobody answers runs out.
 reset()
 STUB_TARGET = "Brisa"

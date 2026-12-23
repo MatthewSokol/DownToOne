@@ -10,6 +10,20 @@ local function GamepadUI()
   return styles ~= nil and api ~= nil and api.GetCurrentStyle ~= nil and api.GetCurrentStyle() == styles.Gamepad
 end
 
+-- An addon's entries make the menu's layout run tainted, and tainted code can't do arithmetic on secret
+-- numbers: when the clicked frame's position or the unit is secret (restricted content), Blizzard's own
+-- layout errors ("execution tainted by 'DownToOne'"). Add nothing then, nor in combat.
+local function Secret(v) return issecretvalue ~= nil and issecretvalue(v) end
+local function Restricted(owner, ctx)
+  if InCombatLockdown and InCombatLockdown() then return true end
+  if Secret(ctx) or (type(ctx) == "table" and (Secret(ctx.unit) or Secret(ctx.name))) then return true end
+  if type(owner) == "table" and owner.GetRect then
+    local ok, left, bottom, width, height = pcall(owner.GetRect, owner)
+    if not ok or Secret(left) or Secret(bottom) or Secret(width) or Secret(height) then return true end
+  end
+end
+ns.MenuRestricted = Restricted
+
 local function Header(root)
   root:CreateDivider()
   root:CreateTitle("Down to One")
@@ -52,9 +66,9 @@ ns.Init(function()
   for tag, build in pairs(TAGS) do
     -- The client may run a new modifier right away inside this call; wait for a real menu build.
     local registering = true
-    Menu.ModifyMenu(tag, function(_, root, ctx)
+    Menu.ModifyMenu(tag, function(owner, root, ctx)
       if registering or type(root) ~= "table" or GamepadUI() then return end
-      if issecretvalue and issecretvalue(ctx) then return end
+      if Restricted(owner, ctx) then return end
       local ok, err = pcall(build, root, ctx)
       if not ok then ns.Log("verbose", "menu %s: %s", tag, tostring(err)) end
     end)

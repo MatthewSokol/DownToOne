@@ -192,14 +192,14 @@ PlaySoundFile = function() end
 -- Menus (11.0 Menu API): Menu.ModifyMenu keeps the builders; OPEN_MENU runs one for a tag.
 STUB_MENUS = {}
 Menu = { ModifyMenu = function(tag, fn) STUB_MENUS[tag] = fn; return { Unregister = function() STUB_MENUS[tag] = nil end } end }
-function OPEN_MENU(tag, contextData)
+function OPEN_MENU(tag, contextData, owner)
   local items = {}
   local root = {
     CreateDivider = function() end,
     CreateTitle = function(_, text) items[#items + 1] = { title = text } end,
     CreateButton = function(_, text, fn) local b = { text = text, fn = fn }; items[#items + 1] = b; return b end,
   }
-  if STUB_MENUS[tag] then STUB_MENUS[tag](nil, root, contextData or {}) end
+  if STUB_MENUS[tag] then STUB_MENUS[tag](owner, root, contextData or {}) end
   return items
 end
 

@@ -8,6 +8,7 @@ Work to pick from. One line per item: `- [ ] P3 **Title:** what and why (source;
 
 ## Later
 
+- [ ] P3 **Second-player test session:** with a friend who has Down to One in your party, play the 11 [backlog] party rows in TESTING.md: duels (2.2.1, 2.2.2, 2.2.4), life roll (2.2.23.6), challenge timeout and Cancel (2.2.31.2-2.2.31.4), group games (2.3.1-2.3.4). Mod Todo can't stage a second player (demo tour session 2026-12-13; level: P3)
 - [ ] P3 **Screenshot retakes** #screenshot-retake: 6 minor shots from the 2026-12-18 listing sweep. Do them while working on this mod, or in the next broad screenshot sweep (screenshot sweep 2026-12-18; level: none)
   - [ ] P3 Shared setup: install the PR #37 build (`chore/shots-solid-backdrop`: solid window backdrops in screenshot mode), with only Down to One on (no HUD, nameplate or chat-bubble addons). Stand somewhere dark and even, with no red ground or sky, then `/reload` and `/dto demo shots`. Crop each window with 4 px of 0x0d0b0a fill outside its border, like `wager.png`. Afterwards: `/dto demo shots` (off), `/dto demo off`, turn the other addons back on and put window positions back.
   - [ ] P3 `docs/screenshots/duel.png`: red world in a 3-4 px margin outside the border, and the world tints the window brown. Staging: `/dto demo duel`, main window only, crop 554x626.
